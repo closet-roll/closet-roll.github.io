@@ -2,9 +2,11 @@
 // CLOSET ROLL Service Worker (v91)
 // ------------------------------------------------------------
 // 戦略（安全側）:
-// - HTML（ナビゲーション）は network-first。ゲーム本体は単一HTMLで
-// 版ごとに丸ごと差し替わるため、更新が即届くことを優先する。
-// キャッシュはオフライン時のフォールバック専用。
+// - HTML（ナビゲーション）は stale-while-revalidate（v107〜）。
+// ゲーム本体は単一HTML（約21MB）で、network-first では毎起動に
+// フルダウンロードが走り起動が遅かった。キャッシュがあれば即
+// 表示し、裏で最新を取得して次回起動に反映する。版更新時は
+// activate で旧 HTML キャッシュを引き継ぎ、遅い起動を挟まない。
 // - 写真（photos/）は cache-first でオフライン表示と再訪高速化に
 // 使うが、同名写真の差し替えがあり得る（v81 実績）ため、
 // キャッシュ名にバージョン文字列を含め、版が上がったら
@@ -17,24 +19,36 @@
 // こと（CHANGES-v83.md 参照）。更新し忘れると写真キャッシュが
 // 前版のまま残る。
 // ============================================================
-const SW_VERSION = 'v106';
+const SW_VERSION = 'v107';
 const HTML_CACHE = 'cr-html-' + SW_VERSION;
 const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
 const KNOWN_CACHES = [HTML_CACHE, PHOTO_CACHE];
 
 self.addEventListener('install', (event) => {
-// 新しい SW を即時有効化する（HTML は network-first なので、
-// 待たせる意味がない）。
+// 新しい SW を即時有効化する（HTML は SWR で次回起動に反映
+// されるため、待たせる意味がない）。
 self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
 event.waitUntil(
 caches.keys()
-.then((keys) => Promise.all(
+.then((keys) => {
+// v107: 旧 HTML キャッシュの本文を新キャッシュへ引き継ぐ
+// （SWR の即時表示を版更新またぎで維持するため）。
+const oldHtml = keys.filter((k) => k.indexOf('cr-html-') === 0 && k !== HTML_CACHE);
+const migrate = oldHtml.length ? caches.open(oldHtml[0])
+.then((old) => old.match('/'))
+.then((res) => {
+if (!res) return;
+return caches.open(HTML_CACHE).then((c) => c.match('/').then((hit) => { if (!hit) return c.put('/', res); }));
+})
+.catch(() => {}) : Promise.resolve();
+return migrate.then(() => Promise.all(
 keys.filter((k) => k.indexOf('cr-') === 0 && KNOWN_CACHES.indexOf(k) === -1)
 .map((k) => caches.delete(k))
-))
+));
+})
 .then(() => self.clients.claim())
 );
 });
@@ -46,15 +60,22 @@ const url = new URL(req.url);
 if (url.origin!== self.location.origin) return; // 外部には干渉しない
 
 if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
-// HTML: network-first
+// HTML: stale-while-revalidate（v107）。キャッシュがあれば
+// 即返し、裏で最新を取得してキャッシュを更新する（更新は
+// 次の起動で効く）。キャッシュが無い初回だけ通信を待つ。
 event.respondWith(
-fetch(req)
-.then((res) => {
+caches.open(HTML_CACHE).then((cache) =>
+cache.match('/').then((hit) => {
+const network = fetch(req).then((res) => {
+if (res && res.ok) {
 const copy = res.clone();
-caches.open(HTML_CACHE).then((c) => c.put('/', copy)).catch(() => {});
+cache.put('/', copy).catch(() => {});
+}
 return res;
+}).catch(() => hit);
+return hit || network;
 })
-.catch(() => caches.open(HTML_CACHE).then((c) => c.match('/')))
+)
 );
 return;
 }
