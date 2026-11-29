@@ -1804,9 +1804,19 @@ body.mode-men #packPouchImg,body.mode-men #pouchAnim{filter:hue-rotate(235deg) s
    edge flush with the stage's bottom, no floating gap, whole bust
    inside the frame) and the name badge becomes a corner plate over
    the stage instead of a row under the art. */
-.roomStage{position:relative;padding:14px 10px 0;overflow:hidden}
+.roomStage{position:relative;padding:14px 10px 12px;overflow:hidden}
 .roomArtWrap{min-height:0}
 #roomArt{display:block;height:300px;width:auto}
+/* v109 (user report on the v108 build): the v65 flush fit put the
+   artwork's bottom edge exactly on the stage's bottom border
+   (measured: art bottom 335 vs stage bottom 336 incl. border,
+   padding-bottom 0), so the jacket hem read as cut off by the
+   frame - and the badge plate covered the lower-left of the
+   figure. The stage now keeps 12px of floor below the hem: the
+   whole bust-up (hem included) sits inside the frame, and the
+   badge rides 12px lower over the floor instead of her arm.
+   A/B check: the v108 overflow:hidden clips nothing (the art
+   never extends past the stage), so it stays as a guard. */
 /* v108 (real device, iPhone Safari): the room is the game's most
    rapidly tapped surface (tap the portrait / text box to advance
    lines), and it was the only tappable surface with no
@@ -12993,4 +13003,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v108</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v109</div></body></html>
