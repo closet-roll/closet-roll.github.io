@@ -11667,6 +11667,142 @@ function initBattleUI(){
   const toDetail = byId('battleToDetail'); if (toDetail) toDetail.onclick = () => battleShowDetail();
 }
 
+</script><script src="https://closet-roll.github.io/assets/gsap.min.js"></script><script>
+// --- task007: GSAP spring effects (Pages-only) ---
+// Spring physics for the gacha ceremony, layered OVER the existing
+// CSS ceremony - never instead of it. The pouch opening ceremony
+// (CSS packOpenFx / the authored pouch APNG), the flip timing
+// (480/580/700ms ladder, tap to advance) and the result layout
+// are all unchanged; GSAP only adds tap response and spring
+// easing to the motion that is already there.
+//
+// Fallback: every entry point is guarded by gsapFxOn(). No GSAP
+// (the widget build strips both the GSAP script tag and this
+// file; a failed load leaves window.gsap undefined), quiet mode
+// (state.quiet) or prefers-reduced-motion all fall back to the
+// current CSS behaviour. A tween that runs always clears its
+// own inline styles on completion (including the individual
+// translate/rotate/scale/display properties GSAP 3.12 can write
+// while measuring), so the DOM's final state is identical with
+// GSAP on and off - that is what test-gsap-fx.js pins in jsdom.
+//
+// Load order (index.html): gsap.min.js, then this file, then
+// game.js. This file uses document.getElementById directly -
+// byId lives in game.js, which loads after it.
+function gsapFxOn(){
+  try{
+    if(typeof window==='undefined'||!window.gsap||typeof window.gsap.to!=='function')return false;
+    if(typeof gentle==='function'&&gentle())return false;
+    if(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
+    return true;
+  }catch(e){return false;}
+}
+// --- 1. pouch tap: immediate squash + elastic return ---
+// The press spring lives on the pouch image, not #pack: #pack
+// carries a CSS transition + the charging lift animation, while
+// the image has no transform animation on the home layer. During
+// the opening the CSS packOpenFx (or the pouch APNG) takes over
+// the image's transform, so the return spring hands over to the
+// ceremony there - the sink itself is always visible, because it
+// starts on pointerdown, before openPack runs.
+function springPouchPress(){
+  try{
+    if(typeof document==='undefined'||typeof document.getElementById!=='function')return false;
+    var pk=document.getElementById('pack');
+    var img=document.getElementById('packPouchImg');
+    if(!pk||!img||typeof pk.addEventListener!=='function')return false;
+    pk.addEventListener('pointerdown',function(){
+      if(!gsapFxOn())return;
+      window.gsap.to(img,{scaleX:.94,scaleY:.90,duration:.12,ease:'power2.out',overwrite:'auto'});
+    });
+    var springBack=function(){
+      if(!gsapFxOn())return;
+      window.gsap.to(img,{scaleX:1,scaleY:1,duration:.8,ease:'elastic.out(1,0.4)',overwrite:'auto',
+        onComplete:function(){window.gsap.set(img,{clearProps:'transform'});}});
+    };
+    pk.addEventListener('pointerup',springBack);
+    pk.addEventListener('pointercancel',springBack);
+    pk.addEventListener('pointerleave',springBack);
+    return true;
+  }catch(e){return false;}
+}
+if(typeof document!=='undefined')springPouchPress();
+// --- 2. phase-1 flip: GSAP-driven rotation with a spring settle ---
+// The CSS flip (.covered -> rotateY via transition) stays the
+// fallback. In the GSAP path the transition is disabled for the
+// tween, GSAP drives front 180->0 / back 0->180 with a back.out
+// overshoot (the card swings a touch past face-up and settles -
+// that is the "わずかな跳ね"), and onComplete clears every inline
+// style, so the final DOM is exactly the CSS path's. Returns true
+// when GSAP owned the flip (the caller then skips the class
+// removal - springFlip removes the class itself).
+function springFlip(cell){
+  if(!gsapFxOn())return false;
+  try{
+    if(!cell||typeof cell.querySelector!=='function')return false;
+    var front=cell.querySelector('.cellFront'),back=cell.querySelector('.cellBack');
+    if(!front||!back)return false;
+    var g=window.gsap;
+    g.killTweensOf([front,back]);
+    front.style.transition='none';back.style.transition='none';
+    g.set(front,{rotationY:180,scale:.94});
+    g.set(back,{rotationY:0});
+    cell.classList.remove('covered');
+    var tl=g.timeline({onComplete:function(){g.set([front,back],{clearProps:'transform,transition,translate,rotate,scale,display'});}});
+    tl.to(front,{rotationY:0,scale:1,duration:.6,ease:'back.out(1.6)'},0);
+    tl.to(back,{rotationY:180,duration:.6,ease:'back.out(1.6)'},0);
+    return true;
+  }catch(e){return false;}
+}
+// Settle a cell instantly: kill an in-flight GSAP flip and clear
+// its inline styles, so 全部めくる (CSS .snap) is instant even
+// for a card mid-flip. Returns false when there is nothing to
+// settle (no GSAP) and the caller just uses the CSS snap.
+function springSettleCell(cell){
+  try{
+    if(!cell||typeof cell.querySelector!=='function')return false;
+    if(typeof window==='undefined'||!window.gsap||typeof window.gsap.killTweensOf!=='function')return false;
+    var front=cell.querySelector('.cellFront'),back=cell.querySelector('.cellBack');
+    if(!front||!back)return false;
+    window.gsap.killTweensOf([front,back]);
+    window.gsap.set([front,back],{clearProps:'transform,transition,translate,rotate,scale,display'});
+    return true;
+  }catch(e){return false;}
+}
+// --- 3. phase-2 result entrance: score / title / seal / stat bars ---
+// GSAP only moves the containers (scale / position / opacity).
+// The number itself stays owned by countUp (rAF text updates +
+// the glyph layer), so the two never compete. The stat bars keep
+// their CSS barGrow on the fill; the rows spring in with a
+// stagger, which is the bars' appearance. Every tween clears its
+// inline styles on completion.
+function springResult(){
+  if(!gsapFxOn())return false;
+  try{
+    if(typeof document==='undefined'||typeof document.getElementById!=='function')return false;
+    var g=window.gsap;
+    var score=document.getElementById('stageAScore');
+    var title=document.getElementById('stageATitle');
+    var seal=document.getElementById('gradeSeal');
+    var rows=document.querySelectorAll('#params .paramRow');
+    var targets=[];
+    if(score)targets.push(score);
+    if(title)targets.push(title);
+    if(seal)targets.push(seal);
+    for(var i=0;i<rows.length;i++)targets.push(rows[i]);
+    if(!targets.length)return false;
+    g.killTweensOf(targets);
+    g.set(targets,{clearProps:'transform,opacity,translate,rotate,scale,display'});
+    var clearOne=function(t){return function(){g.set(t,{clearProps:'transform,opacity,translate,rotate,scale,display'});};};
+    if(score)g.from(score,{scale:.92,y:10,opacity:0,duration:.5,ease:'back.out(1.7)',overwrite:'auto',onComplete:clearOne(score)});
+    if(title)g.from(title,{y:8,opacity:0,duration:.45,delay:.05,ease:'power2.out',overwrite:'auto',onComplete:clearOne(title)});
+    if(seal)g.from(seal,{scale:.8,opacity:0,duration:.5,delay:.1,ease:'back.out(2)',overwrite:'auto',onComplete:clearOne(seal)});
+    if(rows.length)g.from(rows,{x:-10,opacity:0,duration:.4,delay:.12,stagger:.05,ease:'power2.out',overwrite:'auto',
+      onComplete:function(){g.set(rows,{clearProps:'transform,opacity,translate,rotate,scale,display'});}});
+    return true;
+  }catch(e){return false;}
+}
+
 </script><script>
 const byId = id => document.getElementById(id);
 const labels = ['トップス','ボトムス','シューズ','バッグ','小物'];
@@ -12217,6 +12353,11 @@ function finish(showEffects=false) {
   const reviewFull=byId('reviewFull');
   reviewFull.replaceChildren(...outfitReview(items,score).map(t=>{const p=document.createElement('p');p.textContent=t;return p;}));
   renderParams(score);renderBonusChips(score); // v46.1: no renderRadar call - the stat bars are the only stat display (the radar duplicated them); renderRadar/radarSVG stay in extras.js as retained code
+  // task007: result entrance springs (Pages + GSAP only; the
+  // closet consultation renders through the same finish() but
+  // keeps its quiet settle). countUp owns the number itself -
+  // GSAP only moves the containers, so the two never compete.
+  if(typeof springResult==='function'&&(typeof reviewSource==='undefined'||reviewSource!=='closet'))springResult();
   for(const el of grid.children) el.querySelectorAll('.bonusMark').forEach(mark=>mark.remove());
   for(const m of (score.marks||[])){
     items.forEach((item,i)=>{
@@ -12380,7 +12521,11 @@ function buildReveal(items){
 function flipRevealCell(i){
   const grid=byId('revealGrid');if(!grid)return;
   const cell=grid.children[i];if(!cell||!cell.classList.contains('covered'))return;
-  cell.classList.remove('covered');
+  // task007: GSAP owns the flip when it is available (spring
+  // rotation + settle, spring-fx.js); otherwise the CSS .covered
+  // transition does it exactly as before. springFlip removes
+  // the class itself and leaves no inline style behind.
+  if(!(typeof springFlip==='function'&&springFlip(cell)))cell.classList.remove('covered');
   const tier=rank(selected()[i]);
   if(tier>=2&&typeof lightBurstEl==='function')cell.append(lightBurstEl(tier));
   cue(tier);
@@ -12420,7 +12565,7 @@ function revealAllNow(){
   while(revealState.queue.length){
     const i=revealState.queue.shift();
     const cell=grid&&grid.children[i];
-    if(cell){cell.classList.add('snap');cell.classList.remove('covered');}
+    if(cell){if(typeof springSettleCell==='function')springSettleCell(cell);cell.classList.add('snap');cell.classList.remove('covered');}
     topCue=Math.max(topCue,rank(selected()[i]));
   }
   cue(topCue); // one voice for the batch, not five at once
@@ -12608,4 +12753,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v98</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v99</div></body></html>
