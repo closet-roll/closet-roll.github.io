@@ -1804,9 +1804,25 @@ body.mode-men #packPouchImg,body.mode-men #pouchAnim{filter:hue-rotate(235deg) s
    edge flush with the stage's bottom, no floating gap, whole bust
    inside the frame) and the name badge becomes a corner plate over
    the stage instead of a row under the art. */
-.roomStage{position:relative;padding:14px 10px 0}
+.roomStage{position:relative;padding:14px 10px 0;overflow:hidden}
 .roomArtWrap{min-height:0}
 #roomArt{display:block;height:300px;width:auto}
+/* v108 (real device, iPhone Safari): the room is the game's most
+   rapidly tapped surface (tap the portrait / text box to advance
+   lines), and it was the only tappable surface with no
+   touch-action guard - iOS Safari answered the repeated taps
+   with a double-tap zoom to ~1.8x and left the page there:
+   portrait oversized with the face out of frame, the name badge
+   clipped at the left edge, the text box and menu pushed out of
+   the viewport. manipulation keeps pan + pinch-zoom (a
+   deliberate pinch still works) but removes the double-tap
+   zoom; set on #roomHome it intersects down to every tappable
+   child. The stage also clips its own contents now (the
+   overflow:hidden above), so nothing inside it can ever spill
+   past its frame. This rule sits inside the v65 block on
+   purpose: bundle.py strips this whole block from the widget
+   build, so the guard costs the widget nothing. */
+#roomHome{touch-action:manipulation}
 #roomBadge{position:absolute;left:10px;bottom:8px;margin:0;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px}
 
 /* v66: the room choice loop - five stacked picks under the text
@@ -12977,4 +12993,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v107</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v108</div></body></html>
