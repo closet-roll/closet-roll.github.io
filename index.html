@@ -10382,6 +10382,27 @@ function roomConsultShown(items){
  roomPendingReturn={overall:overall,point:point||'全体のバランス',giftLines:roomGiftReaction(it)};
  const bar=byId('roomReturnBar');if(bar)bar.hidden=false;
 }
+// task023: the no-diagnosis way back from the builder. The
+// consultation was opened from the menu and nothing was judged,
+// so the visit simply continues at the menu - the same landing
+// roomReturnNext reaches after a diagnosis (consult_return lines
+// + menu). It never goes through roomEnter: entering the tab
+// powers the session OFF, which would drop the conversation
+// back to the turned-away start.
+function roomReturnToMenu(){
+ const ctr=byId('closetToRoom');if(ctr)ctr.hidden=true;
+ const b=byId('closetBuilder');if(b)b.hidden=true;
+ const bar=byId('closetResultBar');if(bar)bar.hidden=true;
+ const df=byId('closetDiff');if(df)df.hidden=true;
+ const r=byId('result');if(r)r.hidden=true;
+ const ret=byId('roomReturnBar');if(ret)ret.hidden=true;
+ const home=byId('roomHome');if(home)home.hidden=false;
+ roomHideMenu();
+ if(!roomState)roomState=roomLoad();
+ if(!roomVisit)roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false,consultBadStreak:0};
+ roomState.active=null;roomSave();
+ roomShowMenu('again');
+}
 function roomReturnNext(){
  const bar=byId('roomReturnBar');if(bar)bar.hidden=true;
  const rb=byId('closetResultBar');if(rb)rb.hidden=true;
@@ -10470,12 +10491,17 @@ function roomEnter(opts){
  const r=byId('result');if(r)r.hidden=true;
  const ret=byId('roomReturnBar');if(ret)ret.hidden=true;
  const home=byId('roomHome');if(home)home.hidden=false;
+ // task023: the builder back button belongs to the builder only -
+ // a tab re-entry must never leave it sitting over the room.
+ const ctr=byId('closetToRoom');if(ctr)ctr.hidden=true;
  roomApplyBg();
  roomRenderTraits();
  // v67: entering the tab always starts from session OFF - any
- // half-finished conversation from a previous sitting is dropped
- // (the consultation return path never comes through here, so an
- // in-session return keeps the session ON).
+ // half-finished conversation from a previous sitting is dropped.
+ // task023: in-session returns never come through here either -
+ // the diagnosed return goes through roomReturnNext and the
+ // no-diagnosis return through roomReturnToMenu, so both keep
+ // the session ON at the menu instead of resetting it.
  roomPowerOff();
  roomRenderGauge();
 }
@@ -10505,7 +10531,7 @@ function initRoom(){
  roomState=roomLoad();
  const tab=byId('tabCloset');
  if(tab&&tab.childNodes)for(const n of tab.childNodes){if(n.nodeType===3&&n.textContent&&n.textContent.trim())n.textContent='ミレイの部屋';}
- const ctr=byId('closetToRoom');if(ctr)ctr.onclick=()=>roomEnter();
+ const ctr=byId('closetToRoom');if(ctr)ctr.onclick=()=>roomReturnToMenu();
  const mc=byId('roomMenuChat');if(mc)mc.onclick=()=>roomStartChat();
  const ms=byId('roomMenuConsult');if(ms)ms.onclick=()=>roomMenuConsult();
  const mb=byId('roomMenuBye');if(mb)mb.onclick=()=>roomMenuBye();
@@ -13541,4 +13567,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v114</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v115</div></body></html>
