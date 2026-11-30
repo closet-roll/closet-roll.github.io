@@ -11,6 +11,10 @@
 // 使うが、同名写真の差し替えがあり得る（v81 実績）ため、
 // キャッシュ名にバージョン文字列を含め、版が上がったら
 // activate で旧キャッシュを全て破棄する。
+// - 素材（assets/）も v119 の外部化で同じ cache-first＋版付き
+// キャッシュ名にする（同名素材の差し替えは部屋アートで実績
+// あり）。gsap.min.js / sound/*.m4a / gacha-charge.mp4 も
+// 同一オリジンの assets/ 配下なのでここで扱う。
 // - それ以外の同一オリジン GET は network-first（失敗時キャッシュ）。
 // - 外部オリジン（アフィリエイトリンク先・フォント等）には一切
 // 干渉しない。外部遷移はブラウザ標準の挙動に任せる。
@@ -19,10 +23,11 @@
 // こと（CHANGES-v83.md 参照）。更新し忘れると写真キャッシュが
 // 前版のまま残る。
 // ============================================================
-const SW_VERSION = 'v118';
+const SW_VERSION = 'v119';
 const HTML_CACHE = 'cr-html-' + SW_VERSION;
 const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
-const KNOWN_CACHES = [HTML_CACHE, PHOTO_CACHE];
+const ASSET_CACHE = 'cr-assets-' + SW_VERSION;
+const KNOWN_CACHES = [HTML_CACHE, PHOTO_CACHE, ASSET_CACHE];
 
 self.addEventListener('install', (event) => {
 // 新しい SW を即時有効化する（HTML は SWR で次回起動に反映
@@ -84,6 +89,28 @@ if (url.pathname.indexOf('/photos/') === 0) {
 // 写真: cache-first（版付きキャッシュ名で差し替え事故を防ぐ）
 event.respondWith(
 caches.open(PHOTO_CACHE).then((cache) =>
+cache.match(req).then((hit) => {
+if (hit) return hit;
+return fetch(req).then((res) => {
+if (res && res.ok) {
+const copy = res.clone();
+cache.put(req, copy).catch(() => {});
+}
+return res;
+});
+})
+)
+);
+return;
+}
+
+if (url.pathname.indexOf('/assets/') === 0) {
+// 素材: cache-first（写真と同じ。版付きキャッシュ名で
+// 差し替え事故を防ぐ）。gsap.min.js / sound/*.m4a /
+// gacha-charge.mp4 も同一オリジンの assets/ 配下なので
+// ここで扱う（従来は network-first 側に落ちていた）。
+event.respondWith(
+caches.open(ASSET_CACHE).then((cache) =>
 cache.match(req).then((hit) => {
 if (hit) return hit;
 return fetch(req).then((res) => {
