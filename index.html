@@ -9424,7 +9424,7 @@ let roomStage='idle';  // 'off'|'lines'|'wait'|'opts'|'resp'|'menu'|'idle'
 // episodes + consultations. Not persisted (a visit is one sitting).
 // v70: coldClose / coldMenu are the one-shot cold-register flags a
 // negative answer delta sets (see roomApplyDelta).
-let roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false};
+let roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false,consultBadStreak:0};
 // v76: armed by roomEnter when the loaded save carries no
 // trace of an earlier visit (no visit days, no completions,
 // no affinity) - the first power-on then plays the fixed
@@ -9498,28 +9498,110 @@ function roomRestPose(base,e){
  const key=base.slice(0,-6)+f;
  return ROOM_ART[key]?key:base;
 }
-// Pose by event category (deterministic; the delivered art covers
-// the front slots - see ROOM_ART). Callbacks lean on the chinrest;
-// the forehead-angry portrait is the 2nd+ consecutive bust-up tap
-// (a small scold for pestering her). High-affinity beats climb
-// the pose ladder (roomWarmPose) instead of jumping straight to
-// the blush. Response poses live in roomRespPose (v80: the
-// composed face is the default there too).
+// task022 B1: mood vocabulary (design room-variant-mapping
+// section 3.2) and the category to mood starting table. The
+// table only seeds a mood; an event with an explicit e.mood
+// always wins, so later data work can attach moods without
+// touching the engine. Greeting and high-affinity stay out of
+// the table: greetings split by time band in roomPoseFor (A2)
+// and high-affinity beats still climb the warm ladder.
+const ROOM_MOODS=['composed','warm','chat','think','scold','angry','shy','laugh','surprise','avert','sad','confused'];
+const ROOM_MOOD_BY_CAT={
+ question:'composed',serial_story:'composed',action_event:'composed',branch_story:'composed',
+ chat:'chat',daily_chat:'chat',personal_chat:'chat',gift_chat:'chat',seasonal:'chat',
+ callback:'chat'};
+function roomMoodFor(e){
+ if(!e)return null;
+ if(e.mood&&ROOM_MOODS.indexOf(e.mood)>=0)return e.mood;
+ return ROOM_MOOD_BY_CAT[e.cat]||null;
+}
+// task022 B1/B3: mood to opening pose. Warm carries the section
+// 3.3 tier caps (softsmile at most below tier 3, smile only at
+// tier 3); think rests (B3: the consultation start is
+// rest-thinking itself, plain think talk takes the gradient);
+// scold is the chinrest alone; shy and laugh map onto the rest
+// faces of the same names so the engine can reach them once
+// data marks them (no event carries a mood yet). The remaining
+// moods stay vocabulary only and open composed.
+function roomMoodPose(mood,e){
+ switch(mood){
+  case 'chat':return roomRestPose('cup-normal',e);
+  case 'think':return roomRestPose('rest-normal',e);
+  case 'warm':return roomWarmMoodPose(e);
+  case 'scold':return 'chinrest-akire';
+  case 'shy':return 'rest-shy';
+  case 'laugh':return 'rest-laugh';
+  case 'composed':default:return roomRestPose('arms-normal',e);
+ }
+}
+// task022 B1: the warm mood face table, with the section 3.3
+// caps baked in - tier 0 all normal, tier 1 normal and
+// softsmile only, tier 2 the same (smile waits for tier 3),
+// tier 3 the full gradient. Deterministic on event id plus
+// visit count, like roomRestFace.
+const ROOM_WARM_FACES=[
+ ['normal'],
+ ['normal','normal','normal','normal','normal','normal','normal','softsmile','softsmile','softsmile'],
+ ['normal','normal','normal','normal','normal','softsmile','softsmile','softsmile','softsmile','softsmile'],
+ ['normal','softsmile','softsmile','softsmile','softsmile','softsmile','smile','smile','smile','smile']];
+function roomWarmMoodPose(e){
+ const st=(typeof roomState!=='undefined')?roomState:null;
+ const v=(st&&Array.isArray(st.visitDays))?st.visitDays.length:0;
+ const t=roomTier(st?st.affinity||0:0);
+ const faces=ROOM_WARM_FACES[t]||ROOM_WARM_FACES[0];
+ const f=faces[roomRestHash((e&&e.id?e.id:'warm')+'|'+v)%faces.length];
+ if(f==='normal')return 'cheek-normal';
+ const key='cheek-'+f;
+ return ROOM_ART[key]?key:'cheek-normal';
+}
+// task022 A1: the power-on turn. Tier 3 and up unlock the
+// smile, softsmile and shy turns, dealt deterministically per
+// visit (one shy in ten, one plain turn in ten); lower tiers
+// keep the plain turn. The base check mirrors roomPowerOn:
+// without the turn art the classic front portrait stands in.
+const ROOM_TURN_FACES=['smile','smile','smile','smile','softsmile','softsmile','softsmile','softsmile','shy','normal'];
+function roomTurnPose(){
+ const st=(typeof roomState!=='undefined')?roomState:null;
+ const t=roomTier(st?st.affinity||0:0);
+ if(t<3)return roomArtAvailable('turn-normal')?'turn-normal':'arms-normal';
+ const v=(st&&Array.isArray(st.visitDays))?st.visitDays.length:0;
+ const f=ROOM_TURN_FACES[roomRestHash('turn|'+v)%ROOM_TURN_FACES.length];
+ const key='turn-'+f;
+ return ROOM_ART[key]?key:'turn-normal';
+}
+// Pose by event (deterministic; the delivered art covers the
+// front slots - see ROOM_ART). task022: an event face now wins
+// over category, mood and ladder alike (B2 - the 70 carried
+// faces in high_affinity and seasonal); greetings split by
+// time band (A2 - trig already carries the band); high-affinity
+// beats still climb the pose ladder (roomWarmPose); everything
+// else resolves through its mood (B1). Response poses live in
+// roomRespPose (v80: the composed face is the default there
+// too).
 function roomPoseFor(e,resp){
  if(!e)return 'arms-normal';
  if(resp)return 'arms-smile';
- // v84: intro and level-up events carry their own opening face
- // (INTRO-023 opens smiling; the Lv3 gift event smiles) - read
- // it instead of the category default.
- if((e.cat==='intro_phase'||e.cat==='levelup_event')&&e.face&&ROOM_FACE_POSE[e.face])return ROOM_FACE_POSE[e.face];
- switch(e.cat){
-  case 'greeting':return e.trig==='久しぶり'?'stretch-smile':roomRestPose('arms-normal',e);
-  case 'chat':case 'daily_chat':case 'personal_chat':case 'seasonal':case 'gift_chat':return roomRestPose('cup-normal',e);
-  case 'high_affinity':return roomWarmPose();
-  case 'callback':return 'chinrest-akire';
-  case 'branch_story':return roomRestPose('arms-normal',e); // v80: an episode opens on the composed default too (was arms-smile)
-  default:return roomRestPose('arms-normal',e);
+ // B2: a carried face is the event own opening face.
+ if(e.face&&ROOM_FACE_POSE[e.face])return ROOM_FACE_POSE[e.face];
+ // A2: greetings split by time band. 久しぶり keeps its
+ // stretch-smile whatever the hour; the other bands take
+ // stretch in the morning, cup at midday, rest at night.
+ // The bands are roomGreetingTrig own (朝 5-11 / 昼 11-17 /
+ // 夜 17-5), so they never fight the background split
+ // (day 5-17 / evening 17-20 / night 20-5): the night band
+ // simply wears rest through evening and night alike.
+ if(e.cat==='greeting'){
+  if(e.trig==='久しぶり')return 'stretch-smile';
+  if(e.trig==='朝')return roomRestPose('stretch-normal',e);
+  if(e.trig==='昼')return roomRestPose('cup-normal',e);
+  if(e.trig==='夜')return roomRestPose('rest-normal',e);
+  return roomRestPose('arms-normal',e);
  }
+ // B1: high-affinity beats climb the warm ladder.
+ if(e.cat==='high_affinity')return roomWarmPose();
+ // B1: the rest resolve through mood (explicit e.mood first,
+ // then the category starting table).
+ return roomMoodPose(roomMoodFor(e),e);
 }
 function setRoomPose(key){
  const img=byId('roomArt');if(!img)return;
@@ -9568,7 +9650,10 @@ function roomPlayLines(lines,idx,onEnd,stageName){
  roomTypeLine(lines[idx],()=>{roomStage='wait';});
  // v84: a line-level pose hint (the Lv4 gift event turns
  // cheek-shy for its final segment) wins over the event pose.
+ // task022 B4: a line-level mood hint (lineMood) resolves
+ // through the same mood table, one step below linePose.
  if(roomCur&&roomCur.linePose&&roomCur.linePose[idx])setRoomPose(roomCur.linePose[idx]);
+ else if(roomCur&&roomCur.lineMood&&roomCur.lineMood[idx])setRoomPose(roomMoodPose(roomCur.lineMood[idx],roomCur));
  if(roomState&&roomCur)roomMarkActive();
 }
 function roomMarkActive(){
@@ -9589,7 +9674,9 @@ function roomAdvance(){
   return;
  }
  roomTypeLine(roomLines[roomIdx],()=>{roomStage='wait';});
+ // task022 B4: lineMood resolves here too (linePose first).
  if(roomCur&&roomCur.linePose&&roomCur.linePose[roomIdx])setRoomPose(roomCur.linePose[roomIdx]);
+ else if(roomCur&&roomCur.lineMood&&roomCur.lineMood[roomIdx])setRoomPose(roomMoodPose(roomCur.lineMood[roomIdx],roomCur));
  roomMarkActive();
 }
 // --- ROOM_FLOW helpers (v66) ---
@@ -9691,13 +9778,26 @@ function roomShowMenu(mode){
   return;
  }
  roomStage='menu';
- roomState.tapCount=0;roomSave();
+ // task022 rework (A7): the tap counter is NOT reset here any
+ // more - resetting on every menu return (and again when the
+ // tap line finished) kept the count at 0->1->0, so the 2nd
+ // and 3rd tap steps never fired in live play. The count now
+ // lives for the whole visit and is reset once, in roomEnter.
  // v80: the menu idle wears her composed face (user call,
  // 2026-11-27). Whatever warmth the last beat carried - a
  // smile on a good answer, the tier-up glow, a pleased
  // consultation return - the waiting state settles back to
  // normal. Smiles are for moments, not the default.
- setRoomPose('arms-normal');
+ // task022 A3: at tier 3 and up the wait sometimes leans -
+ // one visit in four rests on cheek or rest instead of arms
+ // (never a smile face - v80). Deterministic per visit, so
+ // the same visit always waits the same way.
+ let menuPose='arms-normal';
+ if(roomState&&roomTier(roomState.affinity||0)>=3){
+  const h=roomRestHash('menu|'+(roomState.visitDays?roomState.visitDays.length:0));
+  if(h%4===0)menuPose=(h%8===0)?'rest-normal':'cheek-normal';
+ }
+ setRoomPose(menuPose);
  const ch=byId('roomChoices');if(ch)ch.hidden=true;
  const menu=byId('roomMenu');if(menu)menu.hidden=false;
  // v70: after a hurtful answer, the next prompt leans cold once.
@@ -9842,16 +9942,29 @@ function roomFinishEvent(e){
  // it wraps - the heart drifts to the gauge while the topic
  // settles on the "……" page, before the closing line.
  roomListenReward(e);
- roomCloseTopic();
+ roomCloseTopic(e);
 }
-function roomCloseTopic(){
+// task022 A4: the closing aftertaste. Warm talk settles on
+// cheek-softsmile, a question or a story she told settles on
+// rest-thinking, everything else keeps the cup. A cold close
+// (a hurtful answer) skips the split and keeps the cup, so
+// the cold register still reads cold.
+function roomClosingPose(e){
+ if(!e)return 'cup-normal';
+ const c=e.cat;
+ if(c==='greeting'||c==='high_affinity'||c==='high_affinity_question'||c==='gift_chat'||c==='levelup_event')return 'cheek-softsmile';
+ if(c==='question'||c==='branch_story'||c==='serial_story')return 'rest-thinking';
+ return 'cup-normal';
+}
+function roomCloseTopic(e){
  roomVisit.topics++;
  roomCur=null;
- setRoomPose('cup-normal');
  // v70: after a hurtful answer, this topic's closing line
  // leans cold once (the seed closing_cold pool).
  const cold=roomVisit.coldClose;roomVisit.coldClose=false;
- roomPlayLines(['……'],0,()=>roomPlayFlow(cold?'closing_cold':'closing','cup-normal',()=>roomShowMenu('again')));
+ const after=cold?'cup-normal':roomClosingPose(e);
+ setRoomPose(after);
+ roomPlayLines(['……'],0,()=>roomPlayFlow(cold?'closing_cold':'closing',after,()=>roomShowMenu('again')));
 }
 // --- greeting pool (entry fallback + the chat 'greet' pattern) ---
 function roomGreetingTrig(){
@@ -10040,6 +10153,12 @@ function roomStartChat(){
  begin();
 }
 // --- bust-up tap in the menu: an interaction line, then the menu ---
+// task022 A7: the tap scold runs in three steps now: first
+// tap chinrest-akire, second forehead-annoyed, third and on
+// forehead-angry.
+function roomTapPose(n){
+ return n>=3?'forehead-angry':n===2?'forehead-annoyed':'chinrest-akire';
+}
 function roomTapArt(force){
  if(roomStage!=='menu'&&!force)return;
  const pool=(typeof ROOM_DIALOGUES==='undefined'?[]:ROOM_DIALOGUES).filter(e=>e.cat==='interaction');
@@ -10049,9 +10168,9 @@ function roomTapArt(force){
  const list=cand.length?cand:pool;
  const e=list[Math.floor(Math.random()*list.length)];
  roomState.tapCount=(roomState.tapCount||0)+1;
- setRoomPose(roomState.tapCount>=2?'forehead-angry':'chinrest-akire');
+ setRoomPose(roomTapPose(roomState.tapCount));
  roomCur=e;
- roomPlayLines(e.lines,0,()=>{roomMarkDone(e);roomState.tapCount=0;roomSave();roomShowMenu('again');});
+ roomPlayLines(e.lines,0,()=>{roomMarkDone(e);roomSave();roomShowMenu('again');});
  roomState.active={id:e.id,li:0,stage:'lines'};
  roomSave();
 }
@@ -10060,7 +10179,13 @@ function roomMenuConsult(){
  if(roomStage!=='menu')return;
  roomVisit.acted=true;
  roomHideMenu();
- roomPlayFlow('consult_accept','arms-normal',()=>{closetShowBuilder();});
+ // task022 B3: the consultation opens on rest-thinking -
+ // thinking is the rest family home ground. The accept flow
+ // entries carry a bare arms pose, which roomFlowPose would
+ // settle as arms-normal, so the think pose is set again
+ // after the flow starts to cover every entry.
+ roomPlayFlow('consult_accept','rest-thinking',()=>{closetShowBuilder();});
+ setRoomPose('rest-thinking');
 }
 // v74: the goodbye pose (softened - user feedback 2026-11-27:
 // a full startled face on EVERY farewell was too much, the
@@ -10080,6 +10205,8 @@ function roomGoodbyePose(kind){
   const t=roomTier(roomState?roomState.affinity||0:0);
   if(t>=3)return 'cheek-shy';
   if(t===2)return 'cheek-smile';
+  // task022 A6: tier 1 lingers on rest-softsmile now.
+  if(t===1)return 'rest-softsmile';
   return 'arms-smile';
  }
  return 'arms-normal';
@@ -10142,6 +10269,10 @@ function roomPowerOn(){
  if(roomArtAvailable('back')){
   const defKey=roomArtAvailable('turn-normal')?'turn-normal':'arms-normal';
   roomPlayFlow('turn_lines',defKey,()=>roomShowMenu('first'));
+  // task022 A1: the turn portrait follows the tier table -
+  // the flow only picks the line pool, so the pose is set
+  // again here to cover entries that carry a bare turn pose.
+  setRoomPose(roomTurnPose());
   return;
  }
  roomGreeting();
@@ -10238,12 +10369,16 @@ function roomReturnNext(){
  roomHideMenu();
  if(!roomState)roomState=roomLoad();
  roomState.active=null;roomSave();
- if(!roomVisit)roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false};
+ if(!roomVisit)roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false,consultBadStreak:0};
  roomVisit.acted=true;roomVisit.topics++;
  try{navState={view:'closet',sub:null};}catch{}
  const pend=roomPendingReturn||{overall:null,point:'全体のバランス'};
  roomPendingReturn=null;
  const band=roomConsultBand(pend.overall);
+ // task022 A5: consecutive bad results in one visit count
+ // up; any other band resets the run.
+ if(band==='bad')roomVisit.consultBadStreak=(roomVisit.consultBadStreak||0)+1;
+ else roomVisit.consultBadStreak=0;
  // v80: the score-linked gain lands as she starts speaking -
  // roomApplyDelta floats the hearts in step with the points.
  roomApplyDelta(roomConsultGain(pend.overall));
@@ -10264,7 +10399,17 @@ function roomReturnNext(){
  const n=roomFlowNorm(entry);
  const lines=n.lines.map(l=>l.split('{point}').join(pend.point));
  roomCur=null;
- const defKey=band==='good'?'arms-smile':(band==='bad'?'chinrest-akire':'arms-normal');
+ // task022 A5: the return wears its band. Good climbs to
+ // cheek-smile from tier 2, mid thinks it over on
+ // rest-thinking, bad stays chinrest-akire unless the bad
+ // results keep coming in the same visit - then the scold
+ // steps up to forehead-annoyed.
+ const tier=roomTier(roomState?roomState.affinity||0:0);
+ let defKey;
+ if(band==='good')defKey=tier>=2?'cheek-smile':'arms-smile';
+ else if(band==='mid')defKey='rest-thinking';
+ else if((roomVisit.consultBadStreak||0)>=2)defKey='forehead-annoyed';
+ else defKey='chinrest-akire';
  setRoomPose(roomFlowPose(n,defKey));
  roomPlayLines(lines,0,finishReturn);
 }
@@ -10290,7 +10435,12 @@ function roomEnter(opts){
   roomState.lastVisitAt=Date.now();
   roomSave();
  }
- roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false};
+ roomVisit={acted:false,topics:0,coldClose:false,coldMenu:false,consultBadStreak:0};
+ // task022 rework (A7): the tap counter resets once per visit
+ // entry, here - so consecutive taps inside one visit climb
+ // 1 -> 2 -> 3 (chinrest-akire / forehead-annoyed /
+ // forehead-angry) instead of being zeroed on every menu.
+ if(roomState){roomState.tapCount=0;roomSave();}
  const b=byId('closetBuilder');if(b)b.hidden=true;
  const bar=byId('closetResultBar');if(bar)bar.hidden=true;
  const df=byId('closetDiff');if(df)df.hidden=true;
@@ -13227,4 +13377,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v112</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v113</div></body></html>
