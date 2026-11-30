@@ -1976,14 +1976,14 @@ body.mode-men #packPouchImg,body.mode-men #pouchAnim{filter:hue-rotate(235deg) s
 #gachaHome #homeGifts{margin-top:0}
 #gachaHome .homeGift{width:88px;padding:6px 4px 5px}
 #gachaHome .homeGift img{width:46px;height:46px}
-#gachaHome #pack{width:190px;margin-top:0}
+#gachaHome #pack{width:124px;margin-top:0}
 #gachaHome .intro h1{font-size:24px;margin:0 0 2px}
 #gachaHome .intro p{font-size:12px;line-height:1.55}
 #homeDrawBtn{background-image:url(assets/btn_primary.webp),var(--grad-accent);background-size:100% 100%,100% 100%;background-position:center,center;background-repeat:no-repeat,no-repeat;background-color:transparent;border:1px solid transparent;border-radius:99px;color:#fff;font:inherit;font-size:16px;font-weight:800;letter-spacing:.1em;padding:13px 20px;width:min(100%,340px);box-shadow:var(--shadow-btn);text-shadow:0 1px 3px rgba(150,10,60,.45);cursor:pointer}
 #homeDrawBtn:active{transform:translateY(1px) scale(.985)}
 @media (max-height:720px){
  #gachaHome{gap:7px;padding-top:10px}
- #gachaHome #pack{width:88px}
+ #gachaHome #pack{width:98px}
  #gachaHome .homeGift img{width:38px;height:38px}
  #gachaHome .intro h1{font-size:22px}
 }
@@ -2048,7 +2048,7 @@ body.mode-men #packPouchImg,body.mode-men #pouchAnim{filter:hue-rotate(235deg) s
 #gachaHome .homeGift .rarMemorial{font-size:9px;padding:1px 6px}
 #gachaHome .homeGiftName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #gachaHome #homePackSlot{padding:14px 40px 6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.38),rgba(255,214,140,.12) 55%,rgba(255,214,140,0) 75%);filter:drop-shadow(0 12px 16px rgba(31,24,64,.28))}
-#gachaHome #pack{width:190px;height:150px;margin-top:0}
+#gachaHome #pack{width:124px;height:150px;margin-top:0}
 /* task012: the gacha mode indicator under the home pouch - the
    chip names the current draw, the dots show the two modes.
    The pouch itself tints per mode (the v61 hue idea, under a
@@ -2061,7 +2061,6 @@ body.mode-men #packPouchImg,body.mode-men #pouchAnim{filter:hue-rotate(235deg) s
 #gachaModeDots{display:inline-flex;gap:6px}
 #gachaModeDots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
 #gachaModeDots i.on{background:var(--ink)}
-body.gacha-men #packPouchImg{filter:hue-rotate(235deg) saturate(.65) brightness(1.12)}
 body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.12)}
 #gachaHome #pack{touch-action:pan-y}
 #gachaHome .intro h1{font-size:19px;margin:0}
@@ -2073,7 +2072,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 @media (max-height:720px){
  #gachaHome{gap:3px;padding:6px 12px}
  #gachaHome #homePackSlot{padding:8px 30px 4px}
- #gachaHome #pack{width:150px;height:118px}
+ #gachaHome #pack{width:98px;height:118px}
  #gachaHome .homeGift img{width:22px;height:22px}
  #gachaHome .intro h1{font-size:18px}
  #gachaHome #homeDrawBtn{padding:9px 20px}
@@ -2093,7 +2092,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 @media (min-height:820px){
  #gachaHome{gap:12px}
  #gachaHome #homePackSlot{padding:22px 52px 10px}
- #gachaHome #pack{width:228px;height:180px}
+ #gachaHome #pack{width:148px;height:180px}
 }
 
 /* task002: provisional version label (remove with the #crVersion element + the bundle.py stamp) */
@@ -2335,9 +2334,9 @@ body:has(#viewGacha:not([hidden])>#gachaHome:not([hidden])) #viewGacha{backgroun
 .revealCell:nth-child(n+3) .cellMeta .genderChip{font-size:9px}
 .revealCell .ph img.phImg{padding:16px 6px 8px}
 #reveal{padding-top:52px}
-#gachaHome #pack::after{content:'';position:absolute;left:50%;bottom:15px;transform:translateX(-50%);width:58%;height:15px;border-radius:50%;background:rgba(31,24,64,.34);filter:blur(5px);z-index:1;pointer-events:none}
+#gachaHome #pack::after{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:62%;height:15px;border-radius:50%;background:rgba(31,24,64,.34);filter:blur(5px);z-index:1;pointer-events:none}
 #gachaHome #homePackSlot{filter:drop-shadow(0 5px 10px rgba(31,24,64,.15))}
-@media (max-height:720px){#gachaHome #pack::after{bottom:8px}}
+@media (max-height:720px){#gachaHome #pack::after{bottom:-6px}}
 body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-image:linear-gradient(rgba(23,18,46,.66),rgba(23,18,46,.66)),url(assets/gacha-stage.webp),linear-gradient(155deg,#11112B,#282047 58%,#101226);background-size:auto,cover,auto;background-position:0 0,center,0 0;background-repeat:no-repeat}
 body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])) #viewGacha{background-image:none}
 #stage.charging{background-color:transparent;background-image:radial-gradient(ellipse at 50% 70%,rgba(197,167,255,.53),transparent 42%),radial-gradient(ellipse at 18% 25%,rgba(84,104,184,.4),transparent 50%);border-radius:0}
@@ -2362,6 +2361,34 @@ body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])) #viewGacha{back
 #pull:active,#skip:active,#share:active,#revealNext:active,#revealAll:active{transform:translateY(1px) scale(.94)}
 #homeDrawBtn,#battleDraw,#battleSubmit,#closetJudge{transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
 #homeDrawBtn:active,#battleDraw:active,#battleSubmit:active,#closetJudge:active{transform:translateY(1px) scale(.94)}
+
+/* --- v121: boutique pack (per-mode art) ---
+   The pack face is Pome's boutique pack, drawn per gacha mode
+   (extras.js CR_PACK_BOUTIQUE; game.js stagePackFor swaps the
+   single #packPouchImg). Three follow-ups live here:
+   (1) the home pack box is portrait now (124x150 base, 98x118
+       short screens, 148x180 tall screens - the width edits sit
+       at the v89 / task010 / v106 rules above): the art is
+       trimmed to its motif, so it renders height-limited in
+       every breakpoint and both modes stand at the SAME height
+       (ladies motif ratio .553, mens .421 - height is the
+       shared ruler, per the integration notes).
+   (2) the task025 contact shadow (the #gachaHome #pack::after
+       rule above) is re-measured for the new art: the trimmed
+       motif bottom is flush with the box bottom, so the shadow
+       centre (bottom:-6px, height 15px) sits on the motif's
+       bottom edge; its width is 62% of the box for ladies (the
+       motif base is 67% of the box) and 51% for mens (the motif
+       base is 51% of the box), switched by body.gacha-men.
+   (3) the pack still floats on the home: the v44 APNG's bob
+       lived inside the old art, so a gentle CSS bob on the home
+       image only takes its place (the stage keeps its own
+       ceremony motion; the contact shadow belongs to #pack and
+       does not bob with the image). */
+body.gacha-men #gachaHome #pack::after{width:51%}
+#gachaHome #pack .packPouch{animation:packBobV121 3.4s ease-in-out infinite alternate}
+@keyframes packBobV121{from{transform:translateY(2px)}to{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#gachaHome #pack .packPouch{animation:none}}
 
 /* --- v76: room gauge placement + heart flight path ---
    The gauge leaves the stage corner and becomes a long bar
@@ -6347,6 +6374,13 @@ const CR_PACK={MEN:'assets/pack_men_closed.webp',WOMEN:'assets/pack_women_closed
 // around them (see CHANGES-v44).
 const CR_PACK_FLOAT='assets/pack_float.webp';
 const CR_PACK_POUCH='assets/pack_pouch.webp';
+// v121: the pack face is Pome's boutique pack, drawn per mode
+// (ladies = ivory/lavender + ribbon + wax seal, mens = navy +
+// strap + buckle; keyed from the v2 green-screen art and trimmed
+// to the motif). Per-mode art replaces the v61 hue tint for the
+// pack image - body.gacha-men no longer filters #packPouchImg
+// (the #pouchAnim tint stays: that animation is still the pouch).
+const CR_PACK_BOUTIQUE={MEN:'assets/pack_boutique_men.webp',WOMEN:'assets/pack_boutique_women.webp'};
 const CR_PACK_BODY={MEN:'assets/pack_men_body.webp',WOMEN:'assets/pack_women_body.webp'};
 const CR_PACK_TEAR='assets/pack_tear.webp';
 // v22 (editorial kit): results cover frame, SR+ foil sweep, headline
@@ -8109,6 +8143,11 @@ function renderGachaMode(){
   // verify-v61, so the old class is never set here).
   if(typeof document!=='undefined'&&document.body&&document.body.classList)
     document.body.classList.toggle('gacha-men', mode==='M');
+  // v121: the pack face follows the mode - the single pack image
+  // serves home and stage, so restaging it here swaps the home
+  // face on every mode flip (stagePackFor lives in game.js and
+  // re-runs at openPack anyway; the guard covers early calls).
+  if(typeof stagePackFor==='function')stagePackFor();
 }
 function renderGachaHome(){
  // task010: no greeting line, no badge face on the home any
@@ -13252,7 +13291,9 @@ function finish(showEffects=false) {
 // Draw-stage pack. v22 built a three-layer card-pack kit (closed
 // face / body / tear strip); v46 retires it for the pouch the HOME
 // hero floats - the pack visibly IS the home pack now (user call:
-// the thing you open must be the thing that opens). At opening the
+// the thing you open must be the thing that opens). v121 swaps
+// the pouch face for Pome's boutique pack, drawn per gacha mode
+// (see stagePackFor). At opening the
 // pouch swells and the 5 drawn card backs rise out of it into the
 // phase-1 reveal. HARD RULE (kit handoff, unchanged): the draw
 // happens ONCE at opening start - packOpening guards re-entry, and
@@ -13273,17 +13314,25 @@ function resetPackStage(){
 // can neither settle the pack later nor double-draw.
 function gachaCeremonyAbort(){packOpening=false;peakArmed=false;if(pendingRecord==='draw')pendingRecord='';}
 function stagePackFor(){
-  // v46: the stage pack is the pouch - the same art the HOME hero
-  // floats - so the object the player taps is the object that
-  // opens. The pouch art is mode-independent (task012: the
-  // per-mode tint is a body class, body.gacha-men, so the art
-  // file itself never changes - the v61 MEN/WOMEN pouch tint
-  // swap is back as a class, not a toggle). Fallback chain:
-  // float -> still pouch -> the retired closed pack art.
+  // v121: the pack face is the boutique pack for the CURRENT
+  // gacha mode - Pome's per-mode art (ladies / mens), so the
+  // object on the home is the object that opens, and the mode
+  // reads off the pack itself. This replaces the v46 pouch face
+  // and the task012/v61 arrangement (one mode-independent art +
+  // a body.gacha-men hue tint): the art file itself now changes
+  // with the mode, and the tint no longer touches the pack
+  // image. The boutique art is static, so the old float/still
+  // split is gone - the home keeps a gentle CSS bob instead
+  // (style.css, #gachaHome #pack .packPouch). The single
+  // #packPouchImg serves home and stage; renderGachaMode calls
+  // this on every mode flip so the home face follows the mode.
+  // Fallback chain: boutique -> the retired pouch still -> the
+  // retired closed pack art.
   const im=byId('packPouchImg');if(!im)return;
-  const still=(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const mode=(typeof gachaMode==='function')?gachaMode():'L';
+  const art=mode==='M'?CR_PACK_BOUTIQUE.MEN:CR_PACK_BOUTIQUE.WOMEN;
   im.onerror=()=>{im.onerror=()=>{im.onerror=null;im.src=CR_PACK.MEN;};im.src=CR_PACK_POUCH;};
-  im.src=still?CR_PACK_POUCH:CR_PACK_FLOAT;
+  im.src=art;
 }
 // v22 (editorial kit): the SHORT headline carried by the result band
 // (and the share poster). It must always agree with the game's own
@@ -13715,4 +13764,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v120</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v121</div></body></html>
