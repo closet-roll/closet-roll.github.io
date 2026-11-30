@@ -631,24 +631,18 @@ img{max-width:100%}
 #stage.torn .packMouth{animation:packMouthFx .18s ease-out .05s both}
 @keyframes packMouthFx{to{opacity:1}}
 /* v127: once the strip has ripped (stage.split, set by tearPack()
-   only on a real layer swap), the pack body sinks down and fades
-   while the backs rise - the cards read as pulled OUT of the pack
-   instead of fanning wider than a pack that stays put (user call
-   2026-12-01). The layers are 100% of the pack height, so
-   translateY(56%) is 56% of the pack height; the mouth is only
-   3.4% tall, so its matching move is translateY(1650%) of itself.
-   The tear strip is exempt - it is already flying off on its own. */
-#stage.split .packBody,#stage.split .packPouch{animation:packDescendFx .75s cubic-bezier(.55,.06,.68,.19) .12s both}
-@keyframes packDescendFx{0%{transform:translateY(0);opacity:1}72%{opacity:1}100%{transform:translateY(56%);opacity:0}}
-#stage.split .packMouth{animation:packMouthFx .18s ease-out .05s both,packDescendMoveFx .75s cubic-bezier(.55,.06,.68,.19) .12s both}
-@keyframes packDescendMoveFx{from{transform:translateY(0)}to{transform:translateY(1650%)}}
+   only on a real layer swap), the pack body sinks down and away
+   while the backs rise. v128: the descent rules themselves live
+   in the v128 block below (a full 125% exit, retimed) - this
+   note stays as the pointer. The tear strip is exempt from the
+   descent - it is already flying off on its own. */
 #stage.opening .packCardBack{animation:packRiseFx .55s cubic-bezier(.2,.8,.25,1) both}
-#stage.opening .packCardBack:nth-child(1){--dx:-28px;--fan:-7deg;animation-delay:.56s}
-#stage.opening .packCardBack:nth-child(2){--dx:-14px;--fan:-3.5deg;animation-delay:.60s}
+#stage.opening .packCardBack:nth-child(1){--dx:-8px;--fan:-7deg;animation-delay:.56s}
+#stage.opening .packCardBack:nth-child(2){--dx:-4px;--fan:-3.5deg;animation-delay:.60s}
 #stage.opening .packCardBack:nth-child(3){--dx:0px;--fan:0deg;animation-delay:.64s}
-#stage.opening .packCardBack:nth-child(4){--dx:14px;--fan:3.5deg;animation-delay:.68s}
-#stage.opening .packCardBack:nth-child(5){--dx:28px;--fan:7deg;animation-delay:.72s}
-@keyframes packRiseFx{0%{opacity:0;transform:translate(0,1%) scale(.16)}25%{opacity:1}100%{opacity:1;transform:translate(var(--dx,0),-34.5%) rotate(var(--fan,0deg))}} /* v127: shadowed by the v46.1 definition below (kept in sync) - the end state matches the near-pack-width card geometry */
+#stage.opening .packCardBack:nth-child(4){--dx:4px;--fan:3.5deg;animation-delay:.68s}
+#stage.opening .packCardBack:nth-child(5){--dx:8px;--fan:7deg;animation-delay:.72s}
+
 
 /* --- headline band (v26: generated raster ribbon; its clear zone
    is the central ~62%, so the text is capped to that width, one
@@ -1333,14 +1327,9 @@ main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
  100%{transform:scale(1,1)}
 }
 /* v125: the rise starts only after the tear (0.4s) - the backs come
-   out of the OPENED mouth, staggered .04s apart, all settled by
-   1.27s, just before the 1.3s handover. */
-#stage.opening .packCardBack{animation-duration:.55s}
-#stage.opening .packCardBack:nth-child(1){animation-delay:.56s}
-#stage.opening .packCardBack:nth-child(2){animation-delay:.60s}
-#stage.opening .packCardBack:nth-child(3){animation-delay:.64s}
-#stage.opening .packCardBack:nth-child(4){animation-delay:.68s}
-#stage.opening .packCardBack:nth-child(5){animation-delay:.72s}
+   out of the OPENED mouth, staggered .04s apart. v128: the rise
+   duration / delays themselves live in the v128 block (the
+   three-beat choreography retimed them). */
 /* --- v46.1: perspective staging for the pouch emergence. The
    v46 rise started the backs at scale .96 - near full size from
    the first visible frame, so a card visibly WIDER than the
@@ -2549,6 +2538,48 @@ body.gacha-men #gachaHome #pack::after{width:66%}
 body.gacha-men #stage #pack::after{width:66%}
 #skip{flex:0 0 auto;margin:0 auto;font-size:11.5px;font-weight:600;letter-spacing:.28em;color:rgba(41,36,60,.78);background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.65);border-radius:99px;padding:6px 16px 6px 19px;box-shadow:0 1px 5px rgba(64,44,110,.12)}
 @media (prefers-reduced-motion:reduce){.chargeMotes i{animation:none}.chargeSpark{animation:none}}
+
+/* --- v128: opening choreography, second pass (2026-12-01,
+   user call from the real-device video of v127) ---
+   Three beats, in order: (1) the strip rips (tearPack,
+   unchanged) and the backs rise as a BUNDLE out of the mouth,
+   IN FRONT of the pack - the base --dx above is now the bundle
+   spread (-8..8px, tilt still 0 via the task021 override) and
+   .packCards steps in front under .split (z 4; the tear strip
+   shares z 4 but is later in the DOM, so it still flies off in
+   front; the widget never tears, so its behind-the-pack rise
+   fallback is untouched). (2) The pack sinks AWAY completely:
+   packDescendFx travels 125% of the pack height (was 56%),
+   fading through its last third - gone, not ghosting, before
+   the fan. (3) packFanFx fans the settled bundle open
+   (--fdx +-60px / --ffan +-12deg, pivot 50% 88%); it is a
+   second animation with fill FORWARDS ONLY, so during its
+   delay the rise's fill holds the bundle and its 0% keyframe
+   IS the rise's end state (rotate 0 / scale 1: the pivot
+   change cannot jump). Timing (tear at .40s): rise .46-.62s
+   + .50s, descent .65-1.45s, fan 1.52s + .48s = 2.00s; the
+   openPack handover moves 1300 -> 2100ms to match. These
+   rules supersede the v125/v127 timing blocks above (same
+   selectors, later here, before the v76 marker so the widget
+   build carries them too). --- */
+#stage.split .packCards{z-index:4}
+#stage.opening .packCardBack{animation:packRiseFx .5s cubic-bezier(.2,.8,.25,1) both,packFanFx .48s cubic-bezier(.25,.85,.3,1.08) 1.52s forwards}
+#stage.opening .packCardBack:nth-child(1){--fdx:-60px;--ffan:-12deg;animation-delay:.46s,1.52s}
+#stage.opening .packCardBack:nth-child(2){--fdx:-30px;--ffan:-6deg;animation-delay:.50s,1.52s}
+#stage.opening .packCardBack:nth-child(3){--fdx:0px;--ffan:0deg;animation-delay:.54s,1.52s}
+#stage.opening .packCardBack:nth-child(4){--fdx:30px;--ffan:6deg;animation-delay:.58s,1.52s}
+#stage.opening .packCardBack:nth-child(5){--fdx:60px;--ffan:12deg;animation-delay:.62s,1.52s}
+@keyframes packFanFx{
+ 0%{transform:translate(var(--dx,0px),-34.5%) scale(1) rotate(0deg);transform-origin:50% 88%}
+ 100%{transform:translate(var(--fdx,0px),-34.5%) scale(1) rotate(var(--ffan,0deg));transform-origin:50% 88%}
+}
+#stage.split .packBody,#stage.split .packPouch{animation:packDescendFx .8s cubic-bezier(.55,.06,.68,.19) .25s both}
+@keyframes packDescendFx{0%{transform:translateY(0);opacity:1}62%{opacity:1}100%{transform:translateY(125%);opacity:0}}
+#stage.split .packMouth{animation:packMouthFx .18s ease-out .05s both,packDescendMoveFx .8s cubic-bezier(.55,.06,.68,.19) .25s both}
+@keyframes packDescendMoveFx{from{transform:translateY(0)}to{transform:translateY(3680%)}}
+@media (prefers-reduced-motion: reduce){
+  #stage.opening .packCardBack,#stage.split .packBody,#stage.split .packPouch,#stage.split .packMouth{animation:none}
+}
 
 /* --- v76: room gauge placement + heart flight path ---
    The gauge leaves the stage corner and becomes a long bar
@@ -13653,6 +13684,9 @@ function resetPackStage(){
 // then sinks down and away while the (now near-pack-width) backs
 // rise, so the cards read as pulled OUT of the pack instead of
 // fanning wider than a pack that stays put (user call 2026-12-01).
+// v128: .split also steps the cards in FRONT of the pack body and
+// deepens the descent to a full exit (125% of the pack height);
+// the fan itself waits for the pack to be gone (style.css).
 // Scheduled through schedule(), so skip (cancel) drops it.
 function tearPack(){
   const stage=byId('stage');if(!stage||stage.hidden)return;
@@ -14030,6 +14064,9 @@ function openPack() {
   // strip rips off at the perforation (tearPack: sound + layer swap
   // + .torn), and the five backs rise out of the opened mouth on
   // their CSS delays (.56s and on). Skip cancels this with the rest.
+  // v128: the backs rise as a bundle in FRONT of the pack, the pack
+  // then sinks fully away, and only then does the fan open - the
+  // three beats are CSS (style.css, the v128 block).
   schedule(tearPack,400);
   // v120 (task030): the poetic ceremony captions on #stageHint were removed by decision (2026-11-30) - the slot stays empty; #hint is the home tagline and the home is hidden here
   byId('status').textContent = 'パック開封中';
@@ -14057,7 +14094,11 @@ function openPack() {
   // v125: the CSS opening's handover moves 1100ms -> 1300ms so the
   // tear (0.4s) and the last back's rise (0.72s + 0.55s) complete
   // before phase 1 takes over.
-  schedule(()=>{if(typeof setBgmDuck==='function')setBgmDuck(false);stage.hidden=true;stage.classList.remove('upgrade');stopPouchAnim();stopChargeVideo();const rv=byId('reveal');if(rv)rv.hidden=false;if(typeof setGachaState==='function')setGachaState('reveal');buildReveal(selected());scheduleRevealFlip(250);},usePouchAnim?POUCH_ANIM_MS:1300);
+  // v128: the choreography is three beats now (bundle rise ->
+  // pack sinks fully away -> the fan opens last), so the CSS
+  // handover moves 1300ms -> 2100ms: the fan completes at
+  // 1.52s + 0.48s = 2.00s (style.css, the v128 block).
+  schedule(()=>{if(typeof setBgmDuck==='function')setBgmDuck(false);stage.hidden=true;stage.classList.remove('upgrade');stopPouchAnim();stopChargeVideo();const rv=byId('reveal');if(rv)rv.hidden=false;if(typeof setGachaState==='function')setGachaState('reveal');buildReveal(selected());scheduleRevealFlip(250);},usePouchAnim?POUCH_ANIM_MS:2100);
 }
 function restore(viaHash) {
   if(/^#v1-[0-3]{4}$/.test(location.hash)) { location.replace('legacy.html'+location.hash); return; }
@@ -14178,4 +14219,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v127</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v128</div></body></html>
