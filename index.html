@@ -2163,8 +2163,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 .card .ph.stage::after,#detailPh::after{content:'';position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:1;width:64%;height:28px;border-radius:50%;background:var(--flr);filter:blur(3px)}
 .card.r1 .ph.stage::after{opacity:.55}
 .card.r0 .ph.stage::after{opacity:.35}
-.mono,.rays,.pillar,.stageFoil,.motes,.spark{display:none}
-.card.r3 .mono,.card.r2 .mono,.card.memorial .mono{display:block;position:absolute;right:6px;top:38px;z-index:0;font-family:var(--serif);font-size:118px;line-height:1;font-weight:700;color:rgba(138,100,20,.08);user-select:none}
+.rays,.pillar,.stageFoil,.motes,.spark{display:none}
 .card.r3 .rays,.card.r2 .rays{display:block;position:absolute;inset:-32%;background:repeating-conic-gradient(from -90deg at 50% 50%,rgba(255,214,110,.11) 0deg 5deg,rgba(255,214,110,0) 5deg 15deg);-webkit-mask-image:radial-gradient(closest-side at 50% 44%,#000 26%,rgba(0,0,0,.55) 52%,transparent 74%);mask-image:radial-gradient(closest-side at 50% 44%,#000 26%,rgba(0,0,0,.55) 52%,transparent 74%)}
 .card.r3 .pillar{display:block;position:absolute;top:-6%;bottom:-4%;left:50%;transform:translateX(-50%);width:58%;background:linear-gradient(90deg,rgba(255,236,175,0) 0%,rgba(255,236,175,.5) 30%,rgba(255,248,220,.78) 50%,rgba(255,236,175,.5) 70%,rgba(255,236,175,0) 100%);filter:blur(7px)}
 .card.r3 .stageFoil,.card.r2 .stageFoil,.card.memorial .stageFoil{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(124deg,rgba(255,120,200,0) 26%,rgba(255,120,200,.12) 42%,rgba(130,225,255,.14) 52%,rgba(190,255,205,.10) 62%,rgba(255,220,130,0) 80%);mix-blend-mode:soft-light}
@@ -2238,7 +2237,6 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 /* --- the 5th result card goes wide: stage left, info right --- */
 #grid>.card:nth-child(5) .cardInner{display:grid;grid-template-columns:40% 1fr}
 #grid>.card:nth-child(5) .ph.stage{grid-column:1;grid-row:1/3;aspect-ratio:auto;height:100%;min-height:120px}
-#grid>.card:nth-child(5) .mono{display:none}
 #grid>.card:nth-child(5) .stageRule{display:none}
 #grid>.card:nth-child(5) .copy{grid-column:2;grid-row:1/3;align-self:center}
 
@@ -2300,6 +2298,52 @@ body:has(#viewGacha:not([hidden])>#gachaHome:not([hidden])) #viewGacha{backgroun
 #stage.opening .packCardBack:nth-child(3){--fan:0deg}
 #stage.opening .packCardBack:nth-child(4){--fan:0deg}
 #stage.opening .packCardBack:nth-child(5){--fan:0deg}
+
+/* --- task025: gacha visual fixes (2026-11-30, diagnosis design/task025-diagnosis.md) ---
+   1. reveal bottom cells: the info area starved the photo, so the
+      bottom-row name clamps to 1 line, .cellMeta never wraps, the
+      price moves to the brand row's right end (absolute, inside the
+      position:relative .cellInfo, brand row keeps 54px clear) and
+      the photo padding shrinks 26/10 -> 16/8. The bottom-row info
+      area squeezes a further 3px of padding + tighter chip leading
+      so the photo reaches the ~85px diagnosis target. The grid rows
+      (3fr/2fr) and the flip / zoom are untouched.
+   2. NEW badge vs gear: #reveal gains a 52px top clearance so the
+      grid starts below the gear's bottom edge (48px).
+   3. home pouch grounding: a contact-shadow ellipse under the home
+      #pack only (the stage #pack is parked elsewhere, so the scope
+      keeps it off the ceremony), and the slot drop-shadow softens.
+      The halo stays.
+   4. full-bleed stage: while the opening charges, the stage art +
+      dark scrim move to the body layer (the home :has() precedent),
+      so one continuous layer covers the viewport; the stage keeps
+      only its two glow gradients (no art, no scrim, no radius cut).
+      The reveal swirl layer (#revealFx) goes fixed full-viewport
+      instead of the rounded inset rect; its tier selection (.on.r0-3)
+      and fade are untouched. #skip / #oddsLink keep their DOM and
+      position but sit above the swirl (both already carry opaque
+      pill backgrounds). #chargeVideo stays the bottom layer inside
+      #stage. Home and the result screen (#revealBg) are untouched. --- */
+.revealCell:nth-child(n+3) .cellInfo strong{-webkit-line-clamp:1}
+.revealCell:nth-child(n+3) .cellInfo{padding:5px 9px 5px}
+.revealCell:nth-child(n+3) .cellMeta .styleTag{line-height:1.45}
+.revealCell:nth-child(n+3) .cellMeta b{top:5px}
+.revealCell .cellMeta{flex-wrap:nowrap}
+.revealCell .cellMeta b{position:absolute;top:6px;right:9px}
+.revealCell .cellInfo small{padding-right:54px}
+.revealCell:nth-child(n+3) .cellMeta .styleTag{font-size:9px}
+.revealCell:nth-child(n+3) .cellMeta .genderChip{font-size:9px}
+.revealCell .ph img.phImg{padding:16px 6px 8px}
+#reveal{padding-top:52px}
+#gachaHome #pack::after{content:'';position:absolute;left:50%;bottom:15px;transform:translateX(-50%);width:58%;height:15px;border-radius:50%;background:rgba(31,24,64,.34);filter:blur(5px);z-index:1;pointer-events:none}
+#gachaHome #homePackSlot{filter:drop-shadow(0 5px 10px rgba(31,24,64,.15))}
+@media (max-height:720px){#gachaHome #pack::after{bottom:8px}}
+body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-image:linear-gradient(rgba(23,18,46,.66),rgba(23,18,46,.66)),url(assets/gacha-stage.webp),linear-gradient(155deg,#11112B,#282047 58%,#101226);background-size:auto,cover,auto;background-position:0 0,center,0 0;background-repeat:no-repeat}
+body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])) #viewGacha{background-image:none}
+#stage.charging{background-color:transparent;background-image:radial-gradient(ellipse at 50% 70%,rgba(197,167,255,.53),transparent 42%),radial-gradient(ellipse at 18% 25%,rgba(84,104,184,.4),transparent 50%);border-radius:0}
+#revealFx{position:fixed;inset:0;border-radius:0}
+#gachaControls{position:relative;z-index:1}
+#oddsLink{position:relative;z-index:1}
 
 /* --- task014: gacha feel ---
    (Placement matters: this block sits BEFORE the v76 marker -
@@ -13082,7 +13126,7 @@ function showPeak(items,score,theme,kicker){
   const pb=byId('peakBrand');if(pb)pb.textContent=best.brand;
   const pn=byId('peakName');if(pn)pn.textContent=typeof displayItemName==='function'?displayItemName(best.name):best.name;
   const pp=byId('peakPrice');if(pp)pp.textContent=yen(best.price);
-  const pl=byId('peakLine');if(pl)pl.textContent=score.overall===100?'総合100点。文句なしの満点コーデ。':special?stageHeadline(items,score,theme,kicker):'今日いちばんの輝きが、ここに。';
+  const pl=byId('peakLine');if(pl)pl.textContent=score.overall===100?'総合100点。文句なしの満点コーデ。':special?stageHeadline(items,score,theme,kicker):''; // v120 (task030): the fallback poetic caption was removed by decision (2026-11-30)
   po.hidden=false;
   if(typeof sfxWin==='function')sfxWin();
   schedule(()=>{po.hidden=true;},1500);
@@ -13105,7 +13149,7 @@ function card(index) {
   const cornersB = cn?cornerPair('bl','br'):'';
   el.innerHTML = '<span class="frameGem"></span><div class="cardMat"><div class="cardInner">'
    + corners
-   + '<div class="ph r' + tier + ' stage"><span class="mono"></span><div class="rays"></div><div class="pillar"></div><img class="phImg"><div class="stageFoil"></div><div class="motes">' + '<i></i>'.repeat(12) + '</div>' + '<span class="spark"></span>'.repeat(4) + cornersB + '<span class="badge"></span></div>'
+   + '<div class="ph r' + tier + ' stage"><div class="rays"></div><div class="pillar"></div><img class="phImg"><div class="stageFoil"></div><div class="motes">' + '<i></i>'.repeat(12) + '</div>' + '<span class="spark"></span>'.repeat(4) + cornersB + '<span class="badge"></span></div>'
    + '<div class="stageRule"></div>'
    + '<div class="copy"><div class="brandRow"><span class="brand"></span><span class="slot"></span></div><strong class="name"></strong><div class="tags"><span class="styleTag"></span></div><div class="priceRow"><span class="priceLabel">PRICE</span><b class="price"><small>¥</small><span></span></b></div></div>'
    + '</div></div><div class="foil"></div><div class="foilHard"></div>';
@@ -13124,7 +13168,6 @@ function card(index) {
    const bdEl=el.querySelector('.badge');if(bdEl)bdEl.classList.add('badgeMemorial');
   }
   if(typeof isNewItem==='function'&&isNewItem(item)){const nb=document.createElement('span');nb.className='newBadge';nb.textContent='NEW';const st=el.querySelector('.stage');if(st)st.append(nb);else el.append(nb);}
-  el.querySelector('.mono').textContent = (item.brand||'').trim().charAt(0);
   el.querySelector('.brand').textContent = item.brand;
   el.querySelector('.slot').textContent = labels[index];
   el.querySelector('.name').textContent = typeof displayItemName==='function'?displayItemName(item.name):item.name;
@@ -13533,7 +13576,7 @@ function openPack() {
   if(usePouchAnim){startPouchAnim();stage.classList.add('pouchAnimOn');}
   else stage.classList.add('opening');
   if(typeof sfxTear==='function')sfxTear(); // v29: synthesized tear + a haptic buzz on the rip
-  byId('stageHint').textContent = stage.dataset.theme==='supergod'?'光が、渦を巻いて重なっていく…':stage.dataset.theme==='god'?'五つの光が、ひとつに重なる…':'幕が上がる…'; // v87: the ceremony narration lives on #stageHint now - #hint is the home tagline and the home is hidden here
+  // v120 (task030): the poetic ceremony captions on #stageHint were removed by decision (2026-11-30) - the slot stays empty; #hint is the home tagline and the home is hidden here
   byId('status').textContent = 'パック開封中';
   byId('total').textContent = '？？？';
   byId('pull').hidden = byId('share').hidden = byId('result').hidden = true;
@@ -13672,4 +13715,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v119</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v120</div></body></html>
