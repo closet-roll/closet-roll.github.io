@@ -45,7 +45,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent2);outline-of
 .summary>div:last-child{text-align:right}
 .summary strong{font-family:var(--serif);display:block;font-size:28px}
 .summary small{letter-spacing:.14em;color:var(--accent);font-weight:700}
-#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;grid-auto-rows:1fr} /* task030 (item 8): every row takes one height, so no card in a row can end taller than its neighbour */
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px} /* task030 (item 8) shaped the cards; v123 hotfix retires its grid-auto-rows:1fr - on device the equalised rows stretched every card to the tallest content (~390px, 2.5 cards per screen). Rows are content-sized again (the pre-v122 granularity); the uniform shape survives per row via the flex chain (card -> mat -> inner -> copy, price pinned to the bottom) */
 /* task020: perfect card - the determined design (spec design/perfect-card-spec.md).
    The frame is the card itself now: a gold multi-stop gradient band (SSR),
    tier gradients (SR/R), a flat 2px border (N), purple-gold for memorial.
@@ -604,7 +604,7 @@ img{max-width:100%}
    overridden for .ph children by the guards in the .ph block above. */
 
 /* --- draw-stage pack (replaces the .packface box) --- */
-#pack{width:min(64vw,230px);height:auto;aspect-ratio:1060/1484;transform:none;padding:0;background:none;border:none;border-radius:0;box-shadow:none;margin-top:30px;position:relative}
+#pack{width:min(64vw,150px);height:auto;aspect-ratio:1060/1484;transform:none;padding:0;background:none;border:none;border-radius:0;box-shadow:none;margin-top:30px;position:relative} /* v123 hotfix: the stage pack shrinks to near the home pack's presence (124px wide there) - at 230px it towered over the charge layers and, with the retired-pouch video under it, read as a second hero */
 #stage.charging #pack{animation:none}
 .packBox{position:relative;width:100%;height:100%}
 .packLayer{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -1359,6 +1359,11 @@ main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 #revealFx.on.r1{background-image:linear-gradient(180deg,rgba(214,236,255,.34),rgba(214,236,255,.14) 40%,rgba(190,220,255,.30)),url(assets/gacha-stage.webp)}
 #revealFx.on.r2{background-image:linear-gradient(180deg,rgba(240,220,255,.36),rgba(240,220,255,.15) 40%,rgba(226,200,255,.32)),url(assets/gacha-stage.webp)}
 #revealFx.on.r3{background-image:linear-gradient(180deg,rgba(255,240,196,.38),rgba(255,240,196,.16) 40%,rgba(255,226,160,.34)),url(assets/gacha-stage.webp)}
+/* v123 hotfix: the flip-phase backdrop (buildReveal lights it from
+   the first flip; revealFlourish upgrades it to the tier wash).
+   Same stage art, neutral wash - no tier colour, so the backdrop
+   never leaks the draw before the flips land. */
+#revealFx.on.base{background-image:linear-gradient(180deg,rgba(255,252,246,.30),rgba(255,252,246,.12) 40%,rgba(244,238,252,.34)),url(assets/gacha-stage.webp)}
 #revealBox{position:relative;z-index:1;max-width:430px;margin:0 auto}
 #revealGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px} /* task030 (item 5): the rows size to the cells now - every cell carries the same 4/5 stage + fixed info shape, so the old 3fr/2fr + aspect-ratio frame is retired */
 #revealGrid .revealCell:nth-child(1){grid-column:1/4}
@@ -1366,8 +1371,18 @@ main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 #revealGrid .revealCell:nth-child(3){grid-column:1/3}
 #revealGrid .revealCell:nth-child(4){grid-column:3/5}
 #revealGrid .revealCell:nth-child(5){grid-column:5/7}
-.revealCell{position:relative;border:0;border-radius:14px;padding:0;background:transparent;cursor:pointer;perspective:700px;font:inherit;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
-.revealCell .cellFront,.revealCell .cellBack{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform var(--dur-flip) var(--ease-flip)}
+.revealCell{position:relative;display:flex;min-width:0;border:0;border-radius:14px;padding:0;background:transparent;cursor:pointer;perspective:700px;font:inherit;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent} /* v123: flex + min-width:0 - the in-flow front (below) stretches to the cell's full box, and the grid track can no longer be inflated by the front's min-content */
+/* v123 hotfix: the FRONT is the in-flow sizing element again and
+   only the back stays absolute. task030 (item 5) retired the grid
+   frame (aspect-ratio + 3fr/2fr rows) that used to size the cells,
+   leaving both faces absolute - a cell then has no intrinsic
+   height: Chromium collapsed the grid to ~0 and the reveal bar /
+   controls flowed up over the faces, iOS sized the rows to ~1:1
+   and cropped the fronts (device check 2026-11-30). With the
+   front in flow, the cell's height is its real card height
+   (4/5 stage + info) on every engine. */
+.revealCell .cellFront{position:relative;flex:1;min-width:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform var(--dur-flip) var(--ease-flip)}
+.revealCell .cellBack{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform var(--dur-flip) var(--ease-flip)}
 /* --- task030: the reveal cell is the determined card, layered -
    frame (tier metal gradient on .cellFront) -> mat (.cellMat, one
    ivory for every tier, brighter for SSR) -> inner (.cellInner, a
@@ -1415,7 +1430,7 @@ main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 .revealCell .coverTier{top:8px;left:8px;font-size:11px;padding:2px 8px;gap:4px;z-index:5}
 .revealCell .coverTier::before{width:9px;height:9px}
 .revealCell .thumbNew{top:8px;right:8px;font-size:11px;padding:3px 8px;z-index:5}
-.revealCell .cellInfo{position:relative;flex:1;display:flex;flex-direction:column;gap:1px;padding:6px 9px 7px;background:linear-gradient(180deg,#FFFDF6,#FFF7E2);color:var(--ink)}
+.revealCell .cellInfo{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding:6px 9px 7px;background:linear-gradient(180deg,#FFFDF6,#FFF7E2);color:var(--ink)} /* v123: min-width:0 - the nowrap slot/brand line truncates with its ellipsis instead of inflating the cell (its min-content is the unwrapped string) */
 .revealCell:nth-child(-n+2) .cellInfo{min-height:88px}
 .revealCell:nth-child(n+3) .cellInfo{min-height:66px;padding:6px 7px 7px}
 .revealCell .cellInfo small{font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1428,10 +1443,13 @@ main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 .revealCell.r3 .cellFront::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:14px;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);background-size:280% 100%;background-position:var(--shx,-90%) 0;mix-blend-mode:screen}
 .revealBar{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;min-height:46px;position:relative;z-index:1}
 /* task030 (item 7): the reveal actions take the mock's quiet navy
-   pill - the pink pulse retires. #revealAll is the same family at
-   a lighter weight (it is the pre-flip action). */
-#revealAll{border:1px solid rgba(41,36,60,.35);background:rgba(255,255,255,.65);color:#29243C;font-weight:700;font-size:13.5px;letter-spacing:.14em;padding:11px 20px;border-radius:999px;cursor:pointer;box-shadow:0 6px 14px -6px rgba(41,36,60,.35)}
-#revealNext{border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#3A3454,#29243C);color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.22em;padding:13px 34px;border-radius:999px;cursor:pointer;box-shadow:0 12px 24px -8px rgba(41,36,60,.55),inset 0 1px 0 rgba(255,255,255,.22)}
+   pill - the pink pulse retires. v123 hotfix: the pair is unified
+   on the navy pill for real - v122 set this flat skin but the
+   buttons were still dressed by the BTN_ART plates (the glossy
+   lavender open-all / pink see-result art), so the navy never
+   reached the device. extras.js no longer art-dresses the pair. */
+#revealAll{flex:0 0 auto;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#3A3454,#29243C);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.14em;padding:11px 20px;border-radius:999px;cursor:pointer;box-shadow:0 10px 20px -8px rgba(41,36,60,.5),inset 0 1px 0 rgba(255,255,255,.22)}
+#revealNext{flex:0 0 auto;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#3A3454,#29243C);color:#fff;font-weight:700;font-size:14.5px;letter-spacing:.22em;padding:13px 34px;border-radius:999px;cursor:pointer;box-shadow:0 12px 24px -8px rgba(41,36,60,.55),inset 0 1px 0 rgba(255,255,255,.22)}
 /* --- phase 2: the reading page head --- */
 #resultHead{position:relative;z-index:1;text-align:center;padding:10px 0 4px}
 .resultScoreWrap{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -8735,7 +8753,13 @@ async function poster(){
 const BTN_ART={
  pull:'gacha-pull',
  battleDraw:'battle-start',battleSubmit:'battle-confirm',closetJudge:'mirei-consult',
- revealAll:'open-all',revealNext:'see-result',battleToDetail:'see-result',
+ // v123 hotfix: revealAll / revealNext are NOT art-dressed any
+ // more. task030 (item 7) designed the reveal actions as the
+ // quiet navy CSS pill, but the glossy plates (lavender
+ // open-all / pink see-result) kept covering that skin on
+ // device. The pair now wears the flat #revealAll / #revealNext
+ // CSS in style.css; battleToDetail keeps the see-result plate.
+ battleToDetail:'see-result',
  battleRematch:'rematch',battleToHome:'battle-home',battleGateGo:'battle-gacha',
  battleMatchCancel:'cancel',battleMatchNext:'next',battleClashNext:'next',
  poster:'make-image',favorite:'favorite',share:'share-x',
@@ -13496,7 +13520,13 @@ function revealCellEl(item,i){
 }
 function buildReveal(items){
   const grid=byId('revealGrid');if(!grid)return;
-  const fx=byId('revealFx');if(fx)fx.className='';
+  // v123 hotfix: the backdrop lights up from the FIRST flip, not
+  // only at the flourish - with the tier class deferred to
+  // revealFlourish, the whole flip phase played over a washed-out
+  // white void on device. 'base' is the stage art under a neutral
+  // wash (no tier colour, so nothing about the draw leaks); the
+  // flourish still upgrades it to 'on r<top>'.
+  const fx=byId('revealFx');if(fx)fx.className='on base';
   grid.replaceChildren(...items.map((item,i)=>revealCellEl(item,i)));
   const flipOrder=selected().map((item,i)=>i).sort((a,b)=>rank(selected()[a])-rank(selected()[b])||a-b);
   const queue=[];
@@ -13635,7 +13665,13 @@ function stopPouchAnim(){
 // CR_CHARGE_VIDEO flips the charge layer between the boutique
 // video (a Pages-only external asset; the widget build drops the
 // element and always uses the CSS charge) and this CSS charge.
-const CR_CHARGE_VIDEO=true;
+// v123 hotfix: PROVISIONALLY OFF. The current video's artwork
+// still stars the retired pouch, so over the v122 full-bleed
+// layer it doubled the hero next to the boutique pack (device
+// check 2026-11-30). The charge runs on the CSS layers (stage
+// art + glow + pillar + motes + sparks) until a new video
+// starring the boutique pack is chosen.
+const CR_CHARGE_VIDEO=false;
 function chargeGrow(stage,useAnim){
   const top=Math.max(...selected().map(rank));
   // The reach roll is hashed from the draw code instead of
@@ -13850,4 +13886,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v122</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v123</div></body></html>
