@@ -2282,6 +2282,11 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 #book .bookTx small{margin-top:auto;padding-top:2px;text-align:right;font-size:11.5px;font-weight:700;font-family:var(--serif);color:var(--ink)}
 #book .bookTx .tagRow{display:none}
 #book .bookTx .newBadge{position:absolute;top:6px;right:6px;z-index:2;margin:0;font-size:8px;letter-spacing:.08em;padding:1px 5px;box-shadow:0 2px 6px -1px rgba(176,30,78,.55)}
+/* v146 (build-queue #6): the 図鑑 number line on every book card,
+   and the ？？？ sheet's silhouette in the detail sheet (the book
+   card itself reuses the memorial .silImg treatment). */
+#book .bookTx .bookNo{font-size:8px;font-weight:700;letter-spacing:.14em;color:var(--ink2)}
+#detailImg.silImg{filter:brightness(0);opacity:.45}
 /* --- the peak (zoom) card: the determined card at the LARGE
    type step. Brand -> name under the photo, price fixed in the
    bottom PRICE row, the tier badge in the same top-left seat and
@@ -7227,8 +7232,16 @@ function isNewItem(item){return !!(item&&state.found&&!(state.found[itemKey(item
 function hasUnseenNew(item){return !!(item&&state.found&&(state.found[itemKey(item)]>0)&&!state.seen[itemKey(item)]);}
 function openDetail(item,slot,count){
  const box=byId('detail');if(!box||!item)return;
- const img=byId('detailImg');img.dataset.fb='';img.src=item.img;img.alt=item.brand+' '+item.name;crImg(img,slot);
+ const owned=count??(state.found[item.id||item.source]||0);
+ const isMem=typeof isMemorialItem==='function'&&isMemorialItem(item);
+ // v146: an unowned piece (memorial aside - its sheet stays locked
+ // from the book) opens as a ？？？ sheet: the price shows, the
+ // photo / brand / name / attributes / stats stay hidden until
+ // the piece is acquired. The shop slot keeps its behaviour.
+ const masked=!owned&&!isMem;
+ const img=byId('detailImg');img.dataset.fb='';img.src=item.img;img.alt=masked?'？？？':item.brand+' '+item.name;crImg(img,slot);
  if(img.classList)img.classList.toggle('noMultiply',isModelPhoto(item)); // task020: model photos skip the stage multiply
+ if(img.classList)img.classList.toggle('silImg',masked); // v146: the ？？？ sheet keeps the photo a silhouette
  const dp=byId('detailPh');if(dp)dp.className='ph detailPh r'+rank(item); // v22.2: CSS rarity frame via the tier class (was the detailFrame PNG overlay)
  const tier=byId('detailTier');tier.textContent=tiers[rank(item)];tier.className='badge rk'+rank(item); // v44: the pill art carries the tier colour (style.css .badge.rkN); the label stays live text
  // v73: no blanket gender label any more - only an unmistakable
@@ -7237,23 +7250,21 @@ function openDetail(item,slot,count){
  // tinted pill at the head of the attribute chip row.
  const gtag=typeof genderTagOf==='function'?genderTagOf(item):null;
  const gender=gtag==='L'?'レディース':gtag==='M'?'メンズ':'';
- byId('detailSlot').textContent=labels[slot]+' · '+names[item.style];
- byId('detailBrand').textContent=item.brand;
- byId('detailName').textContent=displayItemName(item.name);
+ byId('detailSlot').textContent=masked?labels[slot]+' · '+bookNoLabel(item):labels[slot]+' · '+names[item.style];
+ byId('detailBrand').textContent=masked?'？？？':item.brand;
+ byId('detailName').textContent=masked?'？？？':displayItemName(item.name);
  const dfn=byId('detailFullName');
  // v63 (E): the sub-line exists to show the FULL name when the title
  // is shortened - when the title already equals the full name it
  // duplicates the line, so hide it (textContent stays, so the
  // test-ui pin on the full name still holds).
- if(dfn){dfn.textContent=item.name;dfn.hidden=(displayItemName(item.name)===item.name);}
+ if(dfn){dfn.textContent=masked?'':item.name;dfn.hidden=masked||(displayItemName(item.name)===item.name);}
  byId('detailPrice').textContent=yen(item.price);
- const owned=count??(state.found[item.id||item.source]||0);
  byId('detailOwn').textContent=owned?'所持 ×'+owned:'未獲得';
  // v84: memorial pieces show their own rarity (outside the
  // ladder) and, once owned, their provenance: whose hands the
  // piece came from, when it arrived, and her one line about it
  // (quoted from the CG-005 gift event).
- const isMem=typeof isMemorialItem==='function'&&isMemorialItem(item);
  if(isMem){
   if(dp)dp.className='ph detailPh rMemorial';
   tier.textContent='メモリアル';tier.className='badge rkMemorial';
@@ -7275,9 +7286,11 @@ function openDetail(item,slot,count){
  }
  if(owned>0&&!state.seen[itemKey(item)]){state.seen[itemKey(item)]=1;save();renderBook(false);}
  const attrs=byId('detailAttrs');attrs.replaceChildren();
- if(gtag){const gs=document.createElement('span');gs.className='genderChip '+(gtag==='L'?'gL':'gM');gs.textContent=gender;attrs.append(gs);}
- for(const chip of attrChips(item)){const s=document.createElement('span');s.className='attrChip';s.textContent=chip;attrs.append(s);}
- renderDetailStats(item);
+ if(!masked){ // v146: an unowned piece's attributes would name it - the ？？？ sheet shows none, and no stats either
+  if(gtag){const gs=document.createElement('span');gs.className='genderChip '+(gtag==='L'?'gL':'gM');gs.textContent=gender;attrs.append(gs);}
+  for(const chip of attrChips(item)){const s=document.createElement('span');s.className='attrChip';s.textContent=chip;attrs.append(s);}
+  renderDetailStats(item);
+ }else{const ds=byId('detailStats');if(ds)ds.replaceChildren();}
  renderShopSlot(item,byId('detailShop'));
  box.hidden=false;
  if(typeof playSE==='function')playSE('se-tap'); // task001: detail sheet opens
@@ -8924,6 +8937,20 @@ function bookCountsText(){
  const per=tiers.map((t,ti)=>{let oo=0,cc=0;catalog.forEach(g=>g.forEach(x=>{if(rank(x)===ti){cc++;if(state.found[x.id||x.source])oo++;}}));return t+' '+oo+'/'+cc;});
  return '収集中 · 全体 '+o+'／'+c+' · '+per.join(' · ');
 }
+// v146 (build-queue #6, first half): every catalog piece carries a
+// 図鑑 number - its 1-based position in the book's own order (the
+// catalog array order the すべて view renders in). The number is
+// the piece's public identity even while unowned: an unowned piece
+// shows as a ？？？ card (silhouette photo, brand / name hidden)
+// with only its price and number visible, and opens a ？？？
+// detail sheet on the same terms (see openDetail).
+let bookNoMap=null;
+function bookNoOf(item){
+ if(!bookNoMap){bookNoMap=new Map();let n=0;catalog.forEach(g=>g.forEach(x=>{bookNoMap.set(x.id||x.source,++n);}));}
+ return bookNoMap.get(item.id||item.source)||0;
+}
+function bookNoLabel(item){return 'No.'+String(bookNoOf(item)).padStart(4,'0');}
+function bookNoEl(item){const s=document.createElement('span');s.className='bookNo';s.textContent=bookNoLabel(item);return s;}
 function renderBook(reset){
  if(!bookActivated)return; // never build DOM before the catalog view is first opened (v15)
  if(reset)bookShown=50;
@@ -8943,11 +8970,29 @@ function renderBook(reset){
    const b=document.createElement('b');b.textContent='？？？';
    const nm=document.createElement('span');nm.textContent='？？？';
    const meta=document.createElement('small');meta.textContent=labels[e.slot]+' · 未獲得';
-   tx.append(rarEl(e.item),b,nm,meta);
+   tx.append(rarEl(e.item),b,nm,bookNoEl(e.item),meta);
    d.append(thumb,tx);
    book.append(d);
    continue;
   }
+  // v146: an unowned piece is a ？？？ card - silhouette photo,
+  // brand and name hidden, price and 図鑑 number visible. The
+  // detail sheet opens on the same terms (see openDetail).
+  if(!e.n){
+   const d=document.createElement('button');d.className='bookItem unknown rk'+rank(e.item);d.type='button';
+   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=e.item.img;img.className='silImg';crImg(img,e.slot);
+   const thumb=document.createElement('span');thumb.className='thumbStage';thumb.append(img);
+   const tx=document.createElement('span');tx.className='bookTx';
+   const b=document.createElement('b');b.textContent='？？？';
+   const nm=document.createElement('span');nm.className='bookName';nm.textContent='？？？';
+   const meta=document.createElement('small');meta.textContent=yen(e.item.price);
+   tx.append(rarEl(e.item),b,nm,bookNoEl(e.item),meta);
+   d.append(thumb,tx);
+   d.onclick=()=>openDetail(e.item,e.slot,e.n);
+   book.append(d);
+   continue;
+  }
+  // v146: (end of the unowned card)
   const d=document.createElement('button');d.className='bookItem rk'+rank(e.item)+((typeof isMemorialItem==='function'&&isMemorialItem(e.item))?' memorial':'');d.type='button';
   const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=e.item.img;crImg(img,e.slot);
   if(isModelPhoto(e.item)&&img.classList)img.classList.add('noMultiply');
@@ -8956,7 +9001,7 @@ function renderBook(reset){
   const b=document.createElement('b');b.textContent=e.item.brand;
   const nm=document.createElement('span');nm.className='bookName';nm.textContent=displayItemName(e.item.name);
   const meta=document.createElement('small');meta.textContent=yen(e.item.price); // v124 (task028): the catalog card face is name / price / rarity only - slot, owned count and tag chips live in the detail sheet
-  tx.append(rarEl(e.item),b,nm,meta);
+  tx.append(rarEl(e.item),b,nm,bookNoEl(e.item),meta);
   const tr=tagRowEl(e.item);if(tr)tx.append(tr);
   if(hasUnseenNew(e.item)){const nb=document.createElement('span');nb.className='newBadge';nb.textContent='NEW';tx.append(nb);}
   d.append(thumb,tx);
@@ -16350,4 +16395,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v145</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v146</div></body></html>
