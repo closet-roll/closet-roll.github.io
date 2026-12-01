@@ -131,7 +131,6 @@ details summary{cursor:pointer;font-weight:700;color:var(--ink)}
 #book,#recent{max-height:320px;overflow:auto}
 #recent a,.copy a,#posterArea a{display:block;color:var(--accent2);margin:.4rem 0}
 #posterArea img{width:min(100%,350px)}
-#stage.charging[data-tier=SSR] #pack{box-shadow:0 0 44px var(--rar-ssr),var(--shadow-float)}
 details label{display:inline-block;padding:6px}
 details label input[type=range]{vertical-align:middle;width:110px} /* task001: volume sliders */
 #challengeStatus:empty,#message:empty{display:none}
@@ -2612,7 +2611,7 @@ body.gacha-men .packFlap{clip-path:inset(0 0 90% 0)}
    label and the PRICE label leave the mini face (the detail sheet
    keeps both), the frame stack thins, and the stage runs at the
    catalog mini's 4/2.7 step. */
-#grid.compact{grid-template-columns:repeat(6,1fr);grid-auto-rows:1fr;gap:6px;margin-top:4px} /* v135: 1fr rows - both rows take the taller row's height, so all five cards are one size */
+#grid.compact{grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(168px,30vh,232px);gap:6px;margin-top:4px} /* v135: both rows share one height, so all five cards are one size. v141: the row height is a definite clamp (viewport-linked, capped) instead of 1fr - the half-and-half photo : copy split inside the card needs a definite card height to divide (content-sized rows collapse the split, measured in the v141 acceptance probes) */
 #grid.compact .card{grid-column:span 2;padding:5px;border-radius:18px}
 /* v135: all five cards share one size and one ratio - the second
    row centres its two cards in the same span-2 columns instead
@@ -2621,19 +2620,19 @@ body.gacha-men .packFlap{clip-path:inset(0 0 90% 0)}
 #grid.compact .card:nth-child(5){grid-column:4/6}
 #grid.compact .cardMat{padding:3px;border-radius:14px}
 #grid.compact .cardInner{border-radius:11px}
-#grid.compact .card .ph.stage{aspect-ratio:auto;height:72px} /* v136: the photo stage grows (64px in v135) - the mini face was all text; 72px is what the one-screen budget affords with two-line names */
+#grid.compact .card .ph.stage{aspect-ratio:auto;flex:1.13 1 0;min-height:0} /* v141 (user call 2026-12-01 19:41): photo : copy = half and half. The stage and the copy are flex shares of a definite-height card inner (rows are clamp-sized above; the copy's share is the rule at the .copy padding line below). The stage's grow carries a measured 1.13 compensation: at an even 1:1 grow the copy's content systematically takes ~53% (acceptance probes at three row heights), and 1.13 lands the rendered split at 106px : 106px on a 390x844 screen. v136-v140 fixed the stage at 72px and let the copy take everything else, which read as a wall of text with a thumbnail */
 #grid.compact .card .ph img.phImg{padding:10px 6px 6px}
 #grid.compact .card .ph.stage::after{bottom:8px;height:14px}
-#grid.compact .copy{padding:4px 6px 4px} /* v140: 2px repaid to the name field */
+#grid.compact .copy{padding:4px 6px 4px;flex:1 1 0;min-height:0;overflow:hidden} /* v140: 2px repaid to the name field. v141: the copy takes the other flex share of the card inner (see the stage rule above) - overflow hidden + the price row's margin-top:auto pin keep the price visible and let the name field absorb any squeeze on short screens */
 #grid.compact .brandRow{gap:4px}
-#grid.compact .brandRow .brand{font-size:8px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* v140: one uniform step down (with the name fix) - fewer brands reach the ellipsis in the 78px column */
+#grid.compact .brandRow .brand{font-size:7.5px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* v141: another uniform step down with the ratio rebalance - more of the long collaboration brands fit the one-line 78px column before the ellipsis (the one-line format itself stays) */
 #grid.compact .brandRow .slot{display:none}
-#viewGacha #grid.compact .copy .name{font-size:9.5px;line-height:1.3;margin:2px 0 3px;min-height:5.2em;-webkit-line-clamp:4} /* v140 (user call 2026-12-01): NO per-item fit - one uniform size and one uniform field for every card: 9.5px, four lines reserved (5.2em) and four lines allowed. Measured over the whole catalog at the card's 78px measure: at 9.5px every displayed name wraps within four lines (711 of 1,415 needed more than the old two), so nothing reaches the ellipsis any more. Wrapping is the premise; the field height is part of the card spec, so short names leave the same shape as long ones. */
+#viewGacha #grid.compact .copy .name{font-size:8.5px;line-height:1.3;margin:2px 0 3px;min-height:5.2em;-webkit-line-clamp:4} /* v140 (user call 2026-12-01): NO per-item fit - one uniform size and one uniform field for every card: four lines reserved (5.2em) and four lines allowed. Wrapping is the premise; the field height is part of the card spec, so short names leave the same shape as long ones. v141: the uniform size steps down 9.5px -> 8.5px for the photo:copy half-and-half split - at the narrower measure each line holds MORE characters, so the whole-catalog four-line guarantee only strengthens (re-measured over all 1,415 names for v141) */
 #grid.compact .tags{margin:0}
-#grid.compact .tags .styleTag{font-size:8.5px;padding:0 5px}
-#grid.compact .priceRow{margin-top:0} /* v140: 2px repaid to the name field */
+#grid.compact .tags .styleTag{font-size:8px;padding:0 5px}
+#grid.compact .priceRow{margin-top:0;padding-top:2px} /* v140: 2px repaid to the name field. v141: the price row's top padding steps down with the rest of the copy, buying its share of the half-and-half split */
 #grid.compact .priceRow .priceLabel{display:none}
-#grid.compact .priceRow .price{font-size:12px}
+#grid.compact .priceRow .price{font-size:11px}
 #grid.compact .copy a{display:none}
 /* v135: the unified result - the flip cover on the result cards
    (shared card-back art), the in-place half-turn fallback, the
@@ -2887,6 +2886,10 @@ main{padding-top:14px}
    halo, cross-fading with chargeGrow's steps like every
    other charge layer. Before, the stage drowned in gold
    while the pack stayed a blank white rectangle.
+   v141: the halo is a drop-shadow on the pack's alpha
+   silhouette (the box-shadow version showed its rectangle
+   on device); the tint steer is unchanged - the light
+   itself was confirmed good, only its edges were wrong.
    (5) a covered card betrays NOTHING: while .cardSealed
    stands, the frame, border and glow are one neutral dark
    for every tier and the SSR gem is gone - the tier's dress
@@ -2905,12 +2908,12 @@ main{padding-top:14px}
 @media (prefers-reduced-motion: reduce){
   #stage.handover,#viewGacha.resultIn #result,#viewGacha.resultIn #moreResult,#viewGacha.resultIn #gachaControls,#viewGacha.resultIn #grid .card{animation:none}
 }
-#stage.charging #pack{transition:transform var(--dur-quick) var(--ease-out),opacity var(--dur-quick) var(--ease-out),box-shadow .45s ease}
+#stage.charging #pack{transition:transform var(--dur-quick) var(--ease-out),opacity var(--dur-quick) var(--ease-out),filter .45s ease}
 #stage #pack .packLayer{transition:filter .45s ease}
-#stage.charging #pack{box-shadow:0 0 26px -6px rgba(255,244,214,.45),var(--shadow-float)} /* the neutral charge light itself - N keeps NO tier colour (the rarity-colors pin); the tier rules below add colour on top for R/SR/SSR */
-#stage.charging[data-tier=R] #pack{box-shadow:0 0 34px -4px rgba(var(--rbl),.55),var(--shadow-float)}
-#stage.charging[data-tier=SR] #pack{box-shadow:0 0 40px -4px rgba(var(--rpu),.62),var(--shadow-float)}
-#stage.charging[data-tier=SSR] #pack{box-shadow:0 0 48px -2px rgba(var(--gld),.72),var(--shadow-float)}
+#stage.charging #pack{box-shadow:none;filter:drop-shadow(0 0 14px rgba(255,244,214,.5))} /* v141 (user calls 2026-12-01 19:40 + 19:46): ONE change only - the halo follows the pack's ALPHA SILHOUETTE (drop-shadow), never its box. The v140 box-shadow halo read on device as a gold rectangle floating around the pack: its straight edges were the whole problem. The presentation itself (the light's strength, the tint steer below) was confirmed GOOD as it stood, so the tint rules are byte-identical to v140 - do not thin them. The neutral charge light itself - N keeps NO tier colour (the rarity-colors pin); the tier rules add colour on top for R/SR/SSR */
+#stage.charging[data-tier=R] #pack{filter:drop-shadow(0 0 18px rgba(var(--rbl),.55))}
+#stage.charging[data-tier=SR] #pack{filter:drop-shadow(0 0 22px rgba(var(--rpu),.62))}
+#stage.charging[data-tier=SSR] #pack{filter:drop-shadow(0 0 26px rgba(var(--gld),.72))}
 #stage.charging[data-tier=R] #pack .packLayer{filter:sepia(.25) hue-rotate(168deg) saturate(1.7) brightness(1.03)}
 #stage.charging[data-tier=SR] #pack .packLayer{filter:sepia(.28) hue-rotate(222deg) saturate(1.6) brightness(1.03)}
 #stage.charging[data-tier=SSR] #pack .packLayer{filter:sepia(.34) saturate(1.4) brightness(1.05)}
@@ -8875,9 +8878,51 @@ function closeGiftPresentation(){
 // default, so old saves keep working.
 function gachaMode(){ return state.gachaMode==='L' ? 'L' : 'M'; }
 function setGachaMode(m){
+  const prev=gachaMode();
   state.gachaMode = m==='M' ? 'M' : 'L';
   save();
-  renderGachaMode();
+  if(prev===gachaMode()){ renderGachaMode(); return; }
+  animatePackSwap(gachaMode()==='L'?1:-1);
+}
+// v141 (user call 2026-12-01 19:44): a mode flip is a small
+// carousel, not a cut - the old pack slides out along the
+// switch direction and the new pack enters from the other
+// side. Ladies sits right of mens (the segment / dots /
+// arrows all read that way), so a ladies flip travels left
+// (dir=1: out to -X, in from +X) and a mens flip mirrors it;
+// the swipe agrees (a left swipe flips to ladies and the
+// pack follows the hand). renderGachaMode fires at the
+// midpoint, so the face, chip, dots, segment and arrows all
+// flip together with the entering pack. Every switch path
+// (segment / arrows / swipe) funnels through setGachaMode,
+// so the ceremony is identical everywhere. A flip that
+// cannot run (pack staged mid-ceremony, no WAAPI, reduced
+// motion) lands instantly, exactly as before; a second flip
+// mid-flight cancels the first and lands instantly too.
+let packSwapBusy=false;
+function animatePackSwap(dir){
+  const pack=byId('pack');
+  if(packSwapBusy){
+    if(pack&&typeof pack.getAnimations==='function')pack.getAnimations().forEach(a=>a.cancel());
+    packSwapBusy=false; renderGachaMode(); return;
+  }
+  if(!pack||!pack.parentElement||pack.parentElement.id!=='packRow'||typeof pack.animate!=='function'||
+     (typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    renderGachaMode(); return;
+  }
+  packSwapBusy=true;
+  const w=(pack.offsetWidth||172)+24;
+  const out=pack.animate(
+    [{transform:'translateX(0px)',opacity:'1'},{transform:'translateX('+(-dir*w)+'px)',opacity:'.15'}],
+    {duration:140,easing:'ease-in',fill:'forwards'});
+  out.onfinish=()=>{
+    renderGachaMode();
+    if(!pack.parentElement||pack.parentElement.id!=='packRow'){ packSwapBusy=false; return; }
+    const inn=pack.animate(
+      [{transform:'translateX('+(dir*w)+'px)',opacity:'.15'},{transform:'translateX(0px)',opacity:'1'}],
+      {duration:170,easing:'ease-out',fill:'forwards'});
+    inn.onfinish=()=>{ inn.cancel(); packSwapBusy=false; };
+  };
 }
 function renderGachaMode(){
   const mode=gachaMode();
@@ -14524,10 +14569,15 @@ function finish(showEffects=false) {
   // v40 slimming (user directive 2026-11-25): the #outcome banner is
   // gone - it stacked a classification label, a second headline and
   // an auto comment on top of the one gold title and Mirei's review.
-  // The verdict values still drive the ceremony (celebrate / peak /
-  // share text below); they are simply no longer rendered as a card.
-  if(showEffects===true && !gentle() && (theme!=='mix'||items.some(x=>rank(x)===3))){if(deferResultFx){const th=theme;pendingResultFx=()=>celebrate(th);}else celebrate(theme);} // v135: on the unified result the celebration waits for the last flip
-  else if(showEffects===true && !gentle() && isCloset && score.overall>=85) celebrate('jackpot'); // high-score celebration (task027: room only - on the gacha result a score-band celebration would leak the very judgement the screen no longer shows)
+  // The verdict values still drive the peak moment and the share
+  // text below (v141: no longer the celebrate rain); they are
+  // simply not rendered as a card.
+  // v141 (user call 2026-12-01): the score-linked particle rain is
+  // RETIRED at both ends - no verdict-theme celebrate on the gacha
+  // result (it also contradicted task027: no scoring judgement on
+  // that screen) and no jackpot / bust rain on the room result.
+  // celebrate() itself stays: the room's affection hearts
+  // (hearts / heartsSoft, via extras.js) are not score-linked.
   if(!handoverFade)byId('stage').hidden = true; // v140: during the landing crossfade the stage stays standing as the fading overlay (landFromStage settles it)
   byId('scores').classList.toggle('award',showEffects===true && !gentle());
   byId('result').hidden = false;
@@ -14822,6 +14872,10 @@ function stagePackFor(){
   const mode=(typeof gachaMode==='function')?gachaMode():'L';
   const art=mode==='M'?CR_PACK_BOUTIQUE.MEN:CR_PACK_BOUTIQUE.WOMEN;
   const other=mode==='M'?CR_PACK_BOUTIQUE.WOMEN:CR_PACK_BOUTIQUE.MEN;
+  // v141: warm the OTHER mode's face once - the mode carousel
+  // (extras.js animatePackSwap) swaps the face mid-slide, and
+  // an unloaded entering pack would flash blank.
+  if(!stagePackFor._pre){stagePackFor._pre=1;const _pre=new Image();_pre.src=other;}
   im.onerror=()=>{im.onerror=null;im.src=other;};
   im.src=art;
   // v131: the seal flap is a second copy of the SAME sealed art,
@@ -15077,21 +15131,32 @@ function flipCardAt(i){
 }
 function revealAllNow(){
   if(!revealState||revealState.done)return;
-  const grid=byId('grid');
-  let topCue=0;
-  const adds=[]; // v140: the mass opening still pays each price into the total, in flip order
-  while(revealState.queue.length){
-    const i=revealState.queue.shift();
-    const cell=grid&&grid.children[i];
-    if(cell){if(typeof springSettleCard==='function')springSettleCard(cell);const cov=cell.querySelector('.cardCover');if(cov)cov.remove();cell.classList.remove('flipHalf','cardSealed');cell.style.transform='';}
-    adds.push(selected()[i].price||0);
-    topCue=Math.max(topCue,rank(selected()[i]));
-  }
-  adds.forEach((a,k)=>schedule(()=>bumpResultTotal(a,240),k*110));
-  cue(topCue); // one voice for the batch, not five at once
-  if(typeof playSE==='function')playSE('se-flip'); // task001: batch flip, one voice (v127: no fanfare - see flipRevealCell)
-  revealState.done=true;
-  revealFlourish();
+  const batch=revealState,rest=batch.queue.slice();
+  if(!rest.length)return;
+  batch.done=true; // the batch is committed: card taps and a second press are inert while it runs
+  // v141 (user call 2026-12-01 19:47): 全部めくる flips the
+  // cards IN PLACE, one after another, on this very screen -
+  // the v140 form stripped every cover in one synchronous
+  // pass, which read as a screen cut, not as cards turning.
+  // Simultaneous flips are not on the table: the spring flip
+  // carries each card to the screen centre, so five at once
+  // would collide there (the sequential cascade is the
+  // user's pre-approved fallback). The batch rides the very
+  // flip a tap uses (flipRevealCell, weakest first - the
+  // queue's standing order), so each price still spins into
+  // the total as its own card opens (the v140 count-up) and
+  // the flourish - the gate release included - fires off the
+  // last flip, exactly as a manual run ends. A step whose
+  // reveal was settled or replaced mid-batch (stopReveal /
+  // a new draw) stands down: those covers are not ours.
+  rest.forEach((slot,k)=>{
+    schedule(()=>{
+      if(revealState!==batch)return;
+      const at=batch.queue.indexOf(slot);if(at<0)return;
+      batch.queue.splice(at,1);
+      flipRevealCell(slot);
+    },k*400);
+  });
 }
 function stopReveal(){
   revealState=null;
@@ -15346,7 +15411,7 @@ if(gachaHomeEl&&gachaHomeEl.addEventListener){
 // draws, and the badge / line / stats / gauge / gifts carry
 // no draw handler at all.
 const homeDrawBtnEl=byId('homeDrawBtn');if(homeDrawBtnEl)homeDrawBtnEl.onclick=()=>{openPack()};
-byId('skip').onclick=()=>finish();
+byId('skip').onclick=()=>startUnifiedResult(); // v141 (user call 2026-12-01 19:48): the skip skips the CEREMONY only - it lands on the same covered result as the full run (covers on, total at ¥0, the reveal gate up), never on the settled screen. startUnifiedResult is the normal landing (finish + buildReveal), so the teardown, the deferred celebration and the flip flow after it are identical by construction.
 // v87: the result screen's way back - settles nothing, records
 // nothing; it lands on the gacha home state (extras.js).
 const homeBtnEl=byId('homeBtn');if(homeBtnEl)homeBtnEl.onclick=()=>{if(typeof goGachaHome==='function')goGachaHome();};
@@ -15457,4 +15522,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v140</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v141</div></body></html>
