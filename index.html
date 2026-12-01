@@ -2416,7 +2416,7 @@ body:has(#viewGacha:not([hidden])>#gachaHome:not([hidden])) #viewGacha{backgroun
 #gachaHome #pack::after{content:'';position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:64%;height:15px;border-radius:50%;background:rgba(31,24,64,.34);filter:blur(5px);z-index:1;pointer-events:none}
 #gachaHome #homePackSlot{filter:drop-shadow(0 5px 10px rgba(31,24,64,.15))}
 @media (max-height:720px){#gachaHome #pack::after{bottom:-6px}}
-body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-image:linear-gradient(rgba(23,18,46,.66),rgba(23,18,46,.66)),url(assets/gacha-stage.webp),linear-gradient(155deg,#11112B,#282047 58%,#101226);background-size:auto,cover,auto;background-position:0 0,center,0 0;background-repeat:no-repeat}
+body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-image:linear-gradient(rgba(23,18,46,.66),rgba(23,18,46,.66)),url(assets/gacha-stage.webp),linear-gradient(155deg,#11112B,#282047 58%,#101226);background-size:auto,cover,auto;background-position:0 0,center,0 0;background-repeat:no-repeat;background-attachment:fixed,fixed,fixed} /* v139: every layer viewport-anchored - the art sits in layer 2 here, and the base shorthand's lone 'fixed' covers only layer 1, so a scroll-anchored art layer gets sized against the (collapsed) document area and stops a third of the way down the screen, leaving the dark band under the ceremony (the home rule escapes this only because its art is layer 1). With the stage itself now filling the view (the v139 flex rule), the fixed art reads as one full-screen stage. */
 body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])) #viewGacha{background-image:none}
 #stage.charging{background-color:transparent;background-image:radial-gradient(ellipse at 50% 70%,rgba(197,167,255,.53),transparent 42%),radial-gradient(ellipse at 18% 25%,rgba(84,104,184,.4),transparent 50%);border-radius:0}
 #revealFx{position:fixed;inset:0;border-radius:0}
@@ -2523,10 +2523,10 @@ body.gacha-men #stage #pack::after{width:66%}
    horizontal swipe across it tears the crimp band along the
    perforation (ladies 10.3% / mens 10.0% of the pack height,
    the v125 measurements) and the tear front follows the hand,
-   anchored at the edge the press started from. Untouched for
-   a beat - or tapped - the tear runs by itself (game.js
-   startPeelPhase / runPeelAuto; direction and slant hashed
-   from the draw code). Four copies of the SAME sealed art
+   anchored at the edge the press started from (direction and
+   slant hashed from the draw code). v139: the hand is the
+   only engine - no backstop, no release run-off; the front
+   stays where the hand leaves it. Four copies of the SAME sealed art
    divide the labour, every one clipped from the tear front in
    game.js (applyPeel), so the layers can never disagree about
    where the pack is open:
@@ -2544,11 +2544,11 @@ body.gacha-men #stage #pack::after{width:66%}
    it opens (JS-driven from the front), blooms at completion
    (packSpillBloomFx: leak -> spread -> fade, a radial bloom
    with no rectangle edge to clip on and no mid-flight cut),
-   the motes escape, and five shapes of pure light
-   (.peelGlowCard - no card face, no card back anywhere: the
-   contents wrapped in light) rise out of the mouth before
-   the handover. This block sits before the v76 marker so the
-   widget build carries it too. --- */
+   and the motes escape. v139: that is ALL that leaves the
+   pack - the v136 light-card extraction is retired (the
+   rising blocks read as unidentified objects); the bloom
+   alone joins the tear to the result. This block sits before
+   the v76 marker so the widget build carries it too. --- */
 .packBox{perspective:640px}
 .packFlap{z-index:4;object-fit:contain;clip-path:inset(0 0 89.7% 0)}
 body.gacha-men .packFlap{clip-path:inset(0 0 90% 0)}
@@ -2584,18 +2584,8 @@ body.gacha-men .packFlap{clip-path:inset(0 0 90% 0)}
  18%{opacity:1}
  100%{opacity:0;transform:translate(var(--mx,6px),-64px) scale(1.05)}
 }
-/* the extraction: five cards of light lift out of the mouth,
-   fan a little, and dissolve into the bloom - the physical
-   "taken out of the pack" beat between the tear and the
-   result, with no face and no back ever shown. */
-.peelGlowCard{position:absolute;z-index:6;border-radius:8px;background:radial-gradient(ellipse at 50% 36%,rgba(255,255,252,.98),rgba(255,241,203,.78) 52%,rgba(255,226,150,0) 78%);box-shadow:0 0 22px 6px rgba(255,236,180,.45);opacity:0;pointer-events:none;animation:peelGlowFx .78s ease-out both}
-@keyframes peelGlowFx{
- 0%{opacity:0;transform:translate(-50%,8px) rotate(var(--gr,0deg)) scale(.5)}
- 25%{opacity:.95}
- 100%{opacity:0;transform:translate(-50%,-96px) rotate(var(--gr,0deg)) scale(1.14)}
-}
 @media (prefers-reduced-motion: reduce){
-  #stage.peeling .packSpill,#stage.bloom .packSpill,#stage.bloom .packMotes i,.peelGlowCard{animation:none}
+  #stage.peeling .packSpill,#stage.bloom .packSpill,#stage.bloom .packMotes i{animation:none}
 }
 
 /* --- task027 (v132): the gacha result carries no scoring ---
@@ -2676,6 +2666,7 @@ body.gacha-men .packFlap{clip-path:inset(0 0 90% 0)}
 #viewGacha{display:flex;flex-direction:column;min-height:100%}
 #viewGacha[hidden]{display:none}
 #viewGacha>*{flex:none}
+#viewGacha>#stage:not([hidden]){flex:1 1 auto;align-content:center} /* v139 (user call 2026-12-01): the ceremony stage fills the whole view - at its natural height it ended a third of the way down the screen and the rest read as a dark band under an embedded panel. While the stage stands it grows to the view's full height (the controls settle under it) and the pack centres in the taller stage; the body backdrop (the same stage art, body:has) covers the app shell's padding ring, so the composition reads as one full-screen stage. */
 #viewGacha #moreResult{position:relative;z-index:1}
 #viewGacha #result:not([hidden]) ~ #moreResult{margin-top:auto} /* the selector must outrank the noScore sibling margin rule, or the push-to-bottom silently never engages */
 #viewGacha #gachaControls{position:relative;z-index:1}
@@ -14517,7 +14508,6 @@ function resetPackStage(){
   peel=null;
   const els=peelEls(); // the ceremony writes inline styles on these five only - clearing the attribute reseals them all
   for(const el of [els.base,els.flap,els.strip,els.mouth,els.spill])if(el)el.removeAttribute('style');
-  document.querySelectorAll('#pack .peelGlowCard').forEach(el=>el.remove());
   stopPouchAnim(); // v59: the opening animation never outlives the ceremony
 }
 // v136: the peel (user call 2026-12-01: the v131 fold-back is
@@ -14529,15 +14519,19 @@ function resetPackStage(){
 // pack is open. The front advances with the player's swipe
 // across the pack, anchored at the edge the press started
 // from (the gesture wiring sits at the bottom of this file);
-// untouched for a beat, or tapped, the tear runs by itself -
-// its direction and diagonal slant hashed from the draw code,
-// so the ceremony never perturbs the RNG stream (the
+// its direction and diagonal slant are hashed from the draw
+// code, so the ceremony never perturbs the RNG stream (the
 // chargeGrow rule). The rip sound fires at the CATCH - the
-// moment the band first gives - on every path. Completion
-// runs the strip off in the tear direction, blooms the spill
-// (leak -> spread -> fade) and lifts five shapes of light out
-// of the mouth before the handover: the contents are TAKEN
-// OUT of the pack, never shown - no face, no back.
+// moment the band first gives. v139 (user call 2026-12-01):
+// the tear is the player's ALONE - the v136 backstop and the
+// release run-offs are retired, so an untouched pack waits,
+// sealed, forever (the skip button is the only way out), and
+// a released front stays exactly where the hand left it.
+// Completion runs the strip off in the tear direction and
+// blooms the spill (leak -> spread -> fade) before the
+// handover - the v136 extraction (five shapes of light rising
+// out of the mouth) is retired too: nothing object-like is
+// emitted, the light alone joins the tear to the result.
 const PEEL_LINE={L:10.3,M:10.0}; // the perforation, % of pack height (v125 measurements; style.css holds the sealed rest clips)
 let peel=null;
 function peelLinePct(){return document.body&&document.body.classList.contains('gacha-men')?PEEL_LINE.M:PEEL_LINE.L;}
@@ -14588,9 +14582,13 @@ function startPeelPhase(){
   peel={dir:roll%2?1:-1,slant:(roll>>3)%2?1.7:-1.7,front:0,caught:false,done:false,busy:false,track:null,travel:0};
   stage.classList.add('peeling');
   applyPeel(0);
-  schedule(()=>{runPeelAuto();},1000); // the backstop: untouched, the tear runs by itself - the ceremony never waits
+  armPeelAuto(); // v139: a no-op here - the tear waits for the player's hand, however long that takes. The widget build replaces this stub with its auto tear (its ceremony carries no gesture wiring - the v136 split, kept).
 }
+function armPeelAuto(){}
 function runPeelAuto(){
+  // v139: reached ONLY from the widget build's armPeelAuto (the
+  // auto tear is that build's whole ceremony). On Pages nothing
+  // calls this - the tear is the player's alone.
   const my=peel;if(!my||my.done||my.busy||my.caught)return;
   // resist-then-give: the band strains, breathes back a hair,
   // then the rip runs (the v131 fold's timing track, kept).
@@ -14613,20 +14611,13 @@ function completePeel(curve,dur){
       els.strip.style.opacity='0';
     }
     if(st){st.classList.remove('peeling','tearing');st.classList.add('bloom');}
-    spawnPeelGlow();
-    // the handover, through schedule() so a skip (cancel) drops it with the rest
-    schedule(()=>{if(typeof setBgmDuck==='function')setBgmDuck(false);const stage=byId('stage');if(!stage)return;stage.hidden=true;stage.classList.remove('upgrade');stopPouchAnim();stopChargeVideo();startUnifiedResult();},700);
+    // v139: no extraction - the bloom alone (leak -> spread ->
+    // fade, .95s) joins the tear to the result, and the
+    // handover waits it out so the light is never cut mid-fade.
+    // Through schedule() so a skip (cancel) drops it with the rest.
+    schedule(()=>{if(typeof setBgmDuck==='function')setBgmDuck(false);const stage=byId('stage');if(!stage)return;stage.hidden=true;stage.classList.remove('upgrade');stopPouchAnim();stopChargeVideo();startUnifiedResult();},950);
   };
   requestAnimationFrame(step);
-}
-function spawnPeelGlow(){
-  const box=document.querySelector('#pack .packBox');if(!box)return;
-  const B=peelLinePct();
-  for(let i=0;i<5;i++){
-    const g=document.createElement('div');g.className='peelGlowCard';g.setAttribute('aria-hidden','true');
-    g.style.cssText=`left:${50+(i-2)*9}%;top:${B-9}%;width:21%;height:15%;--gr:${(i-2)*5}deg;animation-delay:${i*70}ms`;
-    box.append(g);
-  }
 }
 // v87: extras.js goGachaHome() calls this to abandon a ceremony
 // cleanly on a home landing - the draw flags clear and an
@@ -14714,18 +14705,16 @@ function resultApply(items,score,theme,kicker){
   if(tt)tt.textContent='';
 }
 // --- phase 1: the reveal state machine ---
-// Cards sit face-down in slot order and flip in rarity-ascending
-// order (v29 A1: the ladder climbs, the best card lands last and
-// takes the flourish). Flip starts pace at 480ms; an SR flip gets
-// a 580ms approach and an SSR flip 700ms, so the last card is
-// fully face-up within ~3s of the landing even in the worst case
-// (measured: design/v46-audit + CHANGES-v46.md). The Shadowverse
-// rule holds throughout: ceremony, never waiting
-// - flips run 0.45s and a tap advances the next one immediately,
-// killing the pending timer). v135: the result is already settled
-// underneath (startUnifiedResult ran finish() first) - the ladder
-// only opens the covers, and the flourish releases the stashed
-// celebration. 全部めくる snaps the rest open at once.
+// Cards sit face-down in slot order under their covers; the
+// rarity-ascending queue (v29 A1) still records the order the
+// covers were laid, but v139 (user call 2026-12-01) retires
+// the timed ladder: NOTHING flips on a timer. A card opens
+// only when the player taps THAT card (flipCardAt), in
+// whatever order they choose, and 全部めくる remains as the
+// one explicit open-everything action. v135: the result is
+// already settled underneath (startUnifiedResult ran
+// finish() first) - the flips only open the covers, and the
+// flourish (last cover off) releases the stashed celebration.
 let revealState=null;
 function revealCellEl(item,i){
   const tier=rank(item);
@@ -14780,12 +14769,12 @@ function revealCellEl(item,i){
 function startUnifiedResult(){
   // v135: the one-screen result - settle first (finish renders the
   // total, the five cards and the buttons, and stashes its
-  // celebration behind deferResultFx), then cover the cards and
-  // start the ladder on them.
+  // celebration behind deferResultFx), then cover the cards.
+  // v139: the covers then WAIT - the first flip is the player's
+  // tap, never a timer.
   pendingResultFx=null;deferResultFx=true;
   finish(true);
   buildReveal(selected());
-  scheduleRevealFlip(250);
 }
 function buildReveal(items){
   // v135: the flips run on the result screen's own cards - finish()
@@ -14810,7 +14799,7 @@ function buildReveal(items){
   const flipOrder=selected().map((item,i)=>i).sort((a,b)=>rank(selected()[a])-rank(selected()[b])||a-b);
   const queue=[];
   for(const i of flipOrder){ queue.push(i); }
-  revealState={queue,timer:null,done:false}; // v127: the task030 flourished flag went with its SE (the pull sounds only the tear now)
+  revealState={queue,done:false}; // the queue is now just the set of still-covered slots (v139: no timer rides it)
   const all=byId('flipAll');if(all)all.hidden=false;
 }
 function flipRevealCell(i){
@@ -14819,20 +14808,16 @@ function flipRevealCell(i){
   const cov=cell.querySelector('.cardCover');if(!cov)return; // already open
   const tier=rank(selected()[i]);
   // v135: the flip rides the result card itself. On Pages the
-  // spring zoom (spring-fx moves the card to the centre, turns it
-  // there - the cover comes off at the edge-on midpoint - and
-  // settles it back, reporting the cycle length so revealAdvance
-  // can pace the next flip). Everywhere else a half-turn fallback
-  // does the same turn in place via a CSS transition.
-  let cycle=0;
-  if(typeof springCardFlip==='function')cycle=springCardFlip(cell,tier)||0;
-  if(!cycle){
+  // spring zoom (spring-fx turns the card in its slot - the
+  // cover comes off at the edge-on midpoint - and settles it
+  // back; v136: transform only, the slot never moves).
+  // Everywhere else a half-turn fallback does the same turn in
+  // place via a CSS transition.
+  if(!(typeof springCardFlip==='function'&&springCardFlip(cell,tier))){
     cell.classList.add('flipHalf');
     cell.style.transform='perspective(900px) rotateY(90deg)';
     setTimeout(()=>{cov.remove();cell.style.transform='perspective(900px) rotateY(0deg)';setTimeout(()=>{cell.classList.remove('flipHalf');cell.style.transform='';},200);},190);
-    cycle=400;
   }
-  if(revealState)revealState.cycle=cycle;
   if(tier>=2&&typeof lightBurstEl==='function')cell.append(lightBurstEl(tier));
   if(tier===3&&revealState&&!revealState.cheered){revealState.cheered=true;if(typeof fireConfetti==='function')fireConfetti(cell);} // task014: gold confetti, once per pull, on the SSR flip itself
   cue(tier);
@@ -14852,29 +14837,19 @@ function revealFlourish(){
   const all=byId('flipAll');if(all)all.hidden=true;
   if(pendingResultFx){const f=pendingResultFx;pendingResultFx=null;deferResultFx=false;f();}
 }
-function scheduleRevealFlip(ms){
-  if(!revealState)return;
-  // task014: while a zoom flip is travelling, the ladder waits out
-  // its cycle (+120 ms) instead of the base interval - the base
-  // pacing values at the call site are unchanged, and a tap still
-  // advances instantly.
-  if(revealState.cycle)ms=Math.max(ms,revealState.cycle+120);
-  revealState.timer=setTimeout(()=>{revealState.timer=null;revealAdvance();},ms);
-}
-function revealAdvance(){
+function flipCardAt(i){
+  // v139: the ONLY way a cover comes off (besides the explicit
+  // 全部めくる) - the player tapped card i itself. Any order:
+  // the queue is just the set of slots still covered.
   if(!revealState||revealState.done)return;
-  if(revealState.timer){clearTimeout(revealState.timer);revealState.timer=null;}
-  const i=revealState.queue.shift();
-  if(i===undefined)return;
+  const at=revealState.queue.indexOf(i);
+  if(at<0)return; // already open (or never covered)
+  revealState.queue.splice(at,1);
   flipRevealCell(i);
-  if(revealState.queue.length){
-    const nt=rank(selected()[revealState.queue[0]]);
-    scheduleRevealFlip(nt===3?700:nt===2?580:480);
-  }else revealState.done=true;
+  if(!revealState.queue.length)revealState.done=true;
 }
 function revealAllNow(){
   if(!revealState||revealState.done)return;
-  if(revealState.timer){clearTimeout(revealState.timer);revealState.timer=null;}
   const grid=byId('grid');
   let topCue=0;
   while(revealState.queue.length){
@@ -14889,7 +14864,6 @@ function revealAllNow(){
   revealFlourish();
 }
 function stopReveal(){
-  if(revealState&&revealState.timer)clearTimeout(revealState.timer);
   revealState=null;
   // v135: settling tears the flip state down wherever it stood -
   // covers come off the result cards and any mid-flip transform is
@@ -15027,10 +15001,11 @@ function openPack() {
   if(usePouchAnim){startPouchAnim();stage.classList.add('pouchAnimOn');}
   else stage.classList.add('opening');
   // v136: the pack starts SEALED and alone, and the peel phase
-  // arms (startPeelPhase): the player's swipe tears the band,
-  // or the backstop tear runs at ~1.15s. The rip sound fires
-  // at the catch inside applyPeel. Skip cancels this with the
-  // rest (the handover is scheduled from the peel's tail).
+  // arms (startPeelPhase): the player's swipe tears the band.
+  // v139: nothing else does - there is no backstop; the pack
+  // waits for the hand. The rip sound fires at the catch
+  // inside applyPeel. Skip cancels this with the rest (the
+  // handover is scheduled from the peel's tail).
   startPeelPhase();
   // v120 (task030): the poetic ceremony captions on #stageHint were removed by decision (2026-11-30) - the slot stays empty; #hint is the home tagline and the home is hidden here
   byId('status').textContent = 'パック開封中';
@@ -15054,16 +15029,14 @@ function openPack() {
   // there is no separate reveal screen and no phase-2 gate.
   // startUnifiedResult() settles the ONE result screen first
   // (finish(true), its celebration stashed) and the flips then
-  // run on that screen's own cards, on the same ladder state
-  // machine (rarity ladder, tap to advance, 全部めくる for all
-  // at once); the flourish releases the stashed celebration.
+  // run on that screen's own cards; the flourish releases the
+  // stashed celebration. v139: the flips are the player's taps
+  // (see the reveal block) - nothing advances on a timer.
   // v136: the handover itself is the peel's tail now - the tear
-  // completes, the strip flies off, the spill blooms and the
-  // light-cards lift out, and only then does peelHandover()
-  // (scheduled from completePeel) land here. An untouched pack
-  // lands at ~2.26s (backstop 1.0s + the 0.56s tear + the 0.7s
-  // tail - the v131 measure), a swiped pack sooner; skip
-  // settles instantly as ever.
+  // completes, the strip flies off and the spill blooms, and
+  // only then does the tail (scheduled from completePeel) land
+  // here. v139: an untouched pack never lands - it waits for
+  // the player's tear; skip settles instantly as ever.
 }
 function restore(viaHash) {
   if(/^#v1-[0-3]{4}$/.test(location.hash)) { location.replace('legacy.html'+location.hash); return; }
@@ -15168,23 +15141,25 @@ if(stageEl&&stageEl.addEventListener){
 // THIS one performs the tear once the ceremony is running. A
 // horizontal drag across the pack tears the crimp band: the
 // tear anchors at the edge nearest the press and the front
-// advances with the hand's travel in that direction (a ~72%
-// traverse completes it). Releasing past halfway lets the
-// tear run off by itself at once; releasing early leaves the
-// band part-torn for a beat, then the tear finishes itself
-// (a hesitant hand never strands the ceremony). The drag
-// never steers the pack itself (no lean - the tear IS the
-// motion), and vertical page scroll is untouched
-// (touch-action:pan-y on #stage in style.css).
+// advances with the hand's travel in that direction; the
+// front reaching the end of its traverse (a ~72% drag across
+// the pack) completes the tear. v139 (user call 2026-12-01):
+// the hand is the ONLY engine - releasing the drag leaves the
+// front exactly where it stands (no run-off past halfway, no
+// delayed finish, no spring-back), and the next drag picks
+// the tear up from there. The drag never steers the pack
+// itself (no lean - the tear IS the motion), and vertical
+// page scroll is untouched (touch-action:none while the peel
+// is armed, style.css).
 function initPeelGesture(){
   if(!stageEl||!stageEl.addEventListener)return;
   stageEl.addEventListener('pointerdown',e=>{
     if(!peel||peel.done||peel.busy||peel.track)return;
     const pk=byId('pack');if(!pk||!e.target||(e.target!==pk&&!(typeof pk.contains==='function'&&pk.contains(e.target))))return;
     const r=pk.getBoundingClientRect();if(!r.width)return;
-    peel.dir=(e.clientX-r.left)<r.width/2?1:-1; // the tear runs away from the edge the hand took hold of
+    if(!peel.caught)peel.dir=(e.clientX-r.left)<r.width/2?1:-1; // the tear runs away from the edge the hand took hold of - and keeps that direction once the band has caught, so a resumed drag never mirrors the tear
     peel.track={id:e.pointerId,x:e.clientX,w:r.width};
-    peel.travel=0;
+    peel.travel=peel.front*peel.track.w*0.72; // v139: a fresh drag resumes the tear where the last hand left it
   });
   stageEl.addEventListener('pointermove',e=>{
     if(!peel||peel.done||peel.busy||!peel.track||e.pointerId!==peel.track.id)return;
@@ -15192,13 +15167,11 @@ function initPeelGesture(){
     if(dx>0){peel.travel+=dx;peel.track.x=e.clientX;}
     const f=Math.min(1,peel.travel/(peel.track.w*0.72));
     if(f>peel.front)applyPeel(f);
+    if(f>=1)completePeel(); // the front reached the far edge: the tear completes
   });
   const peelEnd=e=>{
     if(!peel||!peel.track||(typeof e.pointerId==='number'&&e.pointerId!==peel.track.id))return;
-    peel.track=null;
-    if(peel.done||peel.busy)return;
-    if(peel.front>=0.5)completePeel();
-    else if(peel.front>0.01)schedule(()=>{if(peel&&!peel.done&&!peel.track)completePeel();},900);
+    peel.track=null; // v139: the front stays where the hand left it - nothing runs, nothing springs back
   };
   stageEl.addEventListener('pointerup',peelEnd);
   stageEl.addEventListener('pointercancel',peelEnd);
@@ -15207,13 +15180,21 @@ initPeelGesture();
 const peakEl=byId('peakOverlay');if(peakEl&&peakEl.addEventListener)peakEl.addEventListener('click',()=>{peakEl.hidden=true;});
 // v46: the phase gates. v135: the phase-2 gate is retired with the
 // two-stage flow - the result settles at the handover and the
-// flips run on it; 全部めくる (#flipAll) opens the remaining
-// cards at once; a tap on the card field advances the next flip
-// (the Shadowverse rule - input during the ceremony is never
-// eaten), and the capture phase keeps that tap from opening a
-// card's detail sheet while the ladder is still running.
+// flips run on it. v139: the flips are per-card taps - tapping a
+// covered card flips THAT card (flipCardAt), tapping anywhere
+// else on the field does nothing, and 全部めくる (#flipAll)
+// stays as the explicit open-everything action. The capture
+// phase keeps a tap from opening a card's detail sheet while
+// covers remain; once every card is open the field is the
+// plain result again and taps reach the cards as usual.
 const flipAllBtn=byId('flipAll');if(flipAllBtn)flipAllBtn.onclick=()=>revealAllNow();
-const gridTapEl=byId('grid');if(gridTapEl&&gridTapEl.addEventListener)gridTapEl.addEventListener('click',e=>{if(revealState&&!revealState.done){e.preventDefault();e.stopPropagation();revealAdvance();}},true);
+const gridTapEl=byId('grid');if(gridTapEl&&gridTapEl.addEventListener)gridTapEl.addEventListener('click',e=>{
+  if(!revealState||revealState.done)return;
+  e.preventDefault();e.stopPropagation();
+  let cell=e.target;
+  while(cell&&cell.parentElement!==gridTapEl)cell=cell.parentElement;
+  if(cell)flipCardAt([...gridTapEl.children].indexOf(cell));
+},true);
 window.addEventListener('hashchange',()=>restore(true));
 restore();
 stagePackFor();
@@ -15234,4 +15215,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v138</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v139</div></body></html>
