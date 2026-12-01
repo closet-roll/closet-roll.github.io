@@ -9928,7 +9928,20 @@ const MIREI_FACE_SRC={
  // paths now hold real 192px webp art.
  surprise:'assets/mirei-icon-surprise.webp',
  hide:'assets/mirei-icon-hide.webp',
- avert:'assets/mirei-icon-avert.webp'};
+ avert:'assets/mirei-icon-avert.webp',
+ // v144: the bust-extra three (Pome, adopted 2026-11-30; design
+ // room-variant-mapping section 4), processed through the
+ // v103-final pipeline into the same 192px frame as the nine.
+ // Registered so the resolver can reach them; their firing
+ // slots are the section-4 ones and no new ones are invented
+ // here: shy-max is the Lv4 climax rung (tier-story peaks,
+ // never plain conversation), sad is the listening / comfort
+ // receptacle and confused the question-perplexity one. No
+ // event carries those moods yet and no icon-side temperature
+ // band speaks them, so - like the pre-shy paths in v68 -
+ // they wait registered for the later adoption stage.
+ sad:'assets/mirei-icon-sad.webp','shy-max':'assets/mirei-icon-shy-max.webp',
+ confused:'assets/mirei-icon-confused.webp'};
  // v61: the fullbody portraits are NOT placed anywhere in the
  // current UI (review + home both removed) - the files stay in
  // work/assets for later use.
@@ -10270,8 +10283,9 @@ function bgmVolume() { try { return (typeof state !== 'undefined' && state && st
 function seEnabled() { try { return !!(typeof state !== 'undefined' && state && state.sound); } catch { return false; } }
 function seVolume() { try { return (typeof state !== 'undefined' && state && state.seVol != null) ? clamp01(state.seVol) : 0.8; } catch { return 0.8; } }
 
-// --- track selection (pure): home/gacha/catalog/mypage -> title,
-// closet (ミレイの部屋) -> room, an active duel -> battle. ---
+// --- track selection (pure): the BGM follows the TAB (v144) -
+// gacha/catalog/mypage -> title, closet (ミレイの部屋) -> room,
+// battle -> battle. An active duel is battle on any view. ---
 // v91: there is NO `battle` global. An active duel is the battle-ui.js
 // round state: btlRound is set by battleStartRound() and cleared by
 // battleDiscardRound(); btlMatch (matching) and btlClash (the face-off)
@@ -10287,6 +10301,11 @@ function battleActive() {
 function trackForView(view, inBattle) {
   if (inBattle) return 'battle';
   if (view === 'closet') return 'room';
+  // v144: the battle TAB wears the battle track from the moment it
+  // is shown - until now it kept the title track until a duel
+  // existed, and nothing re-called syncBgm at round start/end, so
+  // the switch the tab model promised never actually happened.
+  if (view === 'battle') return 'battle';
   return 'title';
 }
 function desiredBgmTrack() {
@@ -16253,4 +16272,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v143</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v144</div></body></html>
