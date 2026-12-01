@@ -7642,10 +7642,29 @@ const PERSONA_PLUS_V={
 const PERSONA_SEVERE=['pattern','season','inner','indoor','statement','dressmix'];
 // CG-007 トラック3：相談の総評バリエーション（T3-V01〜V20）
 // 合う側10件（plus）／苦手側10件（minus）。各件は条件ラベル（cond）＋
-// 2〜3行の文面セット。発火条件の対応付けは Q2 の対応表案
-// （PERSONA_T3V_MAP）どおりで、うゆ の回答後に outfitReview へ
-// 配線する。現状はプールへの登録と条件ラベルの保持までで、総評の
-// 文面には出ない（outfitReview からは呼ばれていない）。
+// 2〜3行の文面セット。
+// v150：Q2 対応付けを確定し、outfitReview へ配線した。発火は相談
+// （closet）の総評のみ。personaT3VSignals がコーデからシグナルを
+// 決定的に判定し、personaT3VFor が帯ゲート（plus＝絶賛帯 85点以上／
+// minus＝band1〜3・scold・exasperated）の中でのみ最も具体的な
+// シグナルを1つ選ぶ。rage・relief・smitten・flutter は従来どおり
+// 優先され、T3-V がそれらを押しのけることはない。シグナルが無い
+// コーデは従来プールにフォールバックする。
+// Q2 案からの確定時の変更（実データで検証した結果）：
+//  - V09：案の 'finding:colorFloat' は診断側では「色が浮いている」
+//    否定所見（color軸<55）であり、V09 の文面（効いている差し色への
+//    賛辞）と意味が逆だったため、'needs-signal:accent-point'
+//    （モノトーン基調＋差し色1点が色軸>=72 で効いている）へ変更。
+//  - V13／V14／V15：案の 'offense:multi' は personaOffense の rage
+//    帯と重なり、rage を押しのけない原則では永遠に発火できないため、
+//    素材側の装飾過多シグナル 'needs-signal:over-decorated'
+//    （＋ロゴは 'needs-signal:logo+decor'）へ付け替えた。
+//  - V20：'offense:gap' は personaOffense の gap ではなく、エンジン
+//    側の格段差シグナル（score.junkGap、バッグ／小物スロット）を指す
+//    ものとして確定。rage に達した場合は従来どおり rage が優先。
+//  - 'axes:silhouette-high'：score.axes.silhouette は 60 起点で大半の
+//    コーデが 60 に張り付くため単独では弁別できない。主役アイテムの
+//    supplement volume=3（形で主張する一着）を実体として確定した。
 const PERSONA_T3V=[
  {id:"T3-V01",side:"plus",cond:"構築的なシルエット",lines:["肩の線の作り方、これよ。服が体に着せられてるんじゃなくて、設計されてる顔をしてる。", "素材と形で勝負する組み合わせは、声を張らなくても目を引くのよ。", "文句のつけようがないわ。このまま出しなさい。"]},
  {id:"T3-V02",side:"plus",cond:"解体と再構築のニュアンス",lines:["崩し方が計算されてるわね。ただのラフさとは違う、意図のある崩しよ。", "こういう一着を中心に置ける人は、組み立ての芯が強い。", "好きよ、この感じ。次も見せて。"]},
@@ -7668,11 +7687,12 @@ const PERSONA_T3V=[
  {id:"T3-V19",side:"minus",cond:"安っぽい光沢",lines:["遠目には華やかでも、近づくと安さが出る組み合わせね。", "服は写真の中だけに存在するんじゃないの。実物の質で選ぶ目を持って。", "今日の一式は、その一点のせいで全体の格が引っ張られてるわ。"]},
  {id:"T3-V20",side:"minus",cond:"格の段差が目立つ安い小物での水増し",lines:["良い服を揃えたのに、最後の小物で全部崩れてるわ。", "格の段差はね、目立たないようで一番目立つの。安いもので場を水増しすると、良い品まで安く見える。", "小物こそ、確かなものを一つ。それができない日は、持たない方がましよ。"]},
 ];
-// Q2 対応表の案：T3-V id → 診断シグナル（提案。未確定のため配線しない）。
+// Q2 対応表（v150 で確定・配線済み）：T3-V id → 診断シグナル。
 // 'plusKind:*' は reviewPlusKindOf の返り値、'finding:*' は
-// outfitDiagnosis の finding kind、'offense:*' は personaOffense の
-// kind、'axes:*' は score.axes の軸。'needs-signal:*' は現行シグナルに
-// 直接の対応がなく、新規シグナル（または仕様判断）が要るもの。
+// outfitDiagnosis の finding kind、'offense:gap' は score.junkGap
+// （エンジン側の格段差シグナル）、'axes:*' は score.axes の軸。
+// 'needs-signal:*' は personaT3VSignals が素材・名前・ supplement
+// から新規に判定するシグナル（定義は同関数のコメント参照）。
 const PERSONA_T3V_MAP={
  "T3-V01":"axes:silhouette-high",
  "T3-V02":"needs-signal:deconstruct",
@@ -7682,21 +7702,115 @@ const PERSONA_T3V_MAP={
  "T3-V06":"needs-signal:plain-dominant",
  "T3-V07":"plusKind:material",
  "T3-V08":"plusKind:material+axes:silhouette-high",
- "T3-V09":"finding:colorFloat",
+ "T3-V09":"needs-signal:accent-point",
  "T3-V10":"axes:color-high-quiet",
  "T3-V11":"needs-signal:logo-strong",
  "T3-V12":"needs-signal:logo-strong",
- "T3-V13":"needs-signal:logo-strong+offense:multi",
- "T3-V14":"offense:multi",
- "T3-V15":"offense:multi",
+ "T3-V13":"needs-signal:logo+decor",
+ "T3-V14":"needs-signal:over-decorated",
+ "T3-V15":"needs-signal:over-decorated",
  "T3-V16":"finding:colorClash",
  "T3-V17":"finding:colorClash",
  "T3-V18":"needs-signal:cheap-shine",
  "T3-V19":"needs-signal:cheap-shine",
  "T3-V20":"offense:gap",
 };
-// 対応表の signalKey に合う T3-V を返す（検証・将来の配線用）。
-// 現状は outfitReview から呼ばれない。
+// ===== v150: T3-V 発火シグナルの判定 =====
+// personaT3VSignals(items, score, plusKind) は、PERSONA_T3V_MAP の
+// signalKey のうちこのコーデで立っているものを、優先順（配列の
+// 先頭ほど具体的）で返す。判定は全て既存データからの決定的な
+// 読み取りで、新規の保存状態は持たない。証拠が弱いものは立てない
+// （誤発火で文脈の合わないセリフが出る方が、発火しないより悪い）。
+// needs-signal 5系統の定義：
+//  - deconstruct（解体・再構築）：トップス／ボトムスの名前に強い
+//    解体系の語（アシンメトリー／ドッキング／パッチワーク／
+//    DISTRESSED／SPLICED 等）があり、かつ価格が ¥10,000 以上。
+//    価格ゲートは量産のダメージ加工品（¥960〜4,399 の実測群）を
+//    除外するためのもので、現カタログで通るのは Margiela の
+//    DISTRESSED／SPLICED デニム等ごく少数に限られる。
+//  - plain-dominant（無地中心）：5点全ての supplement 柄が 'none'。
+//    記録が無い品が1つでもあれば立てない（不明は無地と数えない）。
+//  - logo-strong（ロゴの主張）：トップス／ボトムスで柄 'logo' の
+//    強さ2以上、どこかのスロットで強さ3、または強さ2以上のロゴが
+//    2点以上。強さ1のロゴはカタログに200点超あり日常の範囲として
+//    数えない。シューズ単体の強さ2も数えない（スニーカーのサイド
+//    ロゴは通常の範囲で、無地主体のコーデに「看板」と言う根拠には
+//    ならない——test-closet の全身無地フィクスチャで実測）。
+//  - cheap-shine（安っぽい光沢）：主要スロットの名前に光沢系の語
+//    （スパンコール／ラメ／メタリック／サテン等）があり価格が
+//    ¥4,000 以下（N帯）。現カタログの該当は10点のみで、全てこの
+//    条件に収まる。バッグ／小物は対象外（小物の光は差し色の範囲）。
+//  - logo+decor（ロゴ＋装飾過多）：logo-strong かつ over-decorated。
+// over-decorated（装飾過多、V14／V15 の実体）：supplement の
+// assertiveness が最大（3）の品が2点以上、または強さ2以上の柄物が
+// 3点以上。accent-point（V09）：diagColorFloat の「一色だけ強い色＋
+// 他は静か」構造が立ち、色軸が 72 以上（浮いておらず効いている）、
+// かつ他の全品が黒／白／グレーのモノトーン基調であること。
+// color-high-quiet（V05／V10）：強い色が無い＋色軸75以上、または
+// 色数が3以下＋色軸76以上。silhouette-high（V01／V03／V08）は
+// 主役アイテムの supplement volume=3 を実体とする（ヘッダ注記）。
+const PERSONA_T3V_DEC_RE=/アシンメトリー|解体|再構築|ドッキング|パッチワーク|デストロイ|クラッシュ|DISTRESSED|SPLICED|DECONSTRUCT|ASYMMETRIC|PATCHWORK/i;
+const PERSONA_T3V_SHINE_RE=/スパンコール|ラメ|グリッター|メタリック|ビジュー|ラインストーン|エナメル|光沢|サテン/;
+const PERSONA_T3V_PLUS_ORDER=['needs-signal:deconstruct','plusKind:material+axes:silhouette-high','axes:silhouette-high','plusKind:material','needs-signal:plain-dominant','plusKind:slim','needs-signal:accent-point','axes:color-high-quiet'];
+const PERSONA_T3V_MINUS_ORDER=['needs-signal:logo+decor','finding:colorClash','needs-signal:logo-strong','needs-signal:cheap-shine','needs-signal:over-decorated','offense:gap'];
+function personaT3VSignals(items,score,plusKind){
+ const keys=[];
+ if(!items||!score||!score.reasons)return keys;
+ const supps=items.map(it=>(typeof s2supp==='function'?s2supp(it):null));
+ const fams=items.map(it=>(typeof s2fam==='function'?s2fam(it):0));
+ const strongFams=[...new Set(fams.filter(f=>f&&!DIAG_NEUTRAL_FAMS.includes(f)))];
+ // ---- plus side ----
+ if(items.some((it,i)=>i<=1&&PERSONA_T3V_DEC_RE.test(it.name)&&it.price>=10000))keys.push('needs-signal:deconstruct');
+ const hero=score.reasons.hero;
+ const heroItem=hero?items.find(it=>it.brand===hero.brand&&it.name===hero.name):null;
+ const heroSupp=heroItem&&(typeof s2supp==='function')?s2supp(heroItem):null;
+ const silStrong=!!(heroSupp&&heroSupp.volume===3);
+ if(plusKind==='material'&&silStrong)keys.push('plusKind:material+axes:silhouette-high');
+ if(silStrong)keys.push('axes:silhouette-high');
+ if(plusKind==='material')keys.push('plusKind:material');
+ if(supps.length===items.length&&supps.every(sp=>sp&&sp.pattern==='none'))keys.push('needs-signal:plain-dominant');
+ if(plusKind==='slim')keys.push('plusKind:slim');
+ const fl=(typeof diagColorFloat==='function')?diagColorFloat(items):null;
+ if(fl&&score.axes&&score.axes.color>=72&&items.every((it,i)=>i===fl.slot||[1,2,3].includes(fams[i])))keys.push('needs-signal:accent-point');
+ if(score.axes&&score.axes.color>=75&&strongFams.length===0)keys.push('axes:color-high-quiet');
+ else if(score.axes&&score.axes.color>=76&&new Set(fams.filter(Boolean)).size<=3)keys.push('axes:color-high-quiet');
+ // ---- minus side ----
+ const logoStrong=supps.some((sp,i)=>sp&&sp.pattern==='logo'&&(sp.patternStrength>=3||(sp.patternStrength>=2&&i<=1)))
+  ||supps.filter(sp=>sp&&sp.pattern==='logo'&&sp.patternStrength>=2).length>=2;
+ const assertN=supps.filter(sp=>sp&&sp.assertiveness>=3).length;
+ const patN=supps.filter(sp=>sp&&sp.pattern!=='none'&&sp.patternStrength>=2).length;
+ const decor=assertN>=2||patN>=3;
+ if(logoStrong&&decor)keys.push('needs-signal:logo+decor');
+ if((score.combos||[]).some(c=>c[0]==='色の衝突'))keys.push('finding:colorClash');
+ if(logoStrong)keys.push('needs-signal:logo-strong');
+ if(items.some((it,i)=>i<=2&&PERSONA_T3V_SHINE_RE.test(it.name)&&it.price<=4000))keys.push('needs-signal:cheap-shine');
+ if(decor)keys.push('needs-signal:over-decorated');
+ if(score.junkGap>0&&score.junkSlot>=3)keys.push('offense:gap');
+ return keys;
+}
+// 帯ゲートの中で最も具体的な T3-V を1件選ぶ。plus は絶賛帯
+// （praise／approve かつ 85点以上：approve には低得点の stylish
+// フォールバックが混ざるため点数ゲートが要る）、minus は
+// band1〜3／scold／exasperated のみ。rage 帯・bored（plain）・
+// smitten／flutter／relief には決して出ない（呼び出し側でも
+// それらの分岐が先に返る）。選択はコーデのハッシュで決定的。
+function personaT3VFor(items,score,tier,plusKind){
+ if(typeof PERSONA_T3V==='undefined'||!score||!score.reasons)return null;
+ const plus=(tier==='praise'||tier==='approve')&&score.overall>=85;
+ const minus=['scold','exasperated','band1','band2','band3'].includes(tier);
+ if(!plus&&!minus)return null;
+ const keys=personaT3VSignals(items,score,plusKind);
+ const order=plus?PERSONA_T3V_PLUS_ORDER:PERSONA_T3V_MINUS_ORDER;
+ for(const k of order){
+  if(!keys.includes(k))continue;
+  const pool=personaPickT3V(k).filter(v=>v.side===(plus?'plus':'minus'));
+  if(!pool.length)continue;
+  const hash=items.reduce((h,it)=>Array.from(String(it.id||it.name)).reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,h),7);
+  return pool[(Math.imul(hash,0x85EBCA6B)>>>0)%pool.length];
+ }
+ return null;
+}
+// 対応表の signalKey に合う T3-V を返す。
 function personaPickT3V(signalKey){
  if(!signalKey||typeof PERSONA_T3V==='undefined')return [];
  return PERSONA_T3V.filter(v=>PERSONA_T3V_MAP[v.id]===signalKey);
@@ -8713,6 +8827,18 @@ function outfitReview(items,score,mode){
   lines.push(pick(warm,2)+(heroMinor?(' '+heroRef+'まで脇で効いてるなんて、抜かりないわね。'):''));
   lines.push(pick(FLUTTER_CLOSE,3));
   return done(lines);
+ }
+ // v150 (CG-007 track 3, Q2 finalized): Mirei's preference verdicts.
+ // Consultation voice only; personaT3VFor gates the zones (strong
+ // praise at 85+, specific complaints in the scold bands) and picks
+ // at most one entry whose signal this outfit actually carries.
+ // Rage, relief, smitten and flutter all returned above, so a T3-V
+ // never displaces them; with no signal the standard pools below
+ // speak exactly as before. The entry's lines take the normal
+ // consultation framing in done().
+ if(closet&&typeof personaT3VFor==='function'){
+  const t3v=personaT3VFor(items,score,tier,plusKind);
+  if(t3v){ for(const l of t3v.lines)lines.push(l); return done(lines); }
  }
  // Mid-range bands (30-84, non-plain): a distinct voice per band.
  if(tier.startsWith('band')){
@@ -16545,4 +16671,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v149</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v150</div></body></html>
