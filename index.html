@@ -3248,6 +3248,20 @@ img{-webkit-user-drag:none}
    own element, the same hazard class as cardDipFx above. */
 @keyframes hintPulseFx{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16)}}
 @media (prefers-reduced-motion:reduce){.peelTrace,#grid .card.hintPulse{animation:none}.flipHint,.peelHint{transition:none}}
+/* v153: the hush before an SSR ceremony (the room darkens past
+   the ceremony's own dim, eased on the filter like dimOthers),
+   the last card's swelling pull glow, and the finale's petals
+   and motes - spring-fx births and animates every element
+   (WAAPI), these rules only paint them. The widget build
+   strips this whole block with the calls that use it. (The
+   block lives down here, outside the section-9 span the v142
+   widget strips already remove.) */
+#grid.hushDim .card{transition:filter .3s ease;filter:brightness(.45)}
+.hushVeil{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0}
+.lastPullGlow{position:fixed;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,238,190,.85),rgba(255,214,130,.32) 46%,rgba(255,214,130,0) 70%);pointer-events:none;z-index:57;opacity:0}
+.finalePetal{position:fixed;width:11px;height:7px;border-radius:80% 12% 80% 12%;background:linear-gradient(135deg,rgba(255,248,228,.96),rgba(240,206,150,.78));pointer-events:none;z-index:58}
+.finalePetal.lav{background:linear-gradient(135deg,rgba(240,234,255,.96),rgba(186,164,238,.72))}
+.finaleMote{position:fixed;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,196,.95),rgba(255,220,140,0) 70%);pointer-events:none;z-index:58}
 /* v143 (playtest items 1/4/8/10): the home status stack's
    repairs, the mypage's own way back, and the two dialogs
    (odds, forfeit) that replace one-way trips and the OS
@@ -10783,7 +10797,15 @@ function setBgmDuck(on) { bgmDuckFactor = on ? 0.45 : 1; applyBgmVolume(); }
 // overlap, but neither may cancel the other.
 let bgmFanfareDuck = 1;
 function setFanfareDuck(on) { bgmFanfareDuck = on ? 0.65 : 1; applyBgmVolume(); }
-function bgmDuckTotal() { return bgmDuckFactor * bgmFanfareDuck; }
+// v153: the hush duck - in the beat before an SSR ceremony the
+// room goes quiet, so a third, deeper factor (the BGM all but
+// leaves, 0.12) multiplies in with the others. spring-fx owns
+// the timing: it raises the hush as the lead-in starts and
+// releases it the moment the ceremony itself begins, so the
+// fanfare lands in a room that has just been silent.
+let bgmHushDuck = 1;
+function setHushDuck(on) { bgmHushDuck = on ? 0.12 : 1; applyBgmVolume(); }
+function bgmDuckTotal() { return bgmDuckFactor * bgmFanfareDuck * bgmHushDuck; }
 function bgmMaster(ctx) {
   if (bgmMasterNode && bgmMasterCtx === ctx) return bgmMasterNode;
   bgmMasterNode = ctx.createGain();
@@ -14923,6 +14945,107 @@ function flipSsrPulse(cell) {
   }
 }
 
+// v153: the hush before an SSR ceremony - one held beat in
+// which the room darkens past the ceremony's own dim and the
+// BGM all but leaves (sound.js setHushDuck), so the ceremony
+// lands against silence and dark: the drop itself is the
+// reward (the benchmark's rule - losses quiet and dark, the
+// jackpot loud; here the quiet is spent BEFORE the jackpot).
+// game.js owns the lead (it claims the timeline gate for it);
+// this owns only the painting and the duck, and both are
+// released inside the lead, exactly as the flip begins.
+let hushToken = 0;
+function flipSsrHush(cell, durMs) {
+  if (typeof gentle === 'function' && gentle()) return;
+  if (!cell || !cell.classList) return;
+  const grid = document.getElementById('grid');
+  const my = ++hushToken;
+  if (grid) grid.classList.add('hushDim');
+  let veil = null;
+  if (typeof document !== 'undefined' && document.body && cell.getBoundingClientRect) {
+    const r = cell.getBoundingClientRect();
+    const cxp = ((r.left + r.width / 2) / window.innerWidth) * 100;
+    const cyp = ((r.top + r.height / 2) / window.innerHeight) * 100;
+    veil = document.createElement('i');
+    veil.className = 'hushVeil';
+    veil.style.background =
+      'radial-gradient(circle at ' + cxp + '% ' + cyp + '%,rgba(10,7,24,0) 16%,rgba(10,7,24,.5) 58%,rgba(6,4,16,.8) 100%)';
+    document.body.append(veil);
+    if (typeof veil.animate === 'function')
+      veil.animate([{ opacity: 0 }, { opacity: 1, offset: 0.42 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }],
+        { duration: durMs, easing: 'ease-in-out', fill: 'forwards' });
+  }
+  if (typeof setHushDuck === 'function') setHushDuck(true);
+  setTimeout(() => {
+    if (veil) veil.remove();
+    if (hushToken !== my) return; // a newer hush owns the room now
+    if (grid) grid.classList.remove('hushDim');
+    if (typeof setHushDuck === 'function') setHushDuck(false);
+  }, durMs);
+}
+
+// v153: the last card's pull - while the final cover still
+// waits, its preview glow swells one step stronger than any
+// earlier card's (a warm bloom centred on the card, growing
+// through the lead game.js holds before the flip). "One more
+// card" gets its own small mountain; the flip itself is the
+// ordinary one, only the approach is dressed.
+function flipLastPull(cell, durMs) {
+  if (typeof gentle === 'function' && gentle()) return;
+  if (!cell || !cell.getBoundingClientRect) return;
+  if (typeof document === 'undefined' || !document.body) return;
+  const r = cell.getBoundingClientRect();
+  const glow = document.createElement('i');
+  glow.className = 'lastPullGlow';
+  glow.style.left = (r.left + r.width / 2) + 'px';
+  glow.style.top = (r.top + r.height / 2) + 'px';
+  glow.style.width = (r.width * 1.55) + 'px';
+  glow.style.height = (r.height * 1.55) + 'px';
+  document.body.append(glow);
+  const a = typeof glow.animate === 'function' ? glow.animate([
+    { opacity: 0, transform: 'translate(-50%,-50%) scale(.8)' },
+    { opacity: 0.95, offset: 0.55 },
+    { opacity: 0, transform: 'translate(-50%,-50%) scale(1.07)' }
+  ], { duration: durMs, easing: 'ease-in-out', fill: 'forwards' }) : null;
+  if (a) a.onfinish = () => glow.remove(); else setTimeout(() => glow.remove(), durMs + 60);
+}
+
+// v153: the finale - the moment the last cover comes off, one
+// soft fall of light closes the pull. Not confetti: silk-pale
+// petals and motes in the room's own palette (ivory, pale gold,
+// lavender for SR), born above the stage and drifting down a
+// short fall, their number sized by the pull's best card. An
+// N/R-only pull gets none of it - the drop between an ordinary
+// finish and a celebrated one is the point. game.js calls this
+// from revealFlourish, behind the final flip's full wait.
+function finaleBloom(top) {
+  if (typeof gentle === 'function' && gentle()) return;
+  if (top < 2 || typeof document === 'undefined' || !document.body) return;
+  const fx = document.getElementById('pulseFx');
+  if (fx && typeof fx.animate === 'function')
+    fx.animate([{ opacity: 0 }, { opacity: top === 3 ? 0.22 : 0.13, offset: 0.3 }, { opacity: 0 }], { duration: 1500, easing: 'ease-out' });
+  const n = top === 3 ? 22 : 10;
+  for (let k = 0; k < n; k++) {
+    const s = document.createElement('i');
+    const petal = k % 3 !== 1;
+    s.className = petal ? 'finalePetal' : 'finaleMote';
+    if (petal && top === 2) s.classList.add('lav');
+    s.style.left = (2 + Math.random() * 94) + '%';
+    s.style.top = (-4 - Math.random() * 10) + '%';
+    document.body.append(s);
+    const drift = (Math.random() * 56 - 28), sway = (Math.random() * 24 - 12);
+    const fall = Math.round(window.innerHeight * (0.36 + Math.random() * 0.16));
+    const dur = 1500 + Math.random() * 800, delay = Math.random() * 260;
+    const a = typeof s.animate === 'function' ? s.animate([
+      { transform: 'translate(0,0) rotate(0deg)', opacity: 0 },
+      { opacity: 0.95, offset: 0.16 },
+      { transform: 'translate(' + (drift + sway) + 'px,' + Math.round(fall * 0.66) + 'px) rotate(' + (Math.random() * 140 - 70) + 'deg)', opacity: 0.85, offset: 0.62 },
+      { transform: 'translate(' + drift + 'px,' + fall + 'px) rotate(' + (Math.random() * 220 - 110) + 'deg)', opacity: 0 }
+    ], { duration: dur, delay: delay, easing: 'ease-out' }) : null;
+    if (a) a.onfinish = () => s.remove(); else setTimeout(() => s.remove(), dur + delay + 100);
+  }
+}
+
 // v142: the rare cards' afterglow (design section 9 #9) - on the
 // result screen the SR/SSR foil answers the hand: device tilt
 // where the sensor offers it without a permission prompt, pointer
@@ -16325,6 +16448,43 @@ function flipRevealCell(i){
   if(revealState&&!revealState.queue.length){const st=revealState;schedule(()=>{if(revealState===st)revealFlourish();},wait);} // v145: the flourish waits out the final flip instead of trampling its peak
   return wait;
 }
+// v153: the lead-in - the beat BEFORE a flip starts, where the
+// dopamine is earned by contrast rather than by more glitter.
+// An SSR first takes a hush: the room darkens past the
+// ceremony's own dim and the BGM all but leaves for ~0.6s
+// (flipSsrHush), so the fanfare lands against silence. The
+// LAST covered card - any tier - takes a shorter pull: its
+// preview glow swells one step stronger while the flip waits
+// (flipLastPull). Both leads ride the same single timeline:
+// the wrapper claims the gate for lead + the flip's own wait
+// up front (flipRevealCell re-claims it seamlessly when it
+// runs at the lead's end), input during an SSR's hush keeps
+// the v145 rule (the ceremony lock refuses it outright), and
+// the chain's step reads the same lead-inclusive cycle it
+// always did. gentle() (and the widget, which strips this
+// wrapper to a passthrough) never waits: no lead at all.
+const SSR_HUSH_MS=600,LAST_PULL_MS=350;
+function flipRevealCellLead(i){
+  const grid=byId('grid');if(!grid)return 0;
+  const cell=grid.children[i];if(!cell)return 0;
+  if(!cell.querySelector('.cardCover'))return 0; // already open
+  const tier=rank(selected()[i]);
+  const fxLive=typeof springCardFlip==='function'&&(typeof gsapFxOn!=='function'||gsapFxOn());
+  const hush=fxLive&&tier===3&&typeof flipSsrHush==='function';
+  const last=fxLive&&!!revealState&&!revealState.queue.length&&typeof flipLastPull==='function';
+  const lead=(hush?SSR_HUSH_MS:0)+(last?LAST_PULL_MS:0);
+  if(!lead)return flipRevealCell(i);
+  if(hush)flipSsrHush(cell,lead);
+  if(last)flipLastPull(cell,lead);
+  const sprung=fxLive;
+  const cycEst=sprung?FLIP_CYCLE_MS[tier]:390;
+  const waitEst=tier===3&&typeof flipSsrPulse==='function'?Math.max(cycEst,(sprung?FLIP_LAND_MS[tier]:390)+1150):cycEst;
+  flipBusyUntil=Math.max(flipBusyUntil,performance.now()+lead+waitEst);
+  if(tier===3)flipLockUntil=performance.now()+lead+waitEst;
+  const st=revealState;
+  schedule(()=>{if(revealState===st&&cell.querySelector('.cardCover'))flipRevealCell(i);},lead);
+  return lead+waitEst;
+}
 function revealFlourish(){
   // The last flip is by construction the best card: the rarity
   // backdrop blooms behind the result at full strength (the moment
@@ -16335,6 +16495,7 @@ function revealFlourish(){
   const top=Math.max(...selected().map(rank));
   const fx=byId('revealFx');if(fx)fx.className='on r'+top;
   const rb=byId('revealBg');if(rb)rb.className='on r'+top;
+  if(typeof finaleBloom==='function')finaleBloom(top); // v153: the finale - one soft fall of light petals, sized by the pull's best card (SR/SSR only; spring-fx owns it, gentle() stills it)
   const all=byId('flipAll');if(all)all.hidden=true;
   if(typeof document!=='undefined'&&document.body)document.body.classList.remove('revealGate'); // v140: the last card is open - the full result screen (controls + tab bar) is released
   // v142 (design section 9 #8): the light walks the five frames in
@@ -16375,7 +16536,7 @@ function flipCardNow(i){
   const at=revealState.queue.indexOf(i);
   if(at<0)return; // already open (or never covered)
   revealState.queue.splice(at,1);
-  flipRevealCell(i);
+  flipRevealCellLead(i); // v153: through the lead-in (the hush / the last card's pull), which defers to flipRevealCell
   if(!revealState.queue.length)revealState.done=true;
 }
 function revealAllNow(waitedFor){
@@ -16415,7 +16576,7 @@ function revealAllNow(waitedFor){
     if(revealState!==batch)return;
     const slot=batch.queue[0];if(slot===undefined)return;
     batch.queue.splice(0,1);
-    const cycle=flipRevealCell(slot)||0;
+    const cycle=flipRevealCellLead(slot)||0; // v153: the lead-in's cycle (hush / pull included) - the chain waits it out like any other
     if(rank(selected()[slot])===3){batch.done=false;return;} // v145: the ladder stops at an SSR - its ceremony owns the stage, the rest waits for a fresh press
     if(batch.queue.length)schedule(step,Math.max(400,cycle));
   };
@@ -16786,4 +16947,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v152</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v153</div></body></html>
