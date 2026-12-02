@@ -2574,18 +2574,31 @@ body.gacha-men #stage #pack::after{width:66%}
 .packFlap{z-index:4;object-fit:contain;clip-path:inset(0 0 89.7% 0)}
 body.gacha-men .packFlap{clip-path:inset(0 0 90% 0)}
 .packPeel{z-index:5;object-fit:contain;clip-path:polygon(0 0,0 0,0 10.3%);filter:brightness(1.05) saturate(1.02)}
-/* v152 (user call 2026-12-02): the mouth is a real opening now,
-   not a flat black capsule pasted on the tear. Three layers do
-   the work: the interior falls off with depth (darkest under
-   the hanging flap's shade at the top, ::before), a warm pool
-   of the pack's own light wells up low inside it (the first
-   background layer), and the torn paper's cut edge catches a
-   hair of light along the top rim (::after) - the thickness
-   of the paper, not a sticker. The JS clip still reveals it
-   over the torn span only; the peel mechanics are untouched. */
-.packMouth{position:absolute;left:13%;width:74%;top:9.4%;height:5.8%;z-index:3;border-radius:50%;background:radial-gradient(ellipse 70% 58% at 50% 68%,rgba(255,240,200,.45),rgba(255,240,200,0) 72%),radial-gradient(ellipse at center,#07040f 28%,#0d0722 58%,rgba(11,6,32,0) 80%),linear-gradient(180deg,rgba(3,2,8,.97),rgba(9,5,22,.94) 55%,rgba(15,10,34,.9));clip-path:inset(-40% 100% -40% 0);pointer-events:none}
-.packMouth::before{content:'';position:absolute;left:0;right:0;top:0;height:60%;border-radius:50%;background:linear-gradient(180deg,rgba(1,0,5,.62),rgba(1,0,5,0));pointer-events:none}
-.packMouth::after{content:'';position:absolute;left:3%;right:3%;top:1%;height:32%;border-radius:50%;background:linear-gradient(180deg,rgba(255,253,244,.75),rgba(255,253,244,0));filter:blur(1.5px);pointer-events:none}
+/* v154 (user call 2026-12-02): the ellipse is RETIRED. On the
+   user's iPhone the mouth's inset() clip fell away and the
+   dark lens showed on the SEALED pack - a mouth before the
+   pack ever opens (the v152 screenshot, again in v153). So
+   the opening is no longer a drawn shape at all: this layer
+   is a plain band along the tear, clipped by JS with the
+   tear's own polygon (polygons hold on iOS - every other
+   peel layer proves it; the rest clip below is a degenerate
+   polygon, never inset). Inside the band, nothing has an
+   outline of its own: the pouch's inner wall in shade, the
+   leak's warm pool low inside it
+   (the first background layer - the tear clip, not the
+   gradient, gives the light its edge), the paper's lit cut
+   edge as a hairline ON the line (::after, at --edge), and
+   below the line the gap's shadow falling on the body and
+   fading out (the gradient's tail). The interior is the
+   paper's own inner wall - shaded warm grey at the top,
+   deepening to the dark gap at the line (::before) - never
+   a black slab: the curling band's projection leaves the
+   band's top sliver uncovered mid-tear, and a black top
+   showed there as a floating bar in the v154 probes. */
+.packMouth{--edge:66.9%;position:absolute;left:0;width:100%;top:0;height:15.4%;z-index:3;background:radial-gradient(ellipse 62% 42% at 50% 63%,rgba(255,240,200,.36),rgba(255,240,200,0) 72%),linear-gradient(180deg,rgba(88,74,104,.92) 0%,rgba(62,50,82,.95) 30%,rgba(32,22,52,.97) 52%,rgba(12,7,24,.98) 63%,rgba(26,16,44,.5) 71%,rgba(24,14,48,.2) 82%,rgba(24,14,48,0) 94%);clip-path:polygon(0 0,0 0,0 100%,0 100%);pointer-events:none}
+body.gacha-men .packMouth{--edge:66.2%;height:15.1%}
+.packMouth::before{content:'';position:absolute;left:0;right:0;top:36%;height:31%;background:linear-gradient(180deg,rgba(2,1,7,0),rgba(2,1,7,.5));pointer-events:none}
+.packMouth::after{content:'';position:absolute;left:0;right:0;top:var(--edge);height:4.5%;transform:translateY(-50%);background:linear-gradient(180deg,rgba(255,253,244,0),rgba(255,253,244,.8) 50%,rgba(255,253,244,0));filter:blur(1px);pointer-events:none}
 .packSpill{position:absolute;left:2%;right:2%;top:-6%;height:32%;z-index:3;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,rgba(255,255,255,.98),rgba(255,244,205,.62) 34%,rgba(255,232,175,.22) 58%,rgba(255,244,205,0) 84%);opacity:0;transform:scale(.4,.3);transform-origin:50% 30%;filter:blur(4px);pointer-events:none}
 /* v142 (user call 2026-12-01 21:41): the leak is LAYERED, not a
    flat blob - a white-hot CORE sits on the tear line itself
@@ -15922,22 +15935,28 @@ function applyPeel(f){
   }
   const fx=peel.dir>0?-3+df*106:103-df*106; // the drawn front, % of pack width - overshoots both edges so f=0 / f=1 are fully sealed / fully open
   const tX=fx+peel.dir*peel.slant,bX=fx-peel.dir*peel.slant; // the front leans: the cut is never quite straight (Pokepoke's two slant patterns)
-  const P=s=>'polygon('+s+')',L=B+'%',Bn=parseFloat(B),L1=(Bn/3).toFixed(2)+'%',L2=(Bn*2/3).toFixed(2)+'%';
+  const P=s=>'polygon('+s+')',L=B+'%',Bn=parseFloat(B),L1=(Bn/3).toFixed(2)+'%',L2=(Bn*2/3).toFixed(2)+'%',Lb=(Bn+4.6).toFixed(2)+'%'; // v154: the mouth band runs to Lb - the tear line plus the shadow's fall below it
   // v143: the front is not a ruler line - two mid points, offset
   // by the draw's jag hash, make the tear edge organic; the two
   // ends keep the slant, so f=0 / f=1 still seal perfectly.
   const j=peel.jag||[0,0],m1x=fx+peel.dir*peel.slant/3+j[0],m2x=fx-peel.dir*peel.slant/3+j[1];
+  // v154 fix: clip-path percentages resolve against the ELEMENT's
+  // own box - the mouth band is only (Bn+5.1)% of the pack tall,
+  // so its Y values must be rescaled into band coordinates, or
+  // only the band's top sliver ever paints (the floating dark
+  // bar the open-state probes showed above the pack).
+  const mk=100/(Bn+5.1),E1=(parseFloat(L1)*mk).toFixed(2)+'%',E2=(parseFloat(L2)*mk).toFixed(2)+'%',EL=(Bn*mk).toFixed(2)+'%',ELb=((Bn+4.6)*mk).toFixed(2)+'%';
   let base,flap,strip;
   if(peel.dir>0){
     base=`${tX}% 0%,100% 0%,100% 100%,0% 100%,0% ${L},${bX}% ${L},${m2x}% ${L2},${m1x}% ${L1}`;
     flap=`${tX}% 0%,100% 0%,100% ${L},${bX}% ${L},${m2x}% ${L2},${m1x}% ${L1}`;
     strip=`0% 0%,${tX}% 0%,${m1x}% ${L1},${m2x}% ${L2},${bX}% ${L},0% ${L}`;
-    if(els.mouth)els.mouth.style.clipPath=`inset(-40% ${100-df*100}% -40% 0)`;
+    if(els.mouth)els.mouth.style.clipPath=P(`0% 0%,${tX}% 0%,${m1x}% ${E1},${m2x}% ${E2},${bX}% ${EL},${bX}% ${ELb},0% ${ELb}`); // v154: the mouth is clipped by the tear itself, never inset (iOS dropped the inset clip and showed the lens on the sealed pack); Y in band coordinates (E-values)
   }else{
     base=`0% 0%,${tX}% 0%,${m1x}% ${L1},${m2x}% ${L2},${bX}% ${L},100% ${L},100% 100%,0% 100%`;
     flap=`0% 0%,${tX}% 0%,${m1x}% ${L1},${m2x}% ${L2},${bX}% ${L},0% ${L}`;
     strip=`${tX}% 0%,100% 0%,100% ${L},${bX}% ${L},${m2x}% ${L2},${m1x}% ${L1}`;
-    if(els.mouth)els.mouth.style.clipPath=`inset(-40% 0 -40% ${100-df*100}%)`;
+    if(els.mouth)els.mouth.style.clipPath=P(`${tX}% 0%,100% 0%,100% ${ELb},${bX}% ${ELb},${bX}% ${EL},${m2x}% ${E2},${m1x}% ${E1}`);
   }
   els.base.style.clipPath=P(base);
   if(els.flap)els.flap.style.clipPath=P(flap);
@@ -16947,4 +16966,4 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
-</script><div id="crVersion" aria-hidden="true">v153</div></body></html>
+</script><div id="crVersion" aria-hidden="true">v154</div></body></html>
