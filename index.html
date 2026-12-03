@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v189"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v190"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -8402,6 +8402,29 @@ function migrateStateV176(){
  }catch(e){}
 }
 migrateStateV176();
+// v190: found-ledger normalization. readState() trusts the saved
+// JSON as-is, so a key left with a non-positive or non-numeric
+// count by any past write path would persist forever - and the
+// owned-kinds counters disagreed about such keys (isNewItem reads
+// > 0, the old Object.keys counts read mere key existence, the
+// catalog header read truthiness). Fold the ledger back to
+// "positive number or nothing": non-positive entries are dropped
+// (they never represented an owned piece, so no ownership is
+// lost), numeric strings become numbers, and keys for pieces the
+// catalog no longer carries are KEPT - deleting them could erase
+// a real collection if the catalog ever failed to load, and the
+// counters simply do not count them (see foundKinds). Idempotent,
+// and like migrateStateV73 it does not save: the next ordinary
+// save persists the folded shape.
+function normalizeFoundV190(){
+ if(!state.found||typeof state.found!=='object'||Array.isArray(state.found)){state.found={};return;}
+ for(const k of Object.keys(state.found)){
+  const n=Number(state.found[k]);
+  if(!(n>0))delete state.found[k];
+  else if(n!==state.found[k])state.found[k]=n;
+ }
+}
+normalizeFoundV190();
 function gentle(){return state.quiet||(typeof matchMedia!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches);}
 function eventLog(name,detail){window.dispatchEvent(new CustomEvent('closet:event',{detail:{name,...detail}}));}
 function productLink(item){const value=item.affiliateEnabled?item.affiliateUrl:item.publicLinkApproved?item.shopUrl||item.officialUrl:null;return /^https:\/\//.test(value||'')?value:null;}
@@ -8688,6 +8711,18 @@ function itemKey(item){return item.id||item.source;}
 // (state.seen, persisted with the collection); openDetail clears it.
 function isNewItem(item){return !!(item&&state.found&&!(state.found[itemKey(item)]>0));}
 function hasUnseenNew(item){return !!(item&&state.found&&(state.found[itemKey(item)]>0)&&!state.seen[itemKey(item)]);}
+// v190: the owned-kinds count has ONE definition everywhere - a
+// catalog piece counts when its found count is > 0, the very test
+// isNewItem negates. The raw key count of state.found is never the
+// answer: a key can sit in the ledger with a non-positive value
+// (see normalizeFoundV190) or name a piece the catalog no longer
+// carries, and both used to inflate the home band / My Page /
+// achievement counts while the catalog header and the NEW badge
+// disagreed - the +4-for-5-NEW discrepancy open since QA17.
+function foundKinds(){
+ if(typeof catalog!=='undefined'&&catalog){let n=0;catalog.forEach(g=>g.forEach(x=>{if((Number(state.found[itemKey(x)])||0)>0)n++;}));return n;}
+ let n=0;for(const k of Object.keys(state.found||{}))if((Number(state.found[k])||0)>0)n++;return n;
+}
 // v147 (build-queue #6, second half / 要素10): every piece carries
 // a one-line flavor, generated at runtime from the attributes the
 // data actually records - type, colour family, pattern, material,
@@ -10803,9 +10838,9 @@ function bookData(){
 // tracks are retired), so progress is a single overall count plus
 // the per-rarity breakdown.
 function bookCountsText(){
- let o=0,c=0;catalog.forEach(g=>g.forEach(x=>{c++;if(state.found[x.id||x.source])o++;}));
- const per=tiers.map((t,ti)=>{let oo=0,cc=0;catalog.forEach(g=>g.forEach(x=>{if(rank(x)===ti){cc++;if(state.found[x.id||x.source])oo++;}}));return t+' '+oo+'/'+cc;});
- return '収集中 · 全体 '+o+'／'+c+' · '+per.join(' · ');
+ let c=0;catalog.forEach(g=>g.forEach(()=>{c++;}));
+ const per=tiers.map((t,ti)=>{let oo=0,cc=0;catalog.forEach(g=>g.forEach(x=>{if(rank(x)===ti){cc++;if((Number(state.found[x.id||x.source])||0)>0)oo++;}}));return t+' '+oo+'/'+cc;});
+ return '収集中 · 全体 '+foundKinds()+'／'+c+' · '+per.join(' · ');
 }
 // v146 (build-queue #6, first half): every catalog piece carries a
 // 図鑑 number - its 1-based position in the book's own order (the
@@ -10831,7 +10866,7 @@ function renderBook(reset){
   // illustration, one line, and the next action (reset the
   // conditions, or go draw when nothing is owned yet), centred
   // across the grid instead of two bare lines in the corner.
-  const noAcquired=bookAxesNow().own==='acquired'&&!Object.keys(state.found).length;
+  const noAcquired=bookAxesNow().own==='acquired'&&!foundKinds();
   const wrap=document.createElement('div');wrap.className='emptyState';
   wrap.append(emptyArtEl(noAcquired?'closet':'search'));
   const p=document.createElement('p');p.className='emptyMsg';p.textContent=noAcquired?'まだ獲得した商品がありません。':'条件に合う商品がありません。';wrap.append(p);
@@ -10977,7 +11012,7 @@ function renderHomeStats(){
  // v157: one HUD bar, one number format - bare counts and a
  // half-width slash for the catalog progress (the mixed 0 / 0点 /
  // 0／1407 forms are gone).
- const stats=[['パック',state.count],['所持',owned],['図鑑',Object.keys(state.found).length+'/'+catalog.flat().length]];
+ const stats=[['パック',state.count],['所持',owned],['図鑑',foundKinds()+'/'+catalog.flat().length]];
  box.replaceChildren(...stats.map(([k,v])=>{const d=document.createElement('div');d.className='hstat';const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(s,b);return d;}));
 }
 // --- task010: the home carries no Mirei (user decision 2026-11-29) ---
@@ -11325,7 +11360,7 @@ function refreshRecords(){
   rec.append(wrap);
   if(typeof battleRecordCells==='function'){const bc=battleRecordCells();if(bc)for(const [k,v] of bc){const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(s,b);rec.append(d);}}}
  else{
-  const stats=[['パック数',state.count],['最高得点',state.high+'点'],['最低得点',state.low+'点'],['コーデ総額',yen(state.min)+' 〜 '+yen(state.max)],['SSR',state.ssr+'枚'],['GOD',state.god+'回'],['SUPER GOD',(state.supergod||0)+'回'],['BRAND',(state.brandpack||0)+'回'],['全身高額',(state.packs.jackpot||0)+'回'],['全身節約',(state.packs.bust||0)+'回'],['一点豪華',(state.packs.wild||0)+'回'],['図鑑',Object.keys(state.found).length+'／'+catalog.flat().length],['ポイント',(state.points||0)+' pt']];
+  const stats=[['パック数',state.count],['最高得点',state.high+'点'],['最低得点',state.low+'点'],['コーデ総額',yen(state.min)+' 〜 '+yen(state.max)],['SSR',state.ssr+'枚'],['GOD',state.god+'回'],['SUPER GOD',(state.supergod||0)+'回'],['BRAND',(state.brandpack||0)+'回'],['全身高額',(state.packs.jackpot||0)+'回'],['全身節約',(state.packs.bust||0)+'回'],['一点豪華',(state.packs.wild||0)+'回'],['図鑑',foundKinds()+'／'+catalog.flat().length],['ポイント',(state.points||0)+' pt']];
   if(typeof battleRecordCells==='function'){const bc=battleRecordCells();if(bc)stats.push(...bc);}
   for(const [k,v] of stats){const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(s,b);rec.append(d);}
   if(state.titles.length){const d=document.createElement('div');d.className='stat wide';const s=document.createElement('small');s.textContent='称号';const b=document.createElement('b');b.textContent=state.titles.join('、');d.append(s,b);rec.append(d);}
@@ -11392,7 +11427,7 @@ function achMetrics(){
  let matches=0,wins=0,bestStreak=0;
  try{if(typeof btlState!=='undefined'&&btlState){matches=btlState.matches||0;wins=btlState.wins||0;bestStreak=btlState.bestStreak||0;}}catch{}
  let tier=0;try{if(typeof roomState!=='undefined'&&roomState&&typeof roomTier==='function')tier=roomTier(roomState.affinity||0);}catch{}
- return {draws:state.count||0,found:Object.keys(state.found||{}).length,foundHalf:Math.ceil(total/2),
+ return {draws:state.count||0,found:foundKinds(),foundHalf:Math.ceil(total/2),
   ssr:state.ssr||0,god:state.god||0,supergod:state.supergod||0,jackpot:(state.packs&&state.packs.jackpot)||0,bust:(state.packs&&state.packs.bust)||0,
   high:state.high||0,maxTotal:(typeof state.max==='number'&&isFinite(state.max))?state.max:0,
   consults:state.closetCount||0,matches,wins,bestStreak,roomTier:tier,maxDupe};
