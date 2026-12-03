@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v170"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v171"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -3296,7 +3296,7 @@ body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-imag
 @keyframes digitPulseFx{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
 #stageATotalLine{display:inline-block;position:relative}
 #stageATotalLine.digitPulse{animation:digitPulseFx .22s ease-out}
-#stageATotalLine.landed #total{color:#8A6414;transition:color .3s ease}
+#stageATotalLine.landed #total{color:var(--tc,#8A6414);transition:color .3s ease}
 #stageATotalLine::after{content:'';position:absolute;inset:-2px -6px;pointer-events:none;opacity:0;background:linear-gradient(100deg,transparent 30%,rgba(255,240,190,.55) 50%,transparent 70%);background-size:250% 100%;background-position:110% 0}
 #stageATotalLine.landed::after{opacity:1;transition:background-position .55s ease,opacity .1s;background-position:-60% 0}
 /* v170 (section 9 #7): while the count roulette turns, the gold
@@ -3308,9 +3308,17 @@ body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-imag
    #grid .card (the task151 rule). */
 @keyframes totalShimmerFx{from{color:#B98A1F}to{color:#E7BC55}}
 #stageATotalLine.spinning #total{animation:totalShimmerFx .55s ease-in-out infinite alternate}
-@keyframes tierFlashFx{0%{color:var(--tf,#8A6414)}100%{color:#8A6414}}
+@keyframes tierFlashFx{0%{color:var(--tf,#8A6414)}100%{color:var(--tc,#8A6414)}}
 #stageATotalLine.tierFlash #total{animation:tierFlashFx 1s ease-out}
 @media (prefers-reduced-motion:reduce){#stageATotalLine.spinning #total,#stageATotalLine.tierFlash #total{animation:none}}
+/* v171 (dopamine round 2, item 6): the total's own class ladder -
+   the settled colour is painted per class on --tc by game.js
+   (quiet ink under 100k, silver to 300k, the familiar deep gold
+   to 800k). Only the top class carries light as well as colour:
+   above 800k the gold is brighter AND lit, so the grade reads
+   in the colour and the glow together. Colour and shadow only -
+   nothing transforms the plaque. */
+#stageATotalLine.landed.tc3 #total{text-shadow:0 0 16px rgba(255,196,64,.55)}
 /* section 9 #8: the flourish scan - one band of light crosses
    each frame in flip order (game.js staggers the class; the angle
    never changes - one light source), and the best card's
@@ -15995,6 +16003,7 @@ function finish(showEffects=false) {
   grid.dataset.complete = current;
   const total = yen(items.reduce((sum,item) => sum + item.price,0));
   byId('total').textContent = total;
+  paintTotalClass(byId('stageATotalLine'),items.reduce((sum,item) => sum + (item.price||0),0)); // v171: the settled total speaks its class colour in the room too - the colour language is game-wide (design section 7-8-1). On the gacha path buildReveal clears this in the same breath and the class is re-earned flip by flip.
   byId('scores').hidden=!isCloset; // task027: the whole scoring section (title / chips / honors / params) renders for the room consultation only
   const rmDone=byId('resultMirei');if(rmDone)rmDone.hidden=!isCloset; // v135: Mirei's block lives in the room only - the gacha result carries no comment at all; the room consultation still shows it
   byId('result').classList.toggle('consult',isCloset); // v137: one-page consultation layout (CSS retires the full grid, compacts the furniture)
@@ -16737,8 +16746,25 @@ function startUnifiedResult(){
 // so the settled display is the true total to the yen.
 let totalShown=0,totalDisplayed=0,totalTarget=0,totalAnim=null;
 function setResultTotal(v){const t=byId('total');if(t)t.textContent=yen(Math.round(v));}
+// v171 (dopamine round 2, item 6): the total's own class ladder.
+// Until now every settled total landed in the same deep gold, so
+// the number's own grade was unreadable - v170's flash signs the
+// pull's top TIER, not the total. The ladder grades the total by
+// its amount: the thresholds are round numbers set on the
+// measured pull distribution (catalog Monte Carlo at the
+// published rates, 200k pulls: median ~156k, p80 ~294k, p97
+// ~854k), so the four classes land near 30 / 50 / 17 / 3 percent
+// of pulls - the colour IS the probability class (the baseball
+// slot lesson, design/benchmark-yakyu-slot-2026-12-02.md). The
+// settled colour rides on --tc: .landed reads it and the tier
+// flash resolves into it, so the flash and the class never
+// fight (one light, not two).
+const TOTAL_CLASS_MIN=[100000,300000,800000];
+const TOTAL_CLASS_COL=['#241B3A','#6E7B8A','#8A6414','#B07E10'];
+function totalClassOf(v){let c=0;while(c<3&&v>=TOTAL_CLASS_MIN[c])c++;return c;}
+function paintTotalClass(el,v){if(!el||!el.classList)return;const c=totalClassOf(v);el.classList.remove('tc0','tc1','tc2','tc3');el.classList.add('tc'+c);el.style.setProperty('--tc',TOTAL_CLASS_COL[c]);}
 function pulseTotalPlaque(){const el=byId('stageATotalLine');if(!el||!el.classList)return;el.classList.remove('digitPulse');void el.offsetWidth;el.classList.add('digitPulse');}
-function landTotalPlaque(){const el=byId('stageATotalLine');if(!el||!el.classList)return;el.classList.remove('landed','spinning','tierFlash');void el.offsetWidth;el.classList.add('landed');} // v170: a landing also retires the spin shimmer and any stale tier flash (section 9 #7)
+function landTotalPlaque(){const el=byId('stageATotalLine');if(!el||!el.classList)return;el.classList.remove('landed','spinning','tierFlash');void el.offsetWidth;el.classList.add('landed');paintTotalClass(el,totalDisplayed);} // v171: the landing also paints the total's own class (dopamine round 2 item 6; see paintTotalClass). v170: a landing also retires the spin shimmer and any stale tier flash (section 9 #7)
 function bumpResultTotal(add,dur){
   totalShown+=add;
   const target=totalShown;
@@ -16832,6 +16858,7 @@ function buildReveal(items){
   totalTarget=items.reduce((s,x)=>s+(x.price||0),0);totalShown=0;totalDisplayed=0;
   if(totalAnim!==null&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(totalAnim);
   totalAnim=null;setResultTotal(0);
+  const plq0=byId('stageATotalLine');if(plq0&&plq0.classList){plq0.classList.remove('tc0','tc1','tc2','tc3');if(plq0.style)plq0.style.removeProperty('--tc');} // v171: the new pull starts unclassed - the class is earned flip by flip again
   const all=byId('flipAll');if(all)all.hidden=false;
   if(!state.hintFlip){const fh=byId('flipHint');if(fh)fh.hidden=false;const fc=grid.children[queue[0]];if(fc)fc.classList.add('hintPulse');} // v142: first-run only - one covered card breathes, a small label names the gesture (learned on the first flip, then never again)
   else{revealState.idleToken=(revealState.idleToken||0)+1;const tk=revealState.idleToken;schedule(()=>reofferFlipGuide(grid,tk),2000);} // v143: learned is not forever - a reveal left untouched re-offers the guide (user call 2026-12-01: the trigger is idling on THIS screen, not days away; acting dismisses it again). v152: 2s, matching the peel guide (user call 2026-12-02).
