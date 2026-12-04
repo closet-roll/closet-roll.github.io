@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v195"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v196"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -17619,6 +17619,17 @@ function drawSingle(mode,rng=Math.random,guarantee){
   }
   return pick;
 }
+// v196: the urtest doorway's pick - one UR piece from the current
+// mode pool, uniform over the pool's UR pieces (the byTier[4]
+// lists drawSingle walks, concatenated over slots). Returns null
+// when the pool holds no UR piece at all.
+function urTestPick(mode){
+  const {slots}=modePlan(mode);
+  const cand=[];
+  slots.forEach((sl,s)=>{sl.byTier[4].ids.forEach(id=>cand.push({s,id}));});
+  if(!cand.length)return null;
+  return cand[Math.floor(Math.random()*cand.length)];
+}
 // v191: a single pull's code is 's<slot>.<id>' in `current`, so
 // every path that sets `current` (a set draw, a closet judging, a
 // restore) ends single mode by itself - there is no flag to leak.
@@ -18117,7 +18128,7 @@ function finishSingle(showEffects=false) {
   byId('moreResult').hidden=false; // the flip doorway (全部めくる) lives here, as on a set result
   const cb=byId('consultBtn');if(cb)cb.hidden=true; // one piece is not an outfit - there is nothing to consult about
   byId('status').textContent='開封完了。'+item.brand+' '+item.name+'（'+yen(item.price)+'）';
-  if(pendingRecord==='single'){pendingRecord='';if(typeof recordSingleDraw==='function')recordSingleDraw();} // the record (found / recent / counters / the guarantee spend) lands in its own save, exactly once
+  if(pendingRecord==='single'){pendingRecord='';if(urTestPull){urTestPull=false;}else if(typeof recordSingleDraw==='function')recordSingleDraw();} // the record (found / recent / counters / the guarantee spend) lands in its own save, exactly once - v196: a urtest pull skips it entirely, so nothing is saved and a reserved guarantee survives the check
   resultApply(items,score,'single','');
   packOpening=false;resetPackStage();
   if(typeof springResult==='function')springResult(); // task007: the same entrance springs as a set result
@@ -18155,6 +18166,10 @@ function finishSingle(showEffects=false) {
 // twice or consume an extra pack.
 let packOpening=false;
 let singlePresetCode=null; // v191: set by openSinglePack() for one openPack call - the single pull's pre-drawn 's<slot>.<id>' code
+let singlePresetTest=false; // v196: the preset being handed over is a urtest pull - openPack transfers this to urTestPull as it consumes the preset
+let urTestPull=false; // v196: the single now in ceremony is a urtest pull - finishSingle skips its record, so the pull stays presentation-only
+let urTestArmed=false; // v196: ?urtest in the URL arms exactly one forced-UR single (user call 2026-12-04: at 0.5% a natural UR almost never comes, so the UR ceremony needs a check doorway)
+try{urTestArmed=new URLSearchParams(location.search).has('urtest');}catch(e){/* sliced harnesses have no location */}
 let peakArmed=false; // v29: set by openPack, consumed by finish() - restores, skips and closet judging never arm it
 let deferResultFx=false;let pendingResultFx=null; // v135: while the unified result's flips run, finish() stashes its celebration here; revealFlourish() releases it
 function resetPackStage(){
@@ -19324,6 +19339,7 @@ function openPack() {
   if(packOpening)return;
   packOpening=true;peakArmed=true;
   deferResultFx=false;pendingResultFx=null; // v135: a fresh pull never inherits a stashed celebration
+  urTestPull=false; // v196: nor a stale test flag - an aborted test ceremony leaves the next pull's record intact (the live transfer happens below, with the preset)
   cancel();
   resultMode='ALL';
   // task012: the draw takes the CURRENT gacha mode (the pool),
@@ -19331,7 +19347,7 @@ function openPack() {
   // the favorites / history records and the estimates, which
   // all assume it.
   current=drawLook(typeof gachaMode==='function'?gachaMode():'L',Math.random,typeof state!=='undefined'?state.guarantee:null);
-  if(singlePresetCode){current=singlePresetCode;singlePresetCode=null;pendingRecord='single';} // v191: a single pull arrives pre-drawn the same way (openSinglePack) - its record is the single's own, spent by finishSingle
+  if(singlePresetCode){current=singlePresetCode;singlePresetCode=null;pendingRecord='single';urTestPull=singlePresetTest;singlePresetTest=false;} // v191: a single pull arrives pre-drawn the same way (openSinglePack) - its record is the single's own, spent by finishSingle (v196: unless it is a urtest pull - see finishSingle)
   else pendingRecord='draw';
   eventLog('draw',{mode:resultMode});
   selected().forEach(it=>{const pre=new Image();pre.src=it.img;}); // preload the 5 photos during the opening animation
@@ -19409,6 +19425,30 @@ function openPack() {
 // is one card.
 function openSinglePack() {
   if(packOpening)return; // one draw per opening, as ever
+  // v196 (user call 2026-12-04): the ?urtest doorway. While armed,
+  // the single is a forced UR piece from the current pool, handed
+  // over through the same preset channel as any single, so the
+  // ceremony is the real one in full - prism charge, pillar, the
+  // long flip, confetti, the UR herald. The pull is
+  // presentation-only: finishSingle skips its record, so no points
+  // move, the piece never enters the collection, no counter or
+  // history entry changes, and a reserved guarantee is NOT spent.
+  // Nothing on screen marks it as a test. One-shot: the arm is
+  // spent by this pull, hit or miss; reloading with the parameter
+  // re-arms it. The 5-pull never reads the arm.
+  if(urTestArmed){
+    urTestArmed=false;
+    const forced=urTestPick(typeof gachaMode==='function'?gachaMode():'L');
+    if(forced){
+      singlePresetTest=true;
+      singlePresetCode='s'+forced.s+'.'+forced.id;
+      openPack();
+      singlePresetCode=null; // consumed synchronously by openPack; cleared either way so a refused opening never strands it
+      singlePresetTest=false; // transferred to urTestPull by openPack, or refused with the opening
+      return;
+    }
+    // the pool holds no UR piece (cannot happen for singles today): fall through to a normal single
+  }
   const pick=drawSingle(typeof gachaMode==='function'?gachaMode():'L',Math.random,typeof state!=='undefined'?state.guarantee:null);
   singlePresetCode='s'+pick.s+'.'+pick.id;
   openPack();
