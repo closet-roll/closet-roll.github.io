@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v201"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v202"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -13429,7 +13429,7 @@ function achMetrics(){
  try{if(typeof btlState!=='undefined'&&btlState){matches=btlState.matches||0;wins=btlState.wins||0;bestStreak=btlState.bestStreak||0;}}catch{}
  let tier=0;try{if(typeof roomState!=='undefined'&&roomState&&typeof roomTier==='function')tier=roomTier(roomState.affinity||0);}catch{}
  return {draws:state.count||0,singleItems:state.singleItems||0,found:foundKinds(),foundHalf:Math.ceil(total/2),
-  ssr:state.ssr||0,god:state.god||0,supergod:state.supergod||0,jackpot:(state.packs&&state.packs.jackpot)||0,bust:(state.packs&&state.packs.bust)||0,
+  ssr:(state.ssr||0)+(state.ur||0),god:state.god||0,supergod:state.supergod||0,jackpot:(state.packs&&state.packs.jackpot)||0,bust:(state.packs&&state.packs.bust)||0, // v202: the SSR achievements count SSR-or-above (rank>=3), the game's standing convention - UR pulls now count too. The records screen still shows SSR and UR separately (it reads state directly).
   high:state.high||0,maxTotal:(typeof state.max==='number'&&isFinite(state.max))?state.max:0,
   consults:state.closetCount||0,matches,wins,bestStreak,roomTier:tier,maxDupe};
 }
@@ -14812,36 +14812,64 @@ function bgmDuckTotal() { return bgmDuckFactor * bgmFanfareDuck * bgmHushDuck * 
 // same track in every ceremony flow because the ceremony never
 // leaves the gacha view).
 let sndCeremonyOn = false, gachaTrackReady = false, gachaReturnTrack = null;
-// The ceremony switch (item 14 main line + item 11 insurance in one
-// call, idempotent). game.js calls it with a typeof guard: true at
-// ceremony start (openPack), false at settle, home return, abort
-// and every other exit path.
-//   on=true: remember the screen track, try the gacha track. If its
-//     load fails, stay on the screen track with the ceremony duck
-//     on (the item 11 fallback - never silent).
+// The ceremony switch. game.js calls setGachaCeremony with a typeof
+// guard: true at ceremony start (openPack), false at home return,
+// abort and every other exit path; the settle calls
+// setGachaCeremonyResult instead (v202 two-phase design below).
+//   on=true: enter the ceremony phase (screen track + duck, gacha
+//     track preloads). Never silent - if the preload fails, the
+//     result screen just plays the screen track unducked.
 //   on=false: always release the ceremony duck, then restore the
 //     screen track through syncBgm. Safe to call when no ceremony
 //     is active - the duck is still released.
+// v202: the ceremony runs in two phases. During the peel/flip phase
+// the screen track keeps playing under the ceremony duck while the
+// gacha track preloads in the background; the switch to the gacha
+// track happens at the settle (setGachaCeremonyResult), so the
+// dedicated track underscores the result screen instead of the
+// flip phase. Leaving the result (home return, abort, next pull,
+// hidden tab) releases everything through setGachaCeremony(false).
+let sndResultOn = false, gachaLoadState = 'idle'; // idle|loading|ready|failed
 function setGachaCeremony(on) {
   if (on) {
-    if (sndCeremonyOn) return; // idempotent
+    // (Re)enter the ceremony phase: screen track + ceremony duck,
+    // and preload the gacha track so the settle switch is instant.
+    if (!sndCeremonyOn) gachaReturnTrack = desiredBgmTrack();
     sndCeremonyOn = true;
-    gachaReturnTrack = desiredBgmTrack();
+    sndResultOn = false;
     gachaTrackReady = false;
-    loadBgmBuffer('gacha').then(buf => {
-      if (!sndCeremonyOn) return; // ceremony ended while loading
-      if (!buf) { setCeremonyDuck(true); syncBgm(); return; } // fallback: duck the screen track
-      gachaTrackReady = true;
-      setCeremonyDuck(false); // the dedicated track is the main line, no duck while it plays
-      syncBgm();
-    }).catch(() => { if (sndCeremonyOn) { setCeremonyDuck(true); syncBgm(); } });
+    setCeremonyDuck(true);
+    syncBgm(); // back to the screen track when re-entering from the result phase
+    if (gachaLoadState !== 'loading' && gachaLoadState !== 'ready') {
+      gachaLoadState = 'loading';
+      loadBgmBuffer('gacha').then(buf => {
+        gachaLoadState = buf ? 'ready' : 'failed';
+        if (!sndCeremonyOn) return; // ceremony ended while loading
+        if (buf && sndResultOn) { gachaTrackReady = true; setCeremonyDuck(false); syncBgm(); }
+        else if (!buf && sndResultOn) { setCeremonyDuck(false); } // load failed: the result plays the screen track unducked
+      }).catch(() => {
+        gachaLoadState = 'failed';
+        if (sndCeremonyOn && sndResultOn) setCeremonyDuck(false);
+      });
+    }
     return;
   }
   sndCeremonyOn = false;
+  sndResultOn = false;
   gachaTrackReady = false;
   gachaReturnTrack = null;
   setCeremonyDuck(false); // always released, even if no ceremony was active
   syncBgm(); // restore the screen track; a no-op when nothing was playing or the track already matches
+}
+// v202: called at the settle (all flips done, result on screen).
+// Switches to the gacha track when its buffer is ready; while the
+// load is still in flight its .then performs the switch on landing;
+// when the load failed, the duck simply releases.
+function setGachaCeremonyResult() {
+  if (!sndCeremonyOn) return;
+  sndResultOn = true;
+  if (gachaLoadState === 'ready') { gachaTrackReady = true; setCeremonyDuck(false); syncBgm(); }
+  else if (gachaLoadState === 'failed') { setCeremonyDuck(false); }
 }
 function bgmMaster(ctx) {
   if (bgmMasterNode && bgmMasterCtx === ctx) return bgmMasterNode;
@@ -20006,7 +20034,7 @@ function card(index) {
 function finish(showEffects=false) {
   cancel();
   if(typeof setBgmDuck==='function')setBgmDuck(false); // task030: a skip (or any settle) lifts the charge duck
-  gachaCeremonyEnd(); // v199 (items 11/14): the settle releases the ceremony track - the result screen plays the home track again
+  gachaCeremonySettle(); // v202: all flips done - the gacha track starts here and underscores the result screen (v199 switched at the peel and released at the settle)
   stopReveal(); // v46: settling tears down the phase-1 reveal, wherever it stood
   const wantPeak=peakArmed;peakArmed=false; // v29: the peak moment is armed only by a real pack opening (see showPeak)
   const items = selected();
@@ -20140,7 +20168,7 @@ function finish(showEffects=false) {
 function finishSingle(showEffects=false) {
   cancel();
   if(typeof setBgmDuck==='function')setBgmDuck(false); // task030: a skip (or any settle) lifts the charge duck
-  gachaCeremonyEnd(); // v199 (items 11/14): the single settle releases the ceremony track, as the set settle does
+  gachaCeremonySettle(); // v202: the single settle starts the gacha track, as the set settle does
   stopReveal();
   const wantPeak=peakArmed;peakArmed=false;
   const items=selected();const item=items[0];if(!item)return;
@@ -20201,7 +20229,8 @@ function finishSingle(showEffects=false) {
 // twice or consume an extra pack.
 let packOpening=false;
 let gachaCeremonyOn=false; // v199 (items 11/14): the ceremony BGM switch is live while a gacha ceremony runs - every exit path below releases it, so the switch can never strand
-function gachaCeremonyStart(){gachaCeremonyOn=true;if(typeof setGachaCeremony==='function')setGachaCeremony(true);} // v199: openPack arms the ceremony track - sound.js switches to the gacha track, or ducks the home track when the switch fails
+function gachaCeremonyStart(){gachaCeremonyOn=true;if(typeof setGachaCeremony==='function')setGachaCeremony(true);} // v199: openPack arms the ceremony - v202: the ceremony phase ducks the screen track while the gacha track preloads; the switch itself happens at the settle
+function gachaCeremonySettle(){if(!gachaCeremonyOn)return;if(typeof setGachaCeremonyResult==='function')setGachaCeremonyResult();} // v202: the settle switches the BGM to the gacha track for the result screen; gachaCeremonyOn stays up so the home return / abort still restore the screen track exactly once
 function gachaCeremonyEnd(){if(!gachaCeremonyOn)return;gachaCeremonyOn=false;if(typeof setGachaCeremony==='function')setGachaCeremony(false);} // v199: every exit path releases the ceremony track exactly once - the flag keeps the room consultation finish and a repeated abort from touching the BGM
 let singlePresetCode=null; // v191: set by openSinglePack() for one openPack call - the single pull's pre-drawn 's<slot>.<id>' code
 let singlePresetTest=false; // v196: the preset being handed over is a urtest pull - openPack transfers this to urTestPull as it consumes the preset
@@ -21463,7 +21492,7 @@ function openPack() {
   // cover the skip / leave paths). v127: the charge-rise SE is
   // unwired - the pull sounds only the tear now (user call).
   if(typeof setBgmDuck==='function')setBgmDuck(true);
-  gachaCeremonyStart(); // v199 (items 11/14): the ceremony track starts with the charge - sound.js switches to the gacha track, or ducks the home track when the switch fails
+  gachaCeremonyStart(); // v199 (items 11/14) + v202: the ceremony phase starts with the charge - the screen track ducks while the gacha track preloads; the switch happens at the settle
   startChargeVideo();
   // v46 landing: hand over to phase 1 - five big face-down cards.
   // v135 (user call 2026-12-01): the two-stage flow is retired -
