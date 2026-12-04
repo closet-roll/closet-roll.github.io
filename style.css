@@ -9,7 +9,7 @@
  --bg:#F6F2FF;--bg-a:#EDE6FF;--bg-b:#DFF0FF;
  --card:#FFFFFF;--line:#E6E2EF;--ink:#29243C;--ink2:#686878;
  --accent:#E92E61;--accent2:#785CFF;--gold:#C6A35C;--cta-line:#C91D50;
- --rar-n:#A8A8B8;--rar-r:#5FB8FF;--rar-sr:#D987FF;--rar-ssr:#FFC94D;--gld:255,201,77;--rbl:95,184,255;--rpu:217,135,255;--rgr:168,168,184;
+ --rar-n:#A8A8B8;--rar-r:#5FB8FF;--rar-sr:#D987FF;--rar-ssr:#FFC94D;--rar-ur:#D957E8;--rur:217,87,232;--gld:255,201,77;--rbl:95,184,255;--rpu:217,135,255;--rgr:168,168,184;
  --win:#996600;--lose:#5265A6;
  --radius-card:16px;--radius-lg:28px;--radius-md:20px;--radius-chip:14px;
  --shadow-card:0 8px 24px rgba(41,36,60,.08);
@@ -314,8 +314,8 @@ details.rage3 .personaInitial{background:#FF6A3D;box-shadow:0 0 12px rgba(255,45
 
 /* --- Rarity colour language in lists: --rar-* is the single source (N unified to #A8A8B8) --- */
 .rar{font-weight:900;font-size:12px;letter-spacing:.05em;color:var(--rc)}
-.rar0,.rk0,.coverCell.r0{--rc:var(--rar-n)}.rar1,.rk1,.coverCell.r1{--rc:var(--rar-r)}.rar2,.rk2,.coverCell.r2{--rc:var(--rar-sr)}.rar3,.rk3,.coverCell.r3{--rc:var(--rar-ssr)}
-.bookItem.rk0,.bookItem.rk1,.bookItem.rk2,.bookItem.rk3,.closetRow.rk0,.closetRow.rk1,.closetRow.rk2,.closetRow.rk3{border-left:0} /* task020: the rarity shows as the thumb frame colour, not the old left band */
+.rar0,.rk0,.coverCell.r0{--rc:var(--rar-n)}.rar1,.rk1,.coverCell.r1{--rc:var(--rar-r)}.rar2,.rk2,.coverCell.r2{--rc:var(--rar-sr)}.rar3,.rk3,.coverCell.r3{--rc:var(--rar-ssr)}.rar4,.rk4,.coverCell.r4{--rc:var(--rar-ur)}
+.bookItem.rk0,.bookItem.rk1,.bookItem.rk2,.bookItem.rk3,.bookItem.rk4,.closetRow.rk0,.closetRow.rk1,.closetRow.rk2,.closetRow.rk3,.closetRow.rk4{border-left:0} /* task020: the rarity shows as the thumb frame colour, not the old left band */
 
 /* --- Closet slot row layout: thumbnail | name block (flex-1, min-width:0,
    name ellipsizes inside its own column) | fixed button column. --- */
@@ -3005,6 +3005,47 @@ main{padding-top:14px}
 .attrChip.memorialChip,.tagChip.memorialChip{background:var(--bpm);color:#FFF6DE;border-color:#4A2A6E}
 #detailMemorial{margin:10px 0 2px;padding:9px 12px;border:1px solid #B08A2E;border-left:4px solid #7A4FA3;border-radius:10px;background:linear-gradient(120deg,rgba(122,79,163,.10),rgba(176,138,46,.10));font-size:13px;line-height:1.6;color:var(--ink)}
 
+/* --- v192: UR - the fifth rarity, prism (user call 2026-12-04) ---
+   UR (price 500,000 yen and up) sits above SSR. Its colour is the
+   rainbow itself: where a single hue is needed the representative
+   is --rar-ur (a prism violet, the CR_RAR mirror in extras.js);
+   everywhere the surface allows it, the treatment is a true
+   rainbow gradient one step grander than SSR's gold. The SSR
+   rules are untouched - everything below is additive, and this
+   block sits before the v76 marker so the widget build carries
+   it too. */
+.rar4{background:linear-gradient(92deg,#E14B9A,#F08C2E 22%,#C9A227 40%,#3FA34D 58%,#2E7FD9 76%,#7A3BD0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#8A2BD0}
+.card.r4{--t:var(--rar-ur);background:linear-gradient(155deg,#3A1454 0%,#7A2BD0 15%,#FF5D8F 31%,#FFB84D 47%,#6FE87A 63%,#4DC9FF 79%,#B45CFF 91%,#2A0A44 100%);border-color:#4A1480;box-shadow:0 42px 65px -20px rgba(64,20,110,.5),0 12px 26px -8px rgba(64,20,110,.25),0 0 0 1px rgba(255,255,255,.5),0 0 55px -6px rgba(var(--rur),.65),0 0 130px -18px rgba(180,92,255,.55)}
+.card.r4 .cardInner{border:1px solid rgba(122,43,208,.6);box-shadow:inset 0 0 0 3px rgba(250,240,255,.9)}
+.card.r4 .corner{filter:hue-rotate(80deg) saturate(1.5)}
+.card.r4 .badge,.badge.rk4{background:linear-gradient(180deg,#FFE3F4,#FFC2E4 30%,#D9B8FF 55%,#9FE8FF 80%,#7A5CFF);border-color:#7A2BD0;color:#2A0A44;--bs1:rgba(122,43,208,.45);--bs2:rgba(60,10,110,.3);--bs3:rgba(122,43,208,.3);text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.r4 .ph,.ph.r4{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(155deg,#FF5D8F,#FFB84D 25%,#6FE87A 50%,#4DC9FF 75%,#B45CFF) border-box;box-shadow:0 0 18px rgba(var(--rur),.75)}
+.revealCell.r4 .cellFront{border-color:#4A1480;background:linear-gradient(155deg,#3A1454,#7A2BD0 14%,#FF9AC2 30%,#FF5D8F 46%,#8A3BB8 60%,#B8E6FF 76%,#5C2BA8 90%,#2A0A44);box-shadow:0 12px 22px -10px rgba(64,44,110,.42),0 0 26px -6px rgba(var(--rur),.5)}
+.revealCell.r4 .cellFront::before{content:"";position:absolute;top:0;left:50%;z-index:8;width:13px;height:13px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#FFF,#FFE3F4 38%,#B45CFF 72%,#4DC9FF);border:2px solid #4A1480;border-radius:3px;box-shadow:0 0 0 2px #F3D9FF,0 0 12px rgba(var(--rur),.9);pointer-events:none}
+.revealCell.r4 .cellMat{background:linear-gradient(170deg,#FDF2FF,#FFFBEE 45%,#F3E8FF);box-shadow:inset 0 0 0 1px rgba(122,43,208,.5)}
+.revealCell.r4 .cellStageRule{display:block}
+.revealCell.r4 .cellStageRule::after{content:'';position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#FFF,#B45CFF);border:1px solid #4A1480;border-radius:1.5px}
+#revealBg.r4{background-image:linear-gradient(160deg,rgba(255,93,143,.5),rgba(255,184,77,.38) 30%,rgba(111,232,122,.32) 55%,rgba(77,201,255,.38) 75%,rgba(180,92,255,.5)),url(assets/bg_reveal_ssr.webp)}
+#revealFx.on.r4{background-image:linear-gradient(180deg,rgba(255,227,244,.4),rgba(217,184,255,.18) 40%,rgba(159,232,255,.34)),url(assets/gacha-stage.webp)}
+#stage.charging[data-tier=UR] .chargeGlow{background:radial-gradient(circle,rgba(255,255,255,.97) 0%,rgba(255,93,143,.42) 22%,rgba(255,184,77,.38) 38%,rgba(111,232,122,.30) 52%,rgba(77,201,255,.32) 64%,rgba(var(--rur),.40) 74%,rgba(var(--rur),0) 84%);opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+#stage.charging[data-tier=UR] .chargePillar{opacity:1;background:linear-gradient(90deg,rgba(255,120,190,0),rgba(255,170,90,.30) 26%,rgba(255,255,240,.62) 50%,rgba(120,200,255,.32) 74%,rgba(180,92,255,0))}
+#stage.charging[data-tier=UR] .chargeMotes{opacity:1}
+#stage.charging[data-tier=UR] .chargeSpark{opacity:1}
+#stage.charging[data-tier=UR] #pack{filter:drop-shadow(0 0 34px rgba(var(--rur),.8))}
+#stage.charging[data-tier=UR] #pack .packLayer{filter:saturate(1.65) brightness(1.07)}
+#stage.charging[data-tier=UR]::after{filter:brightness(.66)}
+#stage.charging[data-tier=UR]:not(.tearing) .chargeGlow{animation:chargeBreath 3.4s ease-in-out infinite alternate}
+#stage.charging[data-tier=UR] .packSealSign{opacity:.8;box-shadow:inset 0 0 0 1.5px rgba(var(--rur),.75),0 0 11px rgba(var(--rur),.5)}
+.packPromote[data-tier="UR"]{border-color:rgba(var(--rur),.95);box-shadow:0 0 20px rgba(var(--rur),.65),inset 0 0 12px rgba(var(--rur),.55)}
+#stage.bloom[data-climax="ur"] .climaxGlow{animation:climaxGlowFx 1.15s ease-out both;background:radial-gradient(circle,rgba(255,255,255,.97) 0%,rgba(255,93,143,.5) 26%,rgba(255,184,77,.45) 42%,rgba(77,201,255,.4) 58%,rgba(var(--rur),.45) 70%,rgba(var(--rur),0) 84%)}
+#stage.bloom[data-climax="ur"] .climaxRing{border-color:rgba(var(--rur),.95);animation:climaxRingFx 1.05s cubic-bezier(.2,.7,.3,1) both}
+#stage.bloom[data-climax="ur"] .climaxRing2{animation-delay:.14s}
+#stage.bloom[data-climax="ur"] .packBox{animation:climaxPopFx .5s cubic-bezier(.2,.9,.3,1.35) both}
+#stage.bloom[data-climax="ur"] .packMotes i{animation:packMoteClimaxFx 2.4s ease-out both}
+.flipCone.t4{background:linear-gradient(180deg,rgba(255,210,240,.34),rgba(190,220,255,.14) 55%,rgba(180,92,255,0) 88%)}
+#grid .card.foilSweepPrism .sweepBand{opacity:1;animation:foilSweepFx .7s ease-out;background:linear-gradient(90deg,transparent,rgba(255,93,143,.4) 30%,rgba(255,214,110,.5) 48%,rgba(140,255,170,.45) 62%,rgba(120,200,255,.5) 76%,rgba(180,92,255,.45) 88%,transparent)}
+.oddsRow.rar4 .oddsBar i{background:linear-gradient(90deg,#FF5D8F,#FFB84D,#FFE94D,#6FE87A,#4DC9FF,#B45CFF)}
+
 /* task014: the charge video element exists only in the preview build
    (the widget drops the element in bundle.py), so its rule lives in
    this preview-only zone below the v76 marker. */
@@ -3475,7 +3516,7 @@ body.revealGate #gachaControls,body.revealGate #tabBar,body.revealGate #moreResu
    band that can travel (spring-fx moves background-position with
    tilt / drag / breath); other screens keep the static foil. */
 #grid .card .stageFoil{background-size:220% 100%;background-position:50% 0}
-@media (prefers-reduced-motion:reduce){#stage.charging[data-tier=SR]:not(.tearing) .chargeGlow,#stage.charging[data-tier=SSR]:not(.tearing) .chargeGlow{animation:none}#grid .card:not(.cardSealed) .phImg{animation:none}}
+@media (prefers-reduced-motion:reduce){#stage.charging[data-tier=SR]:not(.tearing) .chargeGlow,#stage.charging[data-tier=SSR]:not(.tearing) .chargeGlow,#stage.charging[data-tier=UR]:not(.tearing) .chargeGlow{animation:none}#grid .card:not(.cardSealed) .phImg{animation:none}}
 /* v142 (user call 2026-12-01 21:45): the consultation result's
    back button wore NO dress of its own and washed out against
    the room art; the battle clash back had the same gap. Both
@@ -3552,6 +3593,7 @@ img{-webkit-user-drag:none}
 .lastPullGlow{position:fixed;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,238,190,.85),rgba(255,214,130,.32) 46%,rgba(255,214,130,0) 70%);pointer-events:none;z-index:57;opacity:0}
 .finalePetal{position:fixed;width:11px;height:7px;border-radius:80% 12% 80% 12%;background:linear-gradient(135deg,rgba(255,248,228,.96),rgba(240,206,150,.78));pointer-events:none;z-index:58}
 .finalePetal.lav{background:linear-gradient(135deg,rgba(240,234,255,.96),rgba(186,164,238,.72))}
+.finalePetal.prism{background:linear-gradient(135deg,rgba(255,220,244,.96),rgba(190,160,255,.8))} /* v192: UR finish petals */
 .finaleMote{position:fixed;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,196,.95),rgba(255,220,140,0) 70%);pointer-events:none;z-index:58}
 /* v143 (playtest items 1/4/8/10): the home status stack's
    repairs, the mypage's own way back, and the two dialogs

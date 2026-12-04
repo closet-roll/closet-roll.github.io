@@ -1,6 +1,6 @@
 const byId = id => document.getElementById(id);
 const labels = ['トップス','ボトムス','シューズ','バッグ','小物'];
-const tiers = ['N','R','SR','SSR'];
+const tiers = ['N','R','SR','SSR','UR']; // v192: UR joins the ladder as tier 4
 const yen = value => '¥' + value.toLocaleString('ja-JP');
 const names = {c:'カジュアル',s:'ストリート',e:'モード',p:'個性派'};
 const timers = new Set();
@@ -95,15 +95,30 @@ const cheap = item => item.price <= 4000;
 const rich = item => item.price >= 150000;
 function randomEntry(list) { return list[Math.floor(Math.random()*list.length)]; }
 function rank(item) {
+  // v192: UR (rank 4) is defined by price alone - 500,000 yen and
+  // up - so the price check runs BEFORE the legacy filename tier.
+  // The 4x4 legacy grid predates the UR line, and two pieces
+  // swapped into legacy cells since outgrew the tier their photo
+  // name carries (the 866,800-yen Margiela biker at 0-3, the
+  // 649,000-yen JULIUS bag at 3-1); every other legacy cell still
+  // agrees with its price tier, so no other rank moves.
+  if (item.price >= 500000) return 4;
   const legacy = /^photos\/([0-3])-([0-3])\.webp$/.exec(item.img || '');
   if (legacy) return Number(legacy[2]);
   return cheap(item) ? 0 : rich(item) ? 3 : item.price >= 70000 ? 2 : 1;
 }
-const targetRates=[.52,.35,.12,.01]; // v191 (rate tightening, user call 2026-12-04): N52/R35/SR12/SSR1 - the pull is free and unlimited, so the rates sit tighter than a paid gacha's market standard. Every draw path reads this one table (drawLook's per-slot ordinary rates, drawSingle's pool-wide roll, the 10-pull's pre-draws), and the v188 guarantees outrank it unchanged.
+const targetRates=[.515,.35,.12,.01,.005]; // v191 (rate tightening, user call 2026-12-04): N52/R35/SR12/SSR1 - the pull is free and unlimited, so the rates sit tighter than a paid gacha's market standard. Every draw path reads this one table (drawLook's per-slot ordinary rates, drawSingle's pool-wide roll), and the v188 guarantees outrank it unchanged.
+// v192: UR joins as the fifth tier - N51.5/R35/SR12/SSR1/UR0.5.
+// The half point comes off N. The god/super pools now draw from
+// rank>=3 (SSR-or-above), and modePlan's ordinary-rate formula
+// subtracts their SSR/UR shares separately (topShare), so the
+// effective per-card rates still land on this table.
 // Hidden special packs (secret spec): on each draw, one cumulative roll can
 // force a special pack before the ordinary paths - checked in the order
-// super (all-SSR + single brand) -> god (all-SSR) -> brand (single brand).
-// If no brand has an SSR item in every slot of the mode pool, a super hit
+// super (all-SSR-or-above + single brand) -> god (all-SSR-or-above) ->
+// brand (single brand). v192: "SSR" here reads rank>=3, so a UR piece
+// inside a god/super pack still counts - generation and verdict agree.
+// If no brand has an SSR-or-above item in every slot of the mode pool, a super hit
 // degrades to a god pack. These rates and conditions are NEVER written into
 // player-facing strings; the result banners are decided from the drawn
 // items themselves (see verdict), so a naturally drawn set with the same
@@ -140,7 +155,7 @@ function weighted(ids,group){
 // hard ban: weights never reach zero, so small SSR pools can never empty.
 // Items not yet in the 図鑑 (state.found) get a slight x1.3 boost so
 // collecting stays fresh. Both factors apply WITHIN a tier list only, so
-// the base rarity rates (N52/R35/SR12/SSR1 since v191) and the hidden special-pack
+// the base rarity rates (N51.5/R35/SR12/SSR1/UR0.5 since v192) and the hidden special-pack
 // rates are mathematically untouched; forced special draws (super/god/
 // brand) bypass suppression entirely but are still recorded into recent
 // by resultExtras like every other draw. With no player state (tests,
@@ -189,19 +204,28 @@ function modePlan(mode){
   const groups=catalog.map(group=>group.reduce((acc,it,i)=>{ if(!mem(it) && (excl===null || tagOf(it)!==excl)) acc.push(i); return acc; },[]));
   const allBrands=[...new Set(groups.flatMap((ids,s)=>ids.map(i=>catalog[s][i].brand)))];
   // brands: at least one item in every slot.
-  // superBrands: an SSR (rank 3) item in every slot - currently none,
-  // so super hits degrade to god packs (see drawLook).
+  // superBrands: an SSR-or-above (rank>=3, v192) item in every slot -
+  // currently none, so super hits degrade to god packs (see drawLook).
   const brands=allBrands.filter(b=>groups.every((ids,s)=>ids.some(i=>catalog[s][i].brand===b)));
-  const superBrands=allBrands.filter(b=>groups.every((ids,s)=>ids.some(i=>catalog[s][i].brand===b&&rank(catalog[s][i])===3)));
+  const superBrands=allBrands.filter(b=>groups.every((ids,s)=>ids.some(i=>catalog[s][i].brand===b&&rank(catalog[s][i])>=3)));
   const slots=groups.map((ids,s)=>{
     const group=catalog[s];
     if(!ids.length)throw Error(labels[s]+' の候補なし');
     const byTier=tiers.map((_,t)=>weighted(ids.filter(i=>rank(group[i])===t),group));
     const byBrand=brands.map(b=>ids.filter(i=>group[i].brand===b));
-    const byBrandSSR=superBrands.map(b=>ids.filter(i=>group[i].brand===b&&rank(group[i])===3));
-    return {byTier,byBrand,byBrandSSR};
+    const byBrandSSR=superBrands.map(b=>ids.filter(i=>group[i].brand===b&&rank(group[i])>=3));
+    // v192: byTop is the god/super draw pool - rank>=3 (SSR-or-above)
+    // in this slot. topShare splits that pool's pick weight between
+    // SSR and UR, so the ordinary-rate formula below can subtract
+    // the god/super injection from each tier separately.
+    const byTop=weighted(ids.filter(i=>rank(group[i])>=3),group);
+    let topW3=0,topW4=0;
+    byTop.ids.forEach((id,k)=>{const r=rank(group[id]);if(r===3)topW3+=byTop.weights[k];else if(r>=4)topW4+=byTop.weights[k];});
+    const topTot=topW3+topW4;
+    const topShare={3:topTot?topW3/topTot:1,4:topTot?topW4/topTot:0};
+    return {byTier,byBrand,byBrandSSR,byTop,topShare};
   });
-  const canSSR=slots.every(s=>s.byTier[3].ids.length>0);
+  const canSSR=slots.every(s=>s.byTop.ids.length>0);
   const pSuper=canSSR?SPECIAL_RATES.super:0;
   const pGod=canSSR?SPECIAL_RATES.god:0;
   const pBrand=brands.length?SPECIAL_RATES.brand:0;
@@ -212,11 +236,15 @@ function modePlan(mode){
   // the measured per-card rates land on the table (52.3/34.7/12.0/1.0 over
   // 60k simulated looks) while the hidden pack still turns up ~1 look in 33.
   const wild=canSSR&&budget?.03:0;
-  slots.forEach(({byTier,byBrand},s)=>{
+  slots.forEach(({byTier,byBrand,topShare},s)=>{
     const available=targetRates.reduce((n,w,t)=>n+(byTier[t].ids.length?w:0),0);
     slots[s].ordinary=targetRates.map((w,t)=>{
       const brandPart=pBrand?pBrand*byBrand.reduce((n,list)=>n+list.filter(i=>rank(catalog[s][i])===t).length/list.length,0)/brands.length:0;
-      return ((byTier[t].ids.length?w/available:0)-brandPart-(t===0?budget+wild*.8:t===3?pSuper+pGod+wild*.2:0))/(1-pSuper-pGod-pBrand-budget-wild);
+      // v192: the god/super injection lands on rank>=3 as a whole;
+      // topShare splits it between SSR and UR per slot, so each
+      // tier's subtraction stays exact. The wild star stays SSR-only
+      // (wild*.2 on tier 3), as in v191.
+      return ((byTier[t].ids.length?w/available:0)-brandPart-(t===0?budget+wild*.8:t===3?wild*.2:0)-(t>=3?(pSuper+pGod)*topShare[t]:0))/(1-pSuper-pGod-pBrand-budget-wild);
     });
   });
   return modeCache[m]={slots,brands,superBrands,pSuper,pGod,pBrand,budget,wild};
@@ -237,7 +265,9 @@ function drawLook(mode,rng=Math.random,guarantee){
     const bi=Math.floor(rng()*superBrands.length);
     ids=slots.map(({byBrandSSR})=>{const list=byBrandSSR[bi];return list[Math.floor(rng()*list.length)];});
   }else if(kind==='god'){
-    ids=slots.map(({byTier})=>byTier[3].pick(rng));
+    // v192: the god pool is rank>=3 (byTop), so a god pack may
+    // carry UR pieces and still reads as a god pack in verdict.
+    ids=slots.map(({byTop})=>byTop.pick(rng));
   }else if(kind==='brand'){
     const bi=Math.floor(rng()*brands.length);
     ids=slots.map(({byBrand})=>{const list=byBrand[bi];return list[Math.floor(rng()*list.length)];});
@@ -248,7 +278,7 @@ function drawLook(mode,rng=Math.random,guarantee){
       let t=0;
       if(kind==='budget')t=0;
       else if(kind==='wild')t=s===star?3:0;
-      else {let r=rng();while(t<3 && r>=ordinary[t])r-=ordinary[t++];}
+      else {let r=rng();while(t<tiers.length-1 && r>=ordinary[t])r-=ordinary[t++];}
       return pickFrom(byTier[t],s,rng,fs);
     });
   }
@@ -265,7 +295,14 @@ function drawLook(mode,rng=Math.random,guarantee){
     const need=guarantee==='ssr'?3:2;
     const ranks=ids.map((id,s)=>rank(catalog[s][id]));
     if(Math.max.apply(null,ranks)<need){
-      const tiersTry=guarantee==='ssr'?[3,2]:(rng()<targetRates[3]/(targetRates[2]+targetRates[3])?[3,2]:[2,3]);
+      // v192: the promise is rank-based ("at least"), and the need
+      // check above reads rank, so a UR card satisfies either
+      // guarantee as drawn. The re-pick keeps SSR first for the
+      // SSR promise, then UR (still "SSR or above"), then the SR
+      // degradation; the SR promise splits its first try between
+      // the SR tier and the tiers above it at their ordinary
+      // relative rates, exactly as it split SR / SSR before.
+      const tiersTry=guarantee==='ssr'?[3,4,2]:(rng()<(targetRates[3]+targetRates[4])/(targetRates[2]+targetRates[3]+targetRates[4])?[3,4,2]:[2,3,4]);
       const order=ranks.map((r,s)=>s).sort((a,b)=>ranks[a]-ranks[b]);
       let done=false;
       for(const t of tiersTry){
@@ -320,12 +357,14 @@ function drawSingle(mode,rng=Math.random,guarantee){
     return cand[lo];
   };
   const avail=targetRates.reduce((n,w,t)=>n+(lists[t].length?w:0),0);
-  let t=0;{let r=rng();while(t<3&&r>=targetRates[t]/avail)r-=targetRates[t++]/avail;}
+  let t=0;{let r=rng();while(t<tiers.length-1&&r>=targetRates[t]/avail)r-=targetRates[t++]/avail;}
   let pick=pickFromPool(lists[t]);
   if(guarantee==='sr'||guarantee==='ssr'){
     const need=guarantee==='ssr'?3:2;
     if(rank(catalog[pick.s][pick.id])<need){
-      const tiersTry=guarantee==='ssr'?[3,2]:(rng()<targetRates[3]/(targetRates[2]+targetRates[3])?[3,2]:[2,3]);
+      // v192: same rank-based reading as drawLook's guarantee -
+      // SSR first, then UR (still "SSR or above"), then SR.
+      const tiersTry=guarantee==='ssr'?[3,4,2]:(rng()<(targetRates[3]+targetRates[4])/(targetRates[2]+targetRates[3]+targetRates[4])?[3,4,2]:[2,3,4]);
       for(const t2 of tiersTry){
         if(lists[t2].length){pick=pickFromPool(lists[t2]);break;}
       }
@@ -364,7 +403,11 @@ function verdict(items,score){
   // the same celebration, however they were drawn. Specials take
   // precedence over every score/price-based banner below.
   const sameBrand=items.length===5&&items.every(x=>x.brand===items[0].brand);
-  const allSSR=items.length===5&&items.every(x=>rank(x)===3);
+  // v192: the god judgment reads rank>=3 - a UR piece is SSR-or-
+  // above, so a set mixing SSR and UR still descends as a god
+  // pack. Generation agrees (god/super draw from the rank>=3
+  // pool), and the banner is still read off the items alone.
+  const allSSR=items.length===5&&items.every(x=>rank(x)>=3);
   // God-tier copy rule (user, 2026-11-24): celebration and mystique ONLY.
   // The copy must never state or hint at WHY the pack is special - no
   // rarity words, no aggregate claims, no conditions. It should read as a
@@ -585,7 +628,7 @@ let peakToken=0;
 function showPeak(items,score,theme,kicker){
   const maxTier=Math.max(...items.map(rank));
   const special=theme==='god'||theme==='supergod'||theme==='brand';
-  if(!(maxTier===3||score.overall===100||special))return;
+  if(!(maxTier>=3||score.overall===100||special))return; // v192: UR (4) peaks like SSR
   const po=byId('peakOverlay');if(!po)return;
   const pburst=byId('peakBurst');if(pburst&&!pburst.dataset.w){pburst.dataset.w='1';pburst.addEventListener('error',()=>pburst.remove());} // v44: builds without the burst art drop the node instead of flashing a broken image
   const best=items.reduce((a,b)=>(rank(b)>rank(a)||(rank(b)===rank(a)&&b.price>a.price))?b:a,items[0]);
@@ -597,7 +640,7 @@ function showPeak(items,score,theme,kicker){
   const brank=rank(best);const bmem=typeof isMemorialItem==='function'&&isMemorialItem(best);
   const pc=byId('peakCard');if(pc)pc.className='peakCard card r'+brank+(bmem?' memorial':'');
   const pph=byId('peakPh');if(pph)pph.className='ph r'+(bmem?'Memorial':brank)+' stage';
-  const pt=byId('peakTier');if(pt){pt.textContent=special?kicker:maxTier===3?'SSR':'PERFECT';pt.classList.toggle('badgeMemorial',!!bmem);}
+  const pt=byId('peakTier');if(pt){pt.textContent=special?kicker:maxTier===4?'UR':maxTier===3?'SSR':'PERFECT';pt.classList.toggle('badgeMemorial',!!bmem);}
   const pb=byId('peakBrand');if(pb)pb.textContent=best.brand;
   const pst=byId('peakStyle');if(pst)pst.textContent=names[best.style];
   const pn=byId('peakName');if(pn)pn.textContent=typeof displayItemName==='function'?displayItemName(best.name):best.name;
@@ -622,7 +665,7 @@ function card(index) {
   // finish() bonusMark target it). Tier decoration is CSS-gated, so the
   // template stays one shape: corners only for SR/SSR, the line-only
   // corner symbol for SR, 12 motes / 4 sparks (SR shows 6 motes).
-  const cn = tier===3?'#crCorner':tier===2?'#crCornerLine':'';
+  const cn = tier>=3?'#crCorner':tier===2?'#crCornerLine':''; // v192: UR takes the top corner mark too
   const cornerPair=(a,b)=>'<svg class="corner '+a+'" aria-hidden="true"><use href="'+cn+'"/></svg><svg class="corner '+b+'" aria-hidden="true"><use href="'+cn+'"/></svg>';
   const corners = cn?cornerPair('tl','tr'):'';
   const cornersB = cn?cornerPair('bl','br'):'';
@@ -1208,7 +1251,7 @@ function applyPeel(f){
     // (the charge fill may have outclimbed the phase-start
     // herald peel.upgradeTo was aimed from) - never back down.
     const st3=byId('stage');
-    if(st3){const cur3=['N','R','SR','SSR'].indexOf(st3.dataset.tier||'N');const top3=Math.max(...selected().map(rank));if(cur3<top3)st3.dataset.tier=['N','R','SR','SSR'][cur3+1];if(cur3<top3){packPromoteFx(cur3+1);if(typeof peelCreakPromote==='function')peelCreakPromote();if(cur3+1>=2&&typeof playSE==='function')playSE('se-sparkle');}} // v173: the climb is now an EVENT - the seal ring breathes out in the new colour at this exact frame, the creak steps up a pitch notch and (SR and up) a small bell rides it, fully synced with the colour change (design section 9 #2's sound column, section 10 rule 3)
+    if(st3){const cur3=tiers.indexOf(st3.dataset.tier||'N');const top3=Math.max(...selected().map(rank));if(cur3<top3)st3.dataset.tier=tiers[cur3+1];if(cur3<top3){packPromoteFx(cur3+1);if(typeof peelCreakPromote==='function')peelCreakPromote();if(cur3+1>=2&&typeof playSE==='function')playSE('se-sparkle');}} // v173: the climb is now an EVENT - the seal ring breathes out in the new colour at this exact frame, the creak steps up a pitch notch and (SR and up) a small bell rides it, fully synced with the colour change (design section 9 #2's sound column, section 10 rule 3)
   }
   peel.front=f;
   if(f>=0.06&&!peel.caught){
@@ -1235,20 +1278,20 @@ function applyPeel(f){
 // (stopChargeFill). The retired chargeGrow ladder (task014)
 // and the v143 +1450ms climb are absorbed into this one
 // mechanism.
-const CHARGE_FILL_MS=[400,800,1400,2200];
+const CHARGE_FILL_MS=[400,800,1400,2200,3000]; // v192: the UR fill runs longest
 let chargeFillToken=null;
-let heraldSungIdx=-1; // v165: the herald voice (sound.js se-herald-sr/ssr) sings ONCE per draw, at the moment the tier is determined
+let heraldSungIdx=-1; // v165: the herald voice (sound.js se-herald-sr/ssr) sings ONCE per draw, at the moment the tier is determined. v192: UR sings se-herald-ur (registered in sound.js, falling back to the SSR herald file until its own material lands)
 function singHerald(topIdx){
   if(topIdx<2||heraldSungIdx===topIdx)return; // SR+ only, and never twice - a sign that sounds every time is worth nothing (design section 5)
   heraldSungIdx=topIdx;
-  if(typeof playSE==='function')playSE(topIdx>=3?'se-herald-ssr':'se-herald-sr');
+  if(typeof playSE==='function')playSE(topIdx>=4?'se-herald-ur':topIdx>=3?'se-herald-ssr':'se-herald-sr');
 }
 function startChargeFill(stage,topIdx,roll){
   heraldSungIdx=-1;
   const dur=Math.round(CHARGE_FILL_MS[topIdx]*(0.8+((roll>>9)%41)/100));
   const token={};chargeFillToken=token;
   const motes=stage.querySelector('.chargeMotes'),pillar=stage.querySelector('.chargePillar');
-  const MO=[.4,.6,.85,1],PI=[.3,.5,.75,1];
+  const MO=[.4,.6,.85,1,1],PI=[.3,.5,.75,1,1]; // v192: UR sits at full light
   for(let s=1;s<=topIdx;s++)schedule(()=>{
     if(chargeFillToken!==token)return;
     const cur=tiers.indexOf(stage.dataset.tier||'N');
@@ -1290,7 +1333,7 @@ function startPeelPhase(){
   // the asymmetry is the tension (a herald beaten is a promise,
   // a herald kept is not a lie - the flip still has its say).
   const topIdx=Math.max(...selected().map(rank));
-  const heraldIdx=['N','R','SR','SSR'].indexOf(stage.dataset.tier||'N');
+  const heraldIdx=tiers.indexOf(stage.dataset.tier||'N');
   peel.upgradeTo=heraldIdx+1;
   peel.upgradeAt=(topIdx>heraldIdx&&(roll>>7)%5<3)?0.4+((roll>>5)%21)/100:0;
   stage.classList.add('peeling');
@@ -1328,12 +1371,12 @@ function runPeelAuto(){
 // the extra handover delay in ms. Pages-only: bundle.py strips
 // this whole function from the widget build (the hook below
 // typeof-guards it), and the CSS lives after the v76 marker.
-const CLIMAX_HOLD_MS=[0,0,150,300];
+const CLIMAX_HOLD_MS=[0,0,150,300,550]; // v192: the UR burst holds longest (SSR's 300 is untouched)
 function openingClimax(stage,topIdx,skip){
   if(typeof gentle==='function'&&gentle())return 0;
   const eff=skip?Math.min(topIdx,1):topIdx;
   if(!stage||eff<1)return 0;
-  stage.dataset.climax=['n','r','sr','ssr'][eff];
+  stage.dataset.climax=['n','r','sr','ssr','ur'][eff];
   if(eff>=2&&typeof playSE==='function')playSE('se-sparkle');
   return skip?0:CLIMAX_HOLD_MS[eff];
 }
@@ -1523,7 +1566,7 @@ function revealCellEl(item,i){
   const mat=document.createElement('span');mat.className='cellMat';
   const inner=document.createElement('span');inner.className='cellInner';
   const ph=document.createElement('span');ph.className='ph r'+tier;
-  if(tier===3){const rays=document.createElement('span');rays.className='cellRays';const pillar=document.createElement('span');pillar.className='cellPillar';ph.append(rays,pillar);} // task030 (item 6): the SSR stage light - it reads when the flip zoom enlarges the cell
+  if(tier>=3){const rays=document.createElement('span');rays.className='cellRays';const pillar=document.createElement('span');pillar.className='cellPillar';ph.append(rays,pillar);} // task030 (item 6): the SSR stage light - it reads when the flip zoom enlarges the cell. v192: UR (tier 4) takes the same stage light
   const img=document.createElement('img');img.className='phImg';
   img.src=item.img;img.alt=item.brand+' '+item.name; // eager, like card() (v22.2 lazy rule)
   if(typeof crImg==='function')crImg(img,i);
@@ -1654,7 +1697,7 @@ function snapResultTotal(fromFlourish){
   if(fromFlourish&&!(typeof gentle==='function'&&gentle())){
     try{
       const top=Math.max(...selected().map(rank));
-      const cols=['','#2B7FD4','#8A3BB8','#B0821A'];
+      const cols=['','#2B7FD4','#8A3BB8','#B0821A','#BE4FE0']; // v192: index 4 is the UR prism flash
       if(top>=1){const el=byId('stageATotalLine');if(el&&el.classList){el.style.setProperty('--tf',cols[top]);el.classList.add('tierFlash');schedule(()=>{if(el.classList)el.classList.remove('tierFlash');},1000);}}
     }catch(e){}
   }
@@ -1728,7 +1771,7 @@ function reofferFlipGuide(grid,token){
 // ever reaches the next flip. FLIP_LAND_MS is where the face
 // lands - v145: 64% of the cycle (the approach takes 32%, the
 // reveal the next 32%) - and the flip voice's hit lives there.
-const FLIP_CYCLE_MS=[900,1050,1350,1800],FLIP_LAND_MS=[576,672,864,1152];
+const FLIP_CYCLE_MS=[900,1050,1350,1800,2400],FLIP_LAND_MS=[576,672,864,1152,1536]; // v192: the UR flip turns slowest (land stays at 64% of cycle)
 let flipLockUntil=0; // v145: while an SSR ceremony runs, flip input waits - the peak is never rushed
 // v151: ONE timeline gate for the whole reveal stage. Every
 // flip - any tier - owns the stage until its full performance
@@ -1778,14 +1821,14 @@ function flipRevealCell(i){
   }
   bumpResultTotal(selected()[i].price||0); // v140: this card's price spins into the total as it opens
   if(tier>=2&&typeof lightBurstEl==='function')cell.append(lightBurstEl(tier));
-  if(tier===3&&revealState&&!revealState.cheered){revealState.cheered=true;if(typeof fireConfetti==='function')fireConfetti(cell);} // task014: gold confetti, once per pull, on the SSR flip itself
+  if(tier>=3&&revealState&&!revealState.cheered){revealState.cheered=true;if(typeof fireConfetti==='function')fireConfetti(cell,tier>=4);} // task014: gold confetti, once per pull, on the SSR flip itself. v192: a UR flip cheers too, in the prism palette
   // v142 (design sections 9 #4/#5): an SR+ flip dims the room and
   // takes the spotlight for its turn; the SSR adds the brightness
   // pulse and the edge particles at its landing (spring-fx owns
   // those visuals; gentle() turns them off inside).
   if(tier>=2&&typeof flipSpotlight==='function')flipSpotlight(cell,tier,cyc);
   const pulseAt=sprung?FLIP_LAND_MS[tier]:390; // v145: the SSR pulse fires as the face lands (64% of the cycle)
-  if(tier===3&&typeof flipSsrPulse==='function')schedule(()=>flipSsrPulse(cell),pulseAt);
+  if(tier>=3&&typeof flipSsrPulse==='function')schedule(()=>flipSsrPulse(cell),pulseAt); // v192: UR lands the same pulse
   // v142: the flip voice is the generated files now (sound.js
   // playFlipSE, layered by tier - the layer count is the rank).
   // v165: se-flip-r landed, so playFlipSE owns R too; cue()
@@ -1804,9 +1847,9 @@ function flipRevealCell(i){
   // SSR, the pulse's tail too (it fires as the face lands and
   // its last mote dies ~1.15s later), so the next flip never
   // starts under this one's afterglow (playtest item 2).
-  const wait=tier===3&&typeof flipSsrPulse==='function'?Math.max(cyc,pulseAt+1150):cyc;
+  const wait=tier>=3&&typeof flipSsrPulse==='function'?Math.max(cyc,pulseAt+1150):cyc; // v192: UR waits out its pulse tail like SSR
   flipBusyUntil=Math.max(flipBusyUntil,performance.now()+wait); // v151: this flip owns the stage for its whole performance, whatever its tier
-  if(tier===3)flipLockUntil=performance.now()+wait; // v145: an SSR ceremony owns the stage until it fully settles
+  if(tier>=3)flipLockUntil=performance.now()+wait; // v145: an SSR ceremony owns the stage until it fully settles. v192: UR owns it the same way
   if(revealState&&!revealState.queue.length){const st=revealState;schedule(()=>{if(revealState===st)revealFlourish();},wait);} // v145: the flourish waits out the final flip instead of trampling its peak
   return wait;
 }
@@ -1832,17 +1875,18 @@ function flipRevealCellLead(i){
   if(!cell.querySelector('.cardCover'))return 0; // already open
   const tier=rank(selected()[i]);
   const fxLive=typeof springCardFlip==='function'&&(typeof gsapFxOn!=='function'||gsapFxOn());
-  const hush=fxLive&&tier===3&&typeof flipSsrHush==='function';
+  const hush=fxLive&&tier>=3&&typeof flipSsrHush==='function'; // v192: UR takes the hush too, a beat longer (850ms against SSR's 600)
+  const hushMs=tier>=4?850:SSR_HUSH_MS;
   const last=fxLive&&!!revealState&&!revealState.queue.length&&typeof flipLastPull==='function';
-  const lead=(hush?SSR_HUSH_MS:0)+(last?LAST_PULL_MS:0);
+  const lead=(hush?hushMs:0)+(last?LAST_PULL_MS:0);
   if(!lead)return flipRevealCell(i);
   if(hush)flipSsrHush(cell,lead);
   if(last)flipLastPull(cell,lead);
   const sprung=fxLive;
   const cycEst=sprung?FLIP_CYCLE_MS[tier]:390;
-  const waitEst=tier===3&&typeof flipSsrPulse==='function'?Math.max(cycEst,(sprung?FLIP_LAND_MS[tier]:390)+1150):cycEst;
+  const waitEst=tier>=3&&typeof flipSsrPulse==='function'?Math.max(cycEst,(sprung?FLIP_LAND_MS[tier]:390)+1150):cycEst;
   flipBusyUntil=Math.max(flipBusyUntil,performance.now()+lead+waitEst);
-  if(tier===3)flipLockUntil=performance.now()+lead+waitEst;
+  if(tier>=3)flipLockUntil=performance.now()+lead+waitEst;
   const st=revealState;
   schedule(()=>{if(revealState===st&&cell.querySelector('.cardCover'))flipRevealCell(i);},lead);
   return lead+waitEst;
@@ -1942,7 +1986,7 @@ function revealAllNow(waitedFor){
     const slot=batch.queue[0];if(slot===undefined)return;
     batch.queue.splice(0,1);
     const cycle=flipRevealCellLead(slot)||0; // v153: the lead-in's cycle (hush / pull included) - the chain waits it out like any other
-    if(rank(selected()[slot])===3){batch.done=false;return;} // v145: the ladder stops at an SSR - its ceremony owns the stage, the rest waits for a fresh press
+    if(rank(selected()[slot])>=3){batch.done=false;return;} // v145: the ladder stops at an SSR - its ceremony owns the stage, the rest waits for a fresh press. v192: UR stops it the same way
     if(batch.queue.length)schedule(step,Math.max(400,cycle));
   };
   step();

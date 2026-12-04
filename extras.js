@@ -1,6 +1,6 @@
 const settingsKey='closet-editorial-v1';
 function readState(){try{return JSON.parse(localStorage.getItem(settingsKey))||{}}catch{return {}}}
-const state=Object.assign({found:{},seen:{},recent:[],stars:[],titles:[],count:0,gachaMode:'M',ssr:0,god:0,supergod:0,brandpack:0,packs:{},closetCount:0,closetLast:null,sound:true,vibrate:true,hintPeel:0,hintFlip:0,points:0,achDone:{},achTitle:'',ptsSrc:{draw:0,consult:0,battle:0},guarantee:null,singleItems:0},readState());
+const state=Object.assign({found:{},seen:{},recent:[],stars:[],titles:[],count:0,gachaMode:'M',ssr:0,ur:0,god:0,supergod:0,brandpack:0,packs:{},closetCount:0,closetLast:null,sound:true,vibrate:true,hintPeel:0,hintFlip:0,points:0,achDone:{},achTitle:'',ptsSrc:{draw:0,consult:0,battle:0},guarantee:null,singleItems:0},readState());
 // v106: mens is the first draw now (user, 2026-11-29). v105
 // shipped ladies-first only hours earlier, but its saves hold
 // an explicit 'L' from the old default - flip everyone to mens
@@ -321,10 +321,10 @@ function crB64(s){const t='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0
 function crSvgUri(svg){return 'data:image/svg+xml;base64,'+crB64(svg);}
 // task024: the rarity palette in JS (the single source for the SVG
 // templates; mirrors the :root --rar-* definition in style.css).
-const CR_RAR=['#A8A8B8','#5FB8FF','#D987FF','#FFC94D'];
+const CR_RAR=['#A8A8B8','#5FB8FF','#D987FF','#FFC94D','#D957E8']; // v192: index 4 mirrors --rar-ur
 const CR_LIGHT_TPL='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><radialGradient id="g"><stop stop-color="white"/><stop offset=".2" stop-color="{C}" stop-opacity=".9"/><stop offset="1" stop-color="{C}" stop-opacity="0"/></radialGradient></defs><circle cx="256" cy="256" r="250" fill="url(#g)"/><path d="M256 30 Q270 242 482 256 Q270 270 256 482 Q242 270 30 256 Q242 242 256 30" fill="white" opacity=".85"/><circle cx="321.0" cy="256.0" r="2" fill="{C}"/><circle cx="203.6" cy="304.0" r="3" fill="{C}"/><circle cx="262.7" cy="179.3" r="4" fill="{C}"/><circle cx="306.5" cy="321.9" r="5" fill="{C}"/><circle cx="168.4" cy="240.5" r="2" fill="{C}"/><circle cx="336.2" cy="205.0" r="3" fill="{C}"/><circle cx="229.8" cy="353.5" r="4" fill="{C}"/><circle cx="206.7" cy="161.0" r="5" fill="{C}"/><circle cx="362.1" cy="294.8" r="2" fill="{C}"/><circle cx="146.0" cy="301.4" r="3" fill="{C}"/><circle cx="309.0" cy="142.8" r="4" fill="{C}"/><circle cx="295.2" cy="381.0" r="5" fill="{C}"/><circle cx="137.5" cy="187.3" r="2" fill="{C}"/><circle cx="395.7" cy="225.4" r="3" fill="{C}"/><circle cx="170.2" cy="377.8" r="4" fill="{C}"/><circle cx="236.2" cy="102.3" r="5" fill="{C}"/><circle cx="379.0" cy="359.8" r="2" fill="{C}"/><circle cx="89.1" cy="262.8" r="3" fill="{C}"/></svg>';
 function crLightUri(color){return crSvgUri(CR_LIGHT_TPL.split('{C}').join(color));}
-const CR_LIGHT=[crLightUri(CR_RAR[0]),crLightUri(CR_RAR[1]),crLightUri(CR_RAR[2]),crLightUri(CR_RAR[3])];
+const CR_LIGHT=[crLightUri(CR_RAR[0]),crLightUri(CR_RAR[1]),crLightUri(CR_RAR[2]),crLightUri(CR_RAR[3]),crLightUri(CR_RAR[4])];
 const CR_RANK_HEAD='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="m" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="{C}"/><stop offset="1" stop-color="#302745"/></linearGradient></defs><path d="M256 30 L452 98 V280 Q440 395 256 478 Q72 395 60 280 V98Z" fill="url(#m)" stroke="#E9CC88" stroke-width="12"/><path d="M256 53 L430 113 V278 Q416 380 256 452 Q96 380 82 278 V113Z" fill="none" stroke="white" stroke-opacity=".7" stroke-width="4"/><path d="M256 100 L272 145 L320 145 L282 175 L296 222 L256 194 L216 222 L230 175 L192 145 L240 145Z" fill="#FFF4D2"/><text x="256" y="300" text-anchor="middle" font-family="sans-serif" font-size="{S}" font-weight="bold" fill="white" stroke="#302745" stroke-width="1">';
 function crRankUri(color,label,size,pips){let dots='';for(let i=0;i<pips;i++)dots+='<circle cx="'+(256+(i-(pips-1)/2)*25).toFixed(1)+'" cy="350" r="7" fill="#FFF4D2"/>';return crSvgUri(CR_RANK_HEAD.split('{C}').join(color).split('{S}').join(size)+label+'</text>'+dots+'</svg>');}
 const CR_RANK_ICON={BRONZE:crRankUri('#B77750','BRONZE',44,2),SILVER:crRankUri('#A7B0C2','SILVER',44,3),GOLD:crRankUri('#D5A43B','GOLD',44,4),PLATINUM:crRankUri('#8495C9','PLATINUM',35,5),DIAMOND:crRankUri('#65BFEA','DIAMOND',44,6),MASTER:crRankUri('#9364DA','MASTER',44,7)};
@@ -2472,13 +2472,13 @@ function acx(){if(!state.sound)return null;try{if(!audioContext)audioContext=new
 function tone(freq,t0,dur,type,vol){const ctx=acx();if(!ctx)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(freq,ctx.currentTime+t0);g.gain.setValueAtTime(vol,ctx.currentTime+t0);g.gain.exponentialRampToValueAtTime(.0008,ctx.currentTime+t0+dur);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+dur+.02);}catch{}}
 let lastCueAt=0;
 function cue(tier){if(gentle())return;const nowCue=Date.now();if(nowCue-lastCueAt<70)return;lastCueAt=nowCue; // v47: rapid tap-flips never stack voices
- if(state.vibrate && tier>=2)navigator.vibrate?.(tier===3?[35,40,80]:35);
- if(!state.sound)return;tone([260,392,523,784][tier],0,.22,'triangle',.055);if(tier>=2)tone([523,784,1046,1568][tier],0,.3,'sine',.028);if(tier===3)sfxChime();}
+ if(state.vibrate && tier>=2)navigator.vibrate?.(tier>=3?[35,40,80]:35);
+ if(!state.sound)return;tone([260,392,523,784,1046][tier],0,.22,'triangle',.055);if(tier>=2)tone([523,784,1046,1568,2093][tier],0,.3,'sine',.028);if(tier>=3)sfxChime();} // v192: the ladder gains its fifth rung for UR
 function sfxChime(){tone(1318.5,.02,.7,'sine',.05);tone(1975.5,.11,.8,'sine',.045);tone(2637,.2,.6,'sine',.02);}
 // v142: cue()'s haptic half, split out - the SR/SSR flips now speak
 // with the generated files (sound.js playFlipSE) instead of the
 // synthesized ladder, but the hand still gets cue()'s buzz pattern.
-function cueHaptic(tier){if(gentle())return;if(state.vibrate&&tier>=2)navigator.vibrate?.(tier===3?[35,40,80]:35);}
+function cueHaptic(tier){if(gentle())return;if(state.vibrate&&tier>=2)navigator.vibrate?.(tier>=3?[35,40,80]:35);} // v192: UR buzzes with the top pattern
 function sfxTear(){if(gentle())return;if(state.vibrate)navigator.vibrate?.([16,30,22]);const ctx=acx();if(!ctx)return;try{const len=Math.floor(ctx.sampleRate*.38),buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=ctx.createBufferSource();src.buffer=buf;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(2600,ctx.currentTime);f.frequency.exponentialRampToValueAtTime(420,ctx.currentTime+.34);const g=ctx.createGain();g.gain.setValueAtTime(.14,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.38);src.connect(f);f.connect(g);g.connect(ctx.destination);src.start();}catch{}}
 let lastClickAt=0;
 function sfxClick(){if(gentle()||!state.sound)return;const nowClick=Date.now();if(nowClick-lastClickAt<45)return;lastClickAt=nowClick;if(typeof playSE==='function'&&playSE('se-tap'))return;tone(720,0,.05,'triangle',.03);} // v142: the generated tap (trimmed ElevenLabs take) replaces the synthesized blip - the synth stays only as the no-file fallback (widget / missing asset)
@@ -2561,7 +2561,7 @@ function resultExtras(items,s){
   else if(state.count&&s.overall<state.low)record='自己最低得点！';
   state.high=Math.max(state.high??0,s.overall);state.low=Math.min(state.low??100,s.overall);
   state.max=Math.max(state.max??0,total);state.min=Math.min(state.min??Infinity,total);
-  eventLog('completed',{mode:resultMode,ids:items.map(x=>x.id),brands:items.map(x=>x.brand),score:s.overall});const pack=verdict(items)[0];state.packs[pack]=(state.packs[pack]||0)+1;for(const x of items)if(productLink(x))eventLog('product_impression',{id:x.id});state.count++;state.ssr+=items.filter(x=>rank(x)===3).length;if(pack==='supergod')state.supergod=(state.supergod||0)+1;else if(pack==='god')state.god++;else if(pack==='brand')state.brandpack=(state.brandpack||0)+1;
+  eventLog('completed',{mode:resultMode,ids:items.map(x=>x.id),brands:items.map(x=>x.brand),score:s.overall});const pack=verdict(items)[0];state.packs[pack]=(state.packs[pack]||0)+1;for(const x of items)if(productLink(x))eventLog('product_impression',{id:x.id});state.count++;state.ssr+=items.filter(x=>rank(x)===3).length;state.ur=(state.ur||0)+items.filter(x=>rank(x)===4).length;if(pack==='supergod')state.supergod=(state.supergod||0)+1;else if(pack==='god')state.god++;else if(pack==='brand')state.brandpack=(state.brandpack||0)+1;
   for(const x of items){const id=x.id||x.source;state.found[id]=(state.found[id]||0)+1;}
   if(!state.titles.includes(title))state.titles.push(title);
   state.recent.unshift({code:current,mode:resultMode,title,score:s.overall});state.recent.length=Math.min(state.recent.length,40);spendGuarantee();save();
@@ -3161,7 +3161,7 @@ function refreshRecords(){
   rec.append(wrap);
   if(typeof battleRecordCells==='function'){const bc=battleRecordCells();if(bc)for(const [k,v] of bc){const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(s,b);rec.append(d);}}}
  else{
-  const stats=[['パック数',state.count],['最高得点',state.high+'点'],['最低得点',state.low+'点'],['コーデ総額',yen(state.min)+' 〜 '+yen(state.max)],['SSR',state.ssr+'枚'],['GOD',state.god+'回'],['SUPER GOD',(state.supergod||0)+'回'],['BRAND',(state.brandpack||0)+'回'],['全身高額',(state.packs.jackpot||0)+'回'],['全身節約',(state.packs.bust||0)+'回'],['一点豪華',(state.packs.wild||0)+'回'],['図鑑',foundKinds()+'／'+catalog.flat().length],['ポイント',(state.points||0)+' pt']];
+  const stats=[['パック数',state.count],['最高得点',state.high+'点'],['最低得点',state.low+'点'],['コーデ総額',yen(state.min)+' 〜 '+yen(state.max)],['SSR',state.ssr+'枚'],['UR',(state.ur||0)+'枚'],['GOD',state.god+'回'],['SUPER GOD',(state.supergod||0)+'回'],['BRAND',(state.brandpack||0)+'回'],['全身高額',(state.packs.jackpot||0)+'回'],['全身節約',(state.packs.bust||0)+'回'],['一点豪華',(state.packs.wild||0)+'回'],['図鑑',foundKinds()+'／'+catalog.flat().length],['ポイント',(state.points||0)+' pt']];
   if(typeof battleRecordCells==='function'){const bc=battleRecordCells();if(bc)stats.push(...bc);}
   for(const [k,v] of stats){const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(s,b);rec.append(d);}
   if(state.titles.length){const d=document.createElement('div');d.className='stat wide';const s=document.createElement('small');s.textContent='称号';const b=document.createElement('b');b.textContent=state.titles.join('、');d.append(s,b);rec.append(d);}
@@ -3426,7 +3426,7 @@ function recordSingleDraw(){
  eventLog('completed',{mode:resultMode,ids:[itemKey(item)],brands:[item.brand],score:0,single:true});
  if(productLink(item))eventLog('product_impression',{id:itemKey(item)});
  state.count++;
- state.ssr+=rank(item)===3?1:0;
+ state.ssr+=rank(item)===3?1:0;state.ur=(state.ur||0)+(rank(item)===4?1:0); // v192
  // The price stands as the draw's total for the min / max total
  // records (a set record does the same with its five-piece sum).
  // The score records stay outfit-only - a single has no score -
@@ -3889,7 +3889,7 @@ async function poster(){
  line(score.overall+' POINTS',50,486,72,'#E92E61');line(yen(sumPrice(items)),850,481,42,'#29243C',400,'right');
  line(coverLine(items,score),50,542,30,'#686878');
  items.forEach((x,i)=>{const y=572+i*102;c.fillStyle=['#FFFFFF','#F0EBFA'][i%2];c.fillRect(42,y,816,92);
- garment(c,i,58,y+13,['#D8D8E4','#BFE0FF','#F0C8FF','#FFE9A8'][rank(x)]);line(tiers[rank(x)]+'   '+labels[i]+'   /   '+x.brand,144,y+30,23,['#8A8A99','#2B7FD4','#A03BD0','#996600'][rank(x)],680);line(x.name,144,y+70,33,'#29243C',680);});
+ garment(c,i,58,y+13,['#D8D8E4','#BFE0FF','#F0C8FF','#FFE9A8'][rank(x)]||'#EBD9FF');line(tiers[rank(x)]+'   '+labels[i]+'   /   '+x.brand,144,y+30,23,['#8A8A99','#2B7FD4','#A03BD0','#996600'][rank(x)]||'#7B2BD6',680);line(x.name,144,y+70,33,'#29243C',680);});
  line(specials(items,score).join(' · ')||'CLOSET ROLL EDITION',50,1108,25,'#E92E61');line(rarityText(score,specials(items,score)),50,1146,23,'#686878');
  const review=lookComment(items,score.balance);let row='',y=1184;for(const char of review){if(c.measureText(row+char).width>790){line(row,50,y,21,'#29243C');row='';y+=26;}row+=char;if(y>1218)break;}line(row,50,y,21,'#29243C');
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)return;
