@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v198"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v199"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -409,6 +409,13 @@ body{overflow-x:hidden;overflow-x:clip}
 html,body{overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%;height:100dvh;overflow:hidden}
 main#appMain{height:100%;overflow-y:auto;overscroll-behavior:none}
+/* v199 (item 6): the scroll lock applyView toggles - fixed views
+   wear noScroll on main, the catalog and mypage do not. The
+   ID-qualified rule is the load-bearing one: main#appMain sets
+   overflow-y:auto at ID specificity, so a bare main.noScroll
+   rule alone would lose to it. */
+main.noScroll{overflow-y:hidden}
+main#appMain.noScroll{overflow-y:hidden}
 img{max-width:100%}
 .spreadTop>*{min-width:0}
 .grade{flex-wrap:wrap}
@@ -939,8 +946,8 @@ button,#share{font-family:var(--round)}
 .peakHint{color:#EDE6FF;font-size:12px;letter-spacing:.14em;margin:0}
 
 /* --- peek: press-and-hold a face-down cover cell --- */
-#stage{touch-action:pan-y}
-.coverCell{--rim:#C7C7D4;touch-action:pan-y;-webkit-touch-callout:none;transition:transform .18s ease}
+#stage{touch-action:none}
+.coverCell{--rim:#C7C7D4;touch-action:none;-webkit-touch-callout:none;transition:transform .18s ease}
 .coverCell.covered.peeking{transform:perspective(540px) rotateY(-13deg) rotateX(3deg);z-index:2}
 .coverCell.covered.peeking .cellBack{box-shadow:inset 0 0 0 3px var(--rc,var(--rim)),inset 0 0 26px rgba(255,255,255,.4)}
 
@@ -1446,7 +1453,7 @@ main{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 .revealCell.r3 .ph{background:var(--stg)}
 .revealCell .ph::after{content:'';position:absolute;left:0;right:0;bottom:0;height:36%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(58,44,20,0),rgba(58,44,20,.08) 58%,rgba(58,44,20,.18))}
 .revealCell .cellRays{position:absolute;inset:-32%;z-index:0;background:repeating-conic-gradient(from -90deg at 50% 50%,rgba(255,214,110,.11) 0deg 5deg,rgba(255,214,110,0) 5deg 15deg);-webkit-mask-image:radial-gradient(closest-side at 50% 44%,#000 26%,rgba(0,0,0,.55) 52%,transparent 74%);mask-image:radial-gradient(closest-side at 50% 44%,#000 26%,rgba(0,0,0,.55) 52%,transparent 74%)}
-.revealCell .cellPillar{position:absolute;top:-6%;bottom:-4%;left:50%;transform:translateX(-50%);width:58%;z-index:0;background:linear-gradient(90deg,rgba(255,236,175,0),rgba(255,236,175,.5) 30%,rgba(255,248,220,.78) 50%,rgba(255,236,175,.5) 70%,rgba(255,236,175,0));filter:blur(7px)}
+.revealCell .cellPillar{position:absolute;top:-6%;bottom:-4%;left:50%;transform:translateX(-50%);width:58%;z-index:0;background:linear-gradient(90deg,rgba(255,236,175,0) 0%,rgba(255,236,175,.32) 20%,rgba(255,236,175,.60) 35%,rgba(255,248,220,.78) 50%,rgba(255,236,175,.60) 65%,rgba(255,236,175,.32) 80%,rgba(255,236,175,0) 100%)} /* v199 (item 8, additional find): the reveal-cell twin of .pillar (game.js inserts it for tier>=3) carried the same blur(7px) with the same stops - same widened ramp, same peak .78, no filter. The brief named .pillar only; this one is recorded here for confirmation. */
 .revealCell .ph img.phImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;display:block;mix-blend-mode:multiply;z-index:1}
 .revealCell .ph img.phImg.noMultiply{mix-blend-mode:normal}
 .revealCell .cellStageRule{display:none;position:absolute;left:10px;right:10px;bottom:5px;height:6px;z-index:2;pointer-events:none}
@@ -2255,7 +2262,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 .card.r0 .ph.stage::after{opacity:.35}
 .rays,.pillar,.stageFoil,.motes,.spark{display:none}
 .card.r3 .rays,.card.r2 .rays{display:block;position:absolute;inset:-32%;background:repeating-conic-gradient(from -90deg at 50% 50%,rgba(255,214,110,.11) 0deg 5deg,rgba(255,214,110,0) 5deg 15deg);-webkit-mask-image:radial-gradient(closest-side at 50% 44%,#000 26%,rgba(0,0,0,.55) 52%,transparent 74%);mask-image:radial-gradient(closest-side at 50% 44%,#000 26%,rgba(0,0,0,.55) 52%,transparent 74%)}
-.card.r3 .pillar{display:block;position:absolute;top:-6%;bottom:-4%;left:50%;transform:translateX(-50%);width:58%;background:linear-gradient(90deg,rgba(255,236,175,0) 0%,rgba(255,236,175,.5) 30%,rgba(255,248,220,.78) 50%,rgba(255,236,175,.5) 70%,rgba(255,236,175,0) 100%);filter:blur(7px)}
+.card.r3 .pillar{display:block;position:absolute;top:-6%;bottom:-4%;left:50%;transform:translateX(-50%);width:58%;background:linear-gradient(90deg,rgba(255,236,175,0) 0%,rgba(255,236,175,.32) 20%,rgba(255,236,175,.60) 35%,rgba(255,248,220,.78) 50%,rgba(255,236,175,.60) 65%,rgba(255,236,175,.32) 80%,rgba(255,236,175,0) 100%)} /* v199 (item 8): the blur(7px) is gone - the ramp is widened instead, same peak .78 at 50%, same transparent edges, so the softness survives without the filter */
 .card.r3 .stageFoil,.card.r2 .stageFoil,.card.memorial .stageFoil{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(124deg,rgba(255,120,200,0) 26%,rgba(255,120,200,.12) 42%,rgba(130,225,255,.14) 52%,rgba(190,255,205,.10) 62%,rgba(255,220,130,0) 80%);mix-blend-mode:soft-light}
 .motes{position:absolute;inset:0;z-index:2;pointer-events:none}
 .motes i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(255,226,150,.85) 42%,rgba(var(--gld),0) 72%)}
@@ -2294,8 +2301,9 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 .copy .slot::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--t);border:1px solid #B3891F;margin-right:6px;vertical-align:2px}
 .copy .name{font-family:var(--serif);font-size:clamp(17px,5.2vw,25px);font-weight:700;letter-spacing:.03em;line-height:1.28;margin:5px 0 11px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.56em} /* task030 (item 8): the name always takes exactly two lines, so long and short names leave the same shape */
 .copy .tags{display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap}
+.card .tags{flex:none} /* v199 (item 4): the tags row is a flex item of the column .copy and was crushed to about 6px, clipping the chip text - flex:none keeps its own height */
 .card .styleTag,.card .genderChip{font-size:11px;font-weight:700;padding:3.5px 11px;border-radius:99px;margin:0;line-height:1.5} /* v170 (debug No.011-tag): the line box gives the glyphs their full height - 1.35 let the chip art's frame bite the tops and bottoms of the text */
-.card .styleTag{color:#5B43A8;background:rgba(185,168,232,.16);border:1px solid rgba(120,92,255,.40)}
+.card .styleTag{color:#5B43A8;background:rgba(185,168,232,.16);border:1px solid rgba(120,92,255,.40);flex:none;white-space:nowrap} /* v199 (item 4): the chip never shrinks or wraps inside the card */
 .card .genderChip{color:#5A5A68;background:rgba(var(--rgr),.12);border:1px solid rgba(120,120,140,.35)}
 .copy .priceRow{display:flex;align-items:baseline;justify-content:space-between;border-top:1.5px solid rgba(179,137,31,.5);padding-top:11px;box-shadow:0 -1px 0 rgba(255,255,255,.8);margin-top:auto} /* task030 (item 8): the price row pins to the bottom of the card; the purchase link and bonus marks append after it inside .copy, so they settle under the price instead of stretching the middle */
 .copy .priceLabel{font-size:9.5px;letter-spacing:.30em;color:var(--ink2);font-weight:700}
@@ -2358,6 +2366,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 #book .bookItem.rk1{background:linear-gradient(155deg,#D9EFFF,var(--rar-r) 48%,#2B7FD4)}
 #book .bookItem.rk2{background:linear-gradient(155deg,#F2C8FF,var(--rar-sr) 48%,#8A3BB8)}
 #book .bookItem.rk3{background:linear-gradient(155deg,#A87F22,#FFE9A8 32%,#D9A93B 55%,#8A6414 82%,#7A5608)}
+#book .bookItem.rk4{background:linear-gradient(155deg,#3A1454 0%,#7A2BD0 15%,#FF5D8F 31%,#FFB84D 47%,#6FE87A 63%,#4DC9FF 79%,#B45CFF 91%,#2A0A44 100%)} /* v199 (item 18): the UR frame is the same prism as the UR result card, one step grander than the SSR gold frame */
 #book .bookItem.memorial{background:linear-gradient(155deg,#4A2A6E,#7A4FA3 45%,#B08A2E 80%,#4A2A6E)}
 #book .bookItem .thumbStage{width:100%;height:auto;aspect-ratio:4/3.1;flex:none;border:0;border-radius:10px 10px 0 0}
 #book .bookTx{display:flex;flex-direction:column;gap:1px;flex:1;background:#FFFDF8;border-radius:0 0 10px 10px;padding:5px 7px 6px;min-width:0}
@@ -2395,6 +2404,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 .peakCard .copy{padding:13px 17px 15px}
 .peakCard .brand{font-size:12px}
 .peakCard .styleTag{font-size:11px;padding:3px 10px}
+.peakCard .brandRow .styleTag{flex:none;white-space:nowrap} /* v199 (item 4): a long brand name no longer crushes the chip and folds the Japanese text in the peak view */
 .peakCard .name{font-size:21px;line-height:1.3;min-height:0;margin:5px 0 10px}
 .peakCard .price{font-size:20px}
 .peakCard .badge{font-size:13px;padding:4px 13px}
@@ -2437,6 +2447,7 @@ body.gacha-men #pouchAnim{filter:hue-rotate(235deg) saturate(.65) brightness(1.1
 .silShape{display:flex;align-items:center;justify-content:center;color:#332E4A}
 .silShape svg{fill:currentColor}
 .silShape .silFloor{fill:rgba(58,44,20,.15)}
+#detail .silFloor{display:none} /* v199 (item 3): in the detail sheet the SVG floor ellipse doubles with the stage floor shadow, so only the detail instance hides it - the book thumbs keep theirs */
 .silShape .silLine{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #book .bookSil{width:100%;height:100%}
 #book .bookSil svg{width:64%;height:84%}
@@ -2896,7 +2907,7 @@ body.gacha-men .packMouth{--edge:66.2%;height:15.1%}
 #drawKindSeg button{border:none;background:transparent;border-radius:99px;color:var(--ink2);padding:.45rem .95rem;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.12em;white-space:nowrap}
 #drawKindSeg button[aria-pressed=true]{background:var(--ink);color:#fff}
 #grid.single{grid-template-columns:1fr;justify-items:center;margin-top:10px}
-#grid.single .card{width:min(66vw,258px);height:clamp(336px,50vh,412px);padding:7px;border-radius:22px} /* v194: the flip-stage card shrinks from the 74vw / 470px step (user call 2026-12-04: too big - it crowded the line and the flip-all button to the screen edge) to ~66% of the viewport width at the same proportions, so card + line + button sit in one screen with air around them */
+#grid.single .card{width:min(46vw,180px);aspect-ratio:1/2;padding:7px;border-radius:22px} /* v199 (item 17, 追補7): the single reveal card drops to the sealed pack width (about 46vw) at the set cards aspect ratio 1:2.0 - the old 66vw / 1:1.6 step crowded the header and the button row off one screen. The 5-pull cards and the peak card are untouched. */
 #grid.single .cardMat{padding:4px;border-radius:17px}
 #grid.single .cardInner{border-radius:14px}
 #grid.single .card .ph.stage{aspect-ratio:auto;flex:1.25 1 0;min-height:0}
@@ -3018,7 +3029,6 @@ main{padding-top:14px}
 .rar4{background:linear-gradient(92deg,#E14B9A,#F08C2E 22%,#C9A227 40%,#3FA34D 58%,#2E7FD9 76%,#7A3BD0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#8A2BD0}
 .card.r4{--t:var(--rar-ur);background:linear-gradient(155deg,#3A1454 0%,#7A2BD0 15%,#FF5D8F 31%,#FFB84D 47%,#6FE87A 63%,#4DC9FF 79%,#B45CFF 91%,#2A0A44 100%);border-color:#4A1480;box-shadow:0 42px 65px -20px rgba(64,20,110,.5),0 12px 26px -8px rgba(64,20,110,.25),0 0 0 1px rgba(255,255,255,.5),0 0 55px -6px rgba(var(--rur),.65),0 0 130px -18px rgba(180,92,255,.55)}
 .card.r4 .cardInner{border:1px solid rgba(122,43,208,.6);box-shadow:inset 0 0 0 3px rgba(250,240,255,.9)}
-.card.r4 .corner{filter:hue-rotate(80deg) saturate(1.5)}
 .card.r4 .badge,.badge.rk4{background:linear-gradient(180deg,#FFE3F4,#FFC2E4 30%,#D9B8FF 55%,#9FE8FF 80%,#7A5CFF);border-color:#7A2BD0;color:#2A0A44;--bs1:rgba(122,43,208,.45);--bs2:rgba(60,10,110,.3);--bs3:rgba(122,43,208,.3);text-shadow:0 1px 0 rgba(255,255,255,.8)}
 .r4 .ph,.ph.r4{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(155deg,#FF5D8F,#FFB84D 25%,#6FE87A 50%,#4DC9FF 75%,#B45CFF) border-box;box-shadow:0 0 18px rgba(var(--rur),.75)}
 .revealCell.r4 .cellFront{border-color:#4A1480;background:linear-gradient(155deg,#3A1454,#7A2BD0 14%,#FF9AC2 30%,#FF5D8F 46%,#8A3BB8 60%,#B8E6FF 76%,#5C2BA8 90%,#2A0A44);box-shadow:0 12px 22px -10px rgba(64,44,110,.42),0 0 26px -6px rgba(var(--rur),.5)}
@@ -3043,10 +3053,11 @@ main{padding-top:14px}
 #stage.bloom[data-climax="ur"] .climaxRing2{animation-delay:.14s}
 #stage.bloom[data-climax="ur"] .packBox{animation:climaxPopFx .5s cubic-bezier(.2,.9,.3,1.35) both}
 #stage.bloom[data-climax="ur"] .packMotes i{animation:packMoteClimaxFx 2.4s ease-out both}
-.flipCone.t4{background:linear-gradient(180deg,rgba(255,210,240,.34),rgba(190,220,255,.14) 55%,rgba(180,92,255,0) 88%)}
+.flipCone.t4{background:linear-gradient(180deg,rgba(255,210,240,.34),rgba(190,220,255,.14) 58%,rgba(180,92,255,0) 90%)} /* v199 (item 8): fade widened to match the de-blurred base cone */
 #grid .card.foilSweepPrism .sweepBand{opacity:1;animation:foilSweepFx .7s ease-out;background:linear-gradient(90deg,transparent,rgba(255,93,143,.4) 30%,rgba(255,214,110,.5) 48%,rgba(140,255,170,.45) 62%,rgba(120,200,255,.5) 76%,rgba(180,92,255,.45) 88%,transparent)}
 .oddsRow.rar4 .oddsBar i{background:linear-gradient(90deg,#FF5D8F,#FFB84D,#FFE94D,#6FE87A,#4DC9FF,#B45CFF)}
 .oddsRow.rar4 .oddsTier{-webkit-text-fill-color:#fff;color:#fff;background:linear-gradient(120deg,#E14B9A,#F08C2E 24%,#C9A227 42%,#3FA34D 60%,#2E7FD9 78%,#7A3BD0);text-shadow:0 1px 2px rgba(30,8,54,.5)} /* v194: the .rar4 text-gradient on the row inherits -webkit-text-fill-color:transparent into the chip and erased the UR label - the chip now carries the prism gradient itself with solid white text */
+#book .bookTx .rar4{-webkit-text-fill-color:#fff;color:#fff;background:linear-gradient(120deg,#E14B9A,#F08C2E 24%,#C9A227 42%,#3FA34D 60%,#2E7FD9 78%,#7A3BD0);-webkit-background-clip:border-box;background-clip:border-box;text-shadow:0 1px 2px rgba(30,8,54,.5)} /* v199 (item 18): the same disease as the v194 odds row - the white pill background at 2364 overwrote the .rar4 text gradient and erased the UR label. The chip now carries the prism gradient itself with solid white text, so the star and the letters read. The background-clip reset is load-bearing: .rar4 clips the background to the text, which would leave the pill unpainted. */
 
 /* task014: the charge video element exists only in the preview build
    (the widget drops the element in bundle.py), so its rule lives in
@@ -3416,8 +3427,8 @@ body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-imag
    and a cone falling from above the screen; SSR also dims its
    peers one step deeper than SR. */
 .flipWash{position:fixed;inset:0;z-index:56;pointer-events:none;opacity:0}
-.flipCone{position:fixed;top:-4vh;width:64vmin;height:74vh;transform:translateX(-50%);z-index:56;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(255,250,230,.34),rgba(255,250,230,.10) 55%,rgba(255,250,230,0) 88%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);filter:blur(5px)}
-.flipCone.t2{background:linear-gradient(180deg,rgba(228,210,255,.30),rgba(228,210,255,.08) 55%,rgba(228,210,255,0) 88%)}
+.flipCone{position:fixed;top:-4vh;width:64vmin;height:74vh;transform:translateX(-50%);z-index:56;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(255,250,230,.34),rgba(255,250,230,.10) 58%,rgba(255,250,230,0) 90%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)} /* v199 (item 8): the blur(5px) is gone - the fade is widened instead (mid stop 55% to 58%, tail 88% to 90%), same peak .34, so the shaft keeps its soft falloff without the filter */
+.flipCone.t2{background:linear-gradient(180deg,rgba(228,210,255,.30),rgba(228,210,255,.08) 58%,rgba(228,210,255,0) 90%)}
 #grid.dimDeep .card:not(.spotlit)::before{opacity:.52}
 /* v164 (dopamine wave 2, item 5): the opening CLIMAX - the tear's
    completion is a tiered burst, not a flat handover. The light
@@ -3754,7 +3765,8 @@ body.gacha-men #gachaHome #homePackSlot{background:radial-gradient(closest-side,
    (The v145 9-slice plate on #homeBtn retires with the plate
    itself: there is no bitmap left to warp.) */
 .rar::before{content:'';display:inline-block;width:.78em;height:.78em;margin-right:.3em;vertical-align:-.07em;background:currentColor;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%)}
-#homeBtn{background:transparent;background-image:none;border-image:none;border-color:transparent;box-shadow:none;color:var(--ink2);font-size:13px;padding:10px 14px;flex:0 1 auto}
+/* v199 (item 16): the text-button demotion above is retired - on the real device the bare label melted into the reveal art, so home takes the same material grammar as share (violet gradient plate, white label) and reads as a button again. It keeps the secondary grade: pull stays the only primary. */
+#homeBtn{background:var(--grad-accent2);background-image:var(--grad-accent2);color:#fff;text-shadow:0 1px 2px rgba(43,16,64,.35);font-size:13px;padding:10px 14px;flex:0 1 auto}
 #homeBtn:active{transform:translateY(1px)}
 
 /* v180 (pro-audit M4 + M6): the mypage accordions become cards,
@@ -8295,12 +8307,15 @@ window.addEventListener('closet:event',({detail})=>{
 </script><script>
 const settingsKey='closet-editorial-v1';
 function readState(){try{return JSON.parse(localStorage.getItem(settingsKey))||{}}catch{return {}}}
-const state=Object.assign({found:{},seen:{},recent:[],stars:[],titles:[],count:0,gachaMode:'M',ssr:0,ur:0,god:0,supergod:0,brandpack:0,packs:{},closetCount:0,closetLast:null,sound:true,vibrate:true,hintPeel:0,hintFlip:0,points:0,achDone:{},achTitle:'',ptsSrc:{draw:0,consult:0,battle:0},guarantee:null,singleItems:0},readState());
+const state=Object.assign({found:{},seen:{},recent:[],stars:[],titles:[],count:0,gachaMode:'L',ssr:0,ur:0,god:0,supergod:0,brandpack:0,packs:{},closetCount:0,closetLast:null,sound:true,vibrate:true,hintPeel:0,hintFlip:0,points:0,achDone:{},achTitle:'',ptsSrc:{draw:0,consult:0,battle:0},guarantee:null,singleItems:0},readState());
 // v106: mens is the first draw now (user, 2026-11-29). v105
 // shipped ladies-first only hours earlier, but its saves hold
 // an explicit 'L' from the old default - flip everyone to mens
 // once, then let later choices persist as usual.
-if(!state.m106){ state.gachaMode='M'; state.m106=1; }
+// v199 item 13: fresh profiles start on ladies now - the
+// default above is L, and the one-time pass below sets L too.
+// A save that already holds a pick keeps it.
+if(!state.m106){ state.gachaMode='L'; state.m106=1; }
 
 if(!state.seen||typeof state.seen!=='object')state.seen={};
 // v187 (task016): achievements / points fields, normalized for
@@ -8733,7 +8748,7 @@ const CR_SLOT_SILHOUETTE=[
  '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse class="silFloor" cx="12" cy="21.1" rx="6.6" ry="1.25"/><path d="M7.2 4.2H16.8L18.3 19.8H14.6L12.5 10.2 10.4 19.8H6.7Z"/></svg>',
  '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse class="silFloor" cx="12" cy="20.9" rx="8" ry="1.25"/><path fill-rule="evenodd" d="M4 16.5V8.2L8.6 11.8Q11.8 14.3 15.8 15.4L19.2 16Q20.4 16.2 20.4 17.2V19H4Z M4.05 16.3H20.35V17.1H4.05Z"/></svg>',
  '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse class="silFloor" cx="12" cy="21.1" rx="7.6" ry="1.25"/><path d="M5.2 9.8H18.8L19.9 19.8H4.1Z"/><path class="silLine" d="M9 9.8V8.2A3 3 0 0 1 15 8.2V9.8"/></svg>',
- '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse class="silFloor" cx="12" cy="21.1" rx="5.6" ry="1.25"/><path class="silLine" d="M5.8 4.8Q12 14.4 18.2 4.8"/><circle cx="12" cy="16.6" r="2.3"/></svg>'];
+ '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse class="silFloor" cx="12" cy="21.1" rx="5.6" ry="1.25"/><path class="silLine" d="M5.4 4.6Q12 16.2 18.6 4.6"/><path d="M12 10.2L15 14.4Q12 18.6 9 14.4Z"/></svg>']; // v199 (item 3, integration): the chain rides as a silLine, the bag handle's own grammar - her filled band read as a ribbon, and the test-task185 pin expects the line form. The filled diamond pendant and the curve geometry are hers, untouched.
 function silhouetteEl(slot,cls){const w=document.createElement('span');w.className=cls||'silShape';w.innerHTML=CR_SLOT_SILHOUETTE[slot]||CR_SLOT_SILHOUETTE[4];if(w.setAttribute)w.setAttribute('aria-hidden','true');return w;}
 // v185: the detail sheet's half of C3 - while the sheet hides a
 // piece, the category silhouette stands on the photo stage and
@@ -10749,7 +10764,7 @@ function renderScoreFlow(score,items){
  // THIS outfit's heaviest finding, so the note reads as diagnosis,
  // not as a manual.
  if(top&&capped)el.textContent='今回は「'+top+'」が大きく響いて、点数の伸びが止まっています。';
- else if(top)el.textContent='今回は「'+top+'」が一番大きく響いています。';
+ else if(top){el.hidden=true;el.textContent='';return;} // v199 item 15: the auto line under the diagnosis chips is retired - the chips and the Mirei lines stay, this line goes quiet
  else el.textContent='大きな衝突はなく、実力どおりの点数です。';
  el.hidden=false;
 }
@@ -11688,6 +11703,12 @@ function renderPtsDialog(){
   row.append(btn);menu.append(row);
  }
 }
+// v199 item 12: restored from v188 - the v191 home rework kept
+// the button wiring and the dialog but dropped this opener.
+function openPtsDialog(){
+ renderPtsDialog();
+ const d=byId('ptsDialog');if(d)d.hidden=false;
+}
 // --- v191 (build-queue #10): the single pull （単発） - the draw
 // kind selector on the home, and the single's record.
 // The home gains a quiet two-way selector （単発 / 5連, default
@@ -11958,6 +11979,7 @@ function activateBook(){if(bookActivated)return;bookActivated=true;renderBook(tr
 function applyView(){
  for(const name in VIEW_ELS){const el=byId(VIEW_ELS[name]);if(el)el.hidden=name!==navState.view;}
  setClosetView(navState.view==='closet');
+ const m=byId('appMain');if(m&&m.classList)m.classList.toggle('noScroll',navState.view!=='catalog'&&navState.view!=='mypage'); // v199 item 6: only the catalog and the mypage scroll - every other view is pinned, and the lock class is the style sheet contract
  const gear=byId('gearBtn');if(gear)gear.hidden=navState.view==='mypage'; // v180 (pro-audit M2): the gear is the way IN to the mypage - on the mypage itself it only points at itself, so it steps aside
  for(const name in TAB_ELS){
   const el=byId(TAB_ELS[name]);if(!el)continue;
@@ -12667,13 +12689,19 @@ function initExtras(){
 // Playback never starts before the first user gesture (autoplay policy):
 // the first pointerdown/keydown creates + resumes the AudioContext and
 // syncBgm() starts the track for the current screen.
-// A missing audio file is always a silent no-op: load failures are cached
-// as "missing" and never throw.
+// A missing audio file is always a silent no-op and never throws:
+// a failed BGM load leaves no cache entry, so the next syncBgm
+// retries it (v199 item 7 - the old null cache muted a track for
+// the whole session after one failure).
 const FADE_MS = 300;
 const BGM_TRACKS = {
   title: { file: 'https://closet-roll.github.io/assets/sound/bgm-title-introloop-v3.m4a', duration: 95.11, loopStart: 34.18, loopEnd: 95.11 },
   room: { file: 'https://closet-roll.github.io/assets/sound/bgm-room-introloop.m4a', duration: 79.97, loopStart: 30.16, loopEnd: 79.97 },
-  battle: { file: 'https://closet-roll.github.io/assets/sound/bgm-battle-introloop.m4a', duration: 75.58, loopStart: 26.82, loopEnd: 75.58 }
+  battle: { file: 'https://closet-roll.github.io/assets/sound/bgm-battle-introloop.m4a', duration: 75.58, loopStart: 26.82, loopEnd: 75.58 },
+  // v199 item 14: the gacha ceremony track (Summoning Ceremony).
+  // The file itself is placed at integration time; this entry is
+  // the reference only. Full-track loop for now.
+  gacha: { file: 'https://closet-roll.github.io/assets/sound/bgm-gacha.m4a', duration: 128.35, loopStart: 0, loopEnd: 128.35 }
 };
 // SE registry (11 formal ids, design/sound-prompts-v1.md + the answers
 // note). The SE files do not exist yet: playSE(name) is the API +
@@ -12786,6 +12814,13 @@ function trackForView(view, inBattle) {
 function desiredBgmTrack() {
   let view = 'home';
   try { if (typeof navState !== 'undefined' && navState && navState.view) view = navState.view; } catch {}
+  // v199 item 14: while a gacha ceremony runs on the gacha view and
+  // its track loaded, the ceremony track is the desired one. Any
+  // other view falls through to the normal track, so a missed exit
+  // call can never leave the ceremony track playing elsewhere.
+  // The ceremony state lives with the duck factors below; this
+  // function only runs after the whole file has been evaluated.
+  if (sndCeremonyOn && gachaTrackReady && view === 'gacha') return 'gacha';
   return trackForView(view, battleActive());
 }
 
@@ -12822,7 +12857,14 @@ function unlockSound() {
     // is a harmless no-op, so every gesture simply tries.
     if (typeof ctx.resume === 'function') {
       const p = ctx.resume();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
+      // v199 item 7: sync again once resume() resolves. The sync at
+      // the end of this function may run while the context is still
+      // suspended, and startTrack silently drops that start; the
+      // second sync picks it up once the context is really running.
+      if (p && typeof p.then === 'function') {
+        const q = p.then(() => { try { syncBgm(); } catch {} });
+        if (q && typeof q.catch === 'function') q.catch(() => {});
+      } else if (p && typeof p.catch === 'function') p.catch(() => {});
     }
   } catch {}
   soundUnlocked = true;
@@ -12845,7 +12887,7 @@ if (typeof document !== 'undefined' && document && typeof document.addEventListe
 // --- BGM playback ---
 let playing = { track: null, src: null, gain: null, ctx: null, token: 0 };
 let pendingTrack = null;
-const bgmBuffers = {}; // track -> AudioBuffer | null (null = missing/failed)
+const bgmBuffers = {}; // track -> AudioBuffer (a failed load leaves no entry, so the next sync retries)
 const bgmLoading = {}; // track -> Promise
 let bgmMasterNode = null, bgmMasterCtx = null;
 // task030 (v122): the charge duck - while the pack charges, the BGM
@@ -12869,7 +12911,54 @@ function setFanfareDuck(on) { bgmFanfareDuck = on ? 0.65 : 1; applyBgmVolume(); 
 // fanfare lands in a room that has just been silent.
 let bgmHushDuck = 1;
 function setHushDuck(on) { bgmHushDuck = on ? 0.12 : 1; applyBgmVolume(); }
-function bgmDuckTotal() { return bgmDuckFactor * bgmFanfareDuck * bgmHushDuck; }
+// v199 item 11: the ceremony duck - during the whole gacha ceremony
+// (pack open to result settle) the BGM drops to about 40 percent
+// (0.4), a separate factor that multiplies with the charge, fanfare
+// and hush ducks, so a fanfare inside the ceremony dips harder
+// (0.4 * 0.65). game.js owns the timing; setGachaCeremony(false)
+// always releases it, so no exit path can leave it on.
+let bgmCeremonyDuck = 1;
+function setCeremonyDuck(on) { bgmCeremonyDuck = on ? 0.4 : 1; applyBgmVolume(); }
+function bgmDuckTotal() { return bgmDuckFactor * bgmFanfareDuck * bgmHushDuck * bgmCeremonyDuck; }
+// v199 item 14: the ceremony switch state. sndCeremonyOn marks an
+// active ceremony, gachaTrackReady marks that the ceremony track
+// loaded for this ceremony, gachaReturnTrack remembers the screen
+// track the ceremony started from (for the report - the restore
+// itself re-reads the current screen through syncBgm, which is the
+// same track in every ceremony flow because the ceremony never
+// leaves the gacha view).
+let sndCeremonyOn = false, gachaTrackReady = false, gachaReturnTrack = null;
+// The ceremony switch (item 14 main line + item 11 insurance in one
+// call, idempotent). game.js calls it with a typeof guard: true at
+// ceremony start (openPack), false at settle, home return, abort
+// and every other exit path.
+//   on=true: remember the screen track, try the gacha track. If its
+//     load fails, stay on the screen track with the ceremony duck
+//     on (the item 11 fallback - never silent).
+//   on=false: always release the ceremony duck, then restore the
+//     screen track through syncBgm. Safe to call when no ceremony
+//     is active - the duck is still released.
+function setGachaCeremony(on) {
+  if (on) {
+    if (sndCeremonyOn) return; // idempotent
+    sndCeremonyOn = true;
+    gachaReturnTrack = desiredBgmTrack();
+    gachaTrackReady = false;
+    loadBgmBuffer('gacha').then(buf => {
+      if (!sndCeremonyOn) return; // ceremony ended while loading
+      if (!buf) { setCeremonyDuck(true); syncBgm(); return; } // fallback: duck the screen track
+      gachaTrackReady = true;
+      setCeremonyDuck(false); // the dedicated track is the main line, no duck while it plays
+      syncBgm();
+    }).catch(() => { if (sndCeremonyOn) { setCeremonyDuck(true); syncBgm(); } });
+    return;
+  }
+  sndCeremonyOn = false;
+  gachaTrackReady = false;
+  gachaReturnTrack = null;
+  setCeremonyDuck(false); // always released, even if no ceremony was active
+  syncBgm(); // restore the screen track; a no-op when nothing was playing or the track already matches
+}
 function bgmMaster(ctx) {
   if (bgmMasterNode && bgmMasterCtx === ctx) return bgmMasterNode;
   bgmMasterNode = ctx.createGain();
@@ -12894,7 +12983,10 @@ function loadBgmBuffer(track) {
     .then(r => { if (!r || !r.ok) throw new Error('bgm fetch failed'); return r.arrayBuffer(); })
     .then(ab => { const ctx = getCtx(false); if (!ctx) throw new Error('no audio context'); return ctx.decodeAudioData(ab); })
     .then(buf => { bgmBuffers[track] = buf; delete bgmLoading[track]; return buf; })
-    .catch(() => { bgmBuffers[track] = null; delete bgmLoading[track]; return null; });
+    // v199 item 7: a failed load caches nothing - delete any entry
+    // so the next syncBgm retries the fetch instead of staying
+    // silent for the rest of the session.
+    .catch(() => { delete bgmBuffers[track]; delete bgmLoading[track]; return null; });
   bgmLoading[track] = p;
   return p;
 }
@@ -13172,7 +13264,7 @@ function initSound() {
 function soundStatus() {
   let ctx = null;
   try { ctx = getCtx(false); } catch {}
-  return { track: playing.track, playing: !!playing.src, bgmOn: bgmEnabled(), bgmVol: bgmVolume(), seOn: seEnabled(), seVol: seVolume(), unlocked: soundUnlocked, ctxState: ctx ? ctx.state : null };
+  return { track: playing.track, playing: !!playing.src, bgmOn: bgmEnabled(), bgmVol: bgmVolume(), seOn: seEnabled(), seVol: seVolume(), unlocked: soundUnlocked, ctxState: ctx ? ctx.state : null, ceremony: sndCeremonyOn, ceremonyDuck: bgmCeremonyDuck };
 }
 
 </script><script>
@@ -16824,7 +16916,7 @@ function springRevealFlip(cell,tier){
     var g=window.gsap;
     var dx=(gr.left+gr.width/2)-(cr.left+cr.width/2);
     var dy=(gr.top+gr.height/2)-(cr.top+cr.height/2);
-    var scale=[1.18,1.45,1.8,2.1,2.4][tier]||1.2; // v192: UR zooms furthest
+    var scale=[1.18,1.45,1.8,2.1,2.3][tier]||1.2; // v199: UR zooms furthest at the decided 2.3
     var cycle=[520,720,1020,1420,1700][tier]||520; // v192: UR turns slowest
     cell.style.zIndex=6;
     g.killTweensOf([front,back]);
@@ -16937,7 +17029,7 @@ function springCardFlip(cardEl, tier) {
   const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
   const dx = hasRect ? cx - (rect.left + rect.width / 2) : 0;
   const dy = hasRect ? cy - (rect.top + rect.height / 2) : 0;
-  const peak = [1.18, 1.45, 1.8, 2.1][idx] || 1.2;
+  const peak = [1.18, 1.45, 1.8, 2.1, 2.3][idx] || 1.2; // v199: UR peaks at the decided 2.3
   const fit = hasRect ? Math.min(1, (window.innerWidth * 0.86) / (rect.width * peak), (window.innerHeight * 0.62) / (rect.height * peak)) : 1;
   const s = Math.max(1.05, peak * fit);
   // v145 phases: approach + turn (near-flat) | the reveal (the
@@ -17053,7 +17145,7 @@ function flipSpotlight(cell, tier, durMs) {
   // next card flipped under this card's leftover light
   // (playtest item 11, measured overlap up to ~1.1s).
   setTimeout(() => {
-    cell.classList.remove('spotlit', 'foilSweep', 'foilSweepGold');
+    cell.classList.remove('spotlit', 'foilSweep', 'foilSweepGold', 'foilSweepPrism'); // v199: the UR prism sweep is cleaned too
     if (wash) wash.remove();
     if (cone) cone.remove();
     if (grid && spotToken === my) grid.classList.remove('dimOthers', 'dimDeep');
@@ -17239,8 +17331,13 @@ if (typeof document !== 'undefined' && document.body) initFoilTilt();
 // any running card-flip tween, restore the inline styles the
 // zoom set, and take the cover off.
 function springSettleCard(cardEl) {
+  if (!cardEl) return;
+  // v199: strip every ceremony class, even with no GSAP - the
+  // spotlight adds them without GSAP too, so the settle must
+  // not depend on the tween guard below to clean them.
+  if (cardEl.classList) cardEl.classList.remove('spotlit', 'foilSweep', 'foilSweepGold', 'foilSweepPrism');
   const g = window.gsap;
-  if (!g || !cardEl) return;
+  if (!g) return;
   g.killTweensOf(cardEl);
   g.set(cardEl, { clearProps: 'transform' });
   cardEl.style.position = ''; cardEl.style.left = ''; cardEl.style.top = '';
@@ -17951,6 +18048,25 @@ function showPeak(items,score,theme,kicker){
   const myPeak=++peakToken;
   schedule(()=>{if(peakToken===myPeak)po.hidden=true;},9000); // v152: rescue only - the tap (below) is the intended way out
 }
+// v199 (item 8): the UR corner mark is pre-greened once from the live
+// #crCorner symbol, so the card needs no hue-rotate filter at paint time.
+// The recolor map is value based, so it follows the symbol whatever its
+// child order is. The target values equal hue-rotate(80deg) saturate(1.5)
+// on the gold originals, verified by matrix math. Falls back to the gold
+// symbol when the live symbol is absent.
+function urCornerRef(){
+  try{
+    var ex=document.getElementById('crCornerUr');if(ex)return '#crCornerUr';
+    var src=document.getElementById('crCorner');if(!src||!src.parentNode)return '#crCorner';
+    var sym=src.cloneNode(true);sym.setAttribute('id','crCornerUr');
+    var rep={'#B3891F':'#00BF32','#C9A44E':'#2DD15B','#8A6414':'#008F1C','#FFE9A8':'#8FFFB8','#D9A93B':'#11E34B'};
+    var kids=sym.querySelectorAll('*');
+    for(var i=0;i<kids.length;i++){var k=kids[i];
+      var s=k.getAttribute('stroke');if(s&&rep[s])k.setAttribute('stroke',rep[s]);
+      var f=k.getAttribute('fill');if(f&&rep[f])k.setAttribute('fill',rep[f]);}
+    src.parentNode.appendChild(sym);return '#crCornerUr';
+  }catch(e){return '#crCorner';}
+}
 function card(index) {
   const item = selected()[index];
   const slotIndex = selectedSlotOf(index); // v191: a single pull's card wears its piece's real slot (label, image fallback, detail sheet) - identity for every set draw
@@ -17964,7 +18080,7 @@ function card(index) {
   // finish() bonusMark target it). Tier decoration is CSS-gated, so the
   // template stays one shape: corners only for SR/SSR, the line-only
   // corner symbol for SR, 12 motes / 4 sparks (SR shows 6 motes).
-  const cn = tier>=3?'#crCorner':tier===2?'#crCornerLine':''; // v192: UR takes the top corner mark too
+  const cn = tier===4?urCornerRef():tier===3?'#crCorner':tier===2?'#crCornerLine':''; // v192: UR takes the top corner mark too - v199: UR uses the pre-greened copy, so no hue-rotate filter runs at paint time
   const cornerPair=(a,b)=>'<svg class="corner '+a+'" aria-hidden="true"><use href="'+cn+'"/></svg><svg class="corner '+b+'" aria-hidden="true"><use href="'+cn+'"/></svg>';
   const corners = cn?cornerPair('tl','tr'):'';
   const cornersB = cn?cornerPair('bl','br'):'';
@@ -18006,6 +18122,7 @@ function card(index) {
 function finish(showEffects=false) {
   cancel();
   if(typeof setBgmDuck==='function')setBgmDuck(false); // task030: a skip (or any settle) lifts the charge duck
+  gachaCeremonyEnd(); // v199 (items 11/14): the settle releases the ceremony track - the result screen plays the home track again
   stopReveal(); // v46: settling tears down the phase-1 reveal, wherever it stood
   const wantPeak=peakArmed;peakArmed=false; // v29: the peak moment is armed only by a real pack opening (see showPeak)
   const items = selected();
@@ -18139,6 +18256,7 @@ function finish(showEffects=false) {
 function finishSingle(showEffects=false) {
   cancel();
   if(typeof setBgmDuck==='function')setBgmDuck(false); // task030: a skip (or any settle) lifts the charge duck
+  gachaCeremonyEnd(); // v199 (items 11/14): the single settle releases the ceremony track, as the set settle does
   stopReveal();
   const wantPeak=peakArmed;peakArmed=false;
   const items=selected();const item=items[0];if(!item)return;
@@ -18198,6 +18316,9 @@ function finishSingle(showEffects=false) {
 // reduced-motion path (finish immediately), so no path can draw
 // twice or consume an extra pack.
 let packOpening=false;
+let gachaCeremonyOn=false; // v199 (items 11/14): the ceremony BGM switch is live while a gacha ceremony runs - every exit path below releases it, so the switch can never strand
+function gachaCeremonyStart(){gachaCeremonyOn=true;if(typeof setGachaCeremony==='function')setGachaCeremony(true);} // v199: openPack arms the ceremony track - sound.js switches to the gacha track, or ducks the home track when the switch fails
+function gachaCeremonyEnd(){if(!gachaCeremonyOn)return;gachaCeremonyOn=false;if(typeof setGachaCeremony==='function')setGachaCeremony(false);} // v199: every exit path releases the ceremony track exactly once - the flag keeps the room consultation finish and a repeated abort from touching the BGM
 let singlePresetCode=null; // v191: set by openSinglePack() for one openPack call - the single pull's pre-drawn 's<slot>.<id>' code
 let singlePresetTest=false; // v196: the preset being handed over is a urtest pull - openPack transfers this to urTestPull as it consumes the preset
 let urTestPull=false; // v196: the single now in ceremony is a urtest pull - finishSingle skips its record, so the pull stays presentation-only
@@ -18751,7 +18872,7 @@ function endHandover(){
 // unsettled draw record is dropped, so a landing mid-opening
 // can neither settle the pack later nor double-draw.
 // task030: the abort also lifts the charge duck - it never outlives the ceremony.
-function gachaCeremonyAbort(){packOpening=false;peakArmed=false;if(pendingRecord==='draw'||pendingRecord==='single')pendingRecord='';urTestSetPull=false;if(typeof setBgmDuck==='function')setBgmDuck(false);} // v191: an aborted single drops its unsettled record (and keeps any reserved guarantee for the next pull, the standing rule) - v197: an aborted urtest 5-pull drops its flag with its record
+function gachaCeremonyAbort(){packOpening=false;peakArmed=false;if(pendingRecord==='draw'||pendingRecord==='single')pendingRecord='';urTestSetPull=false;if(typeof setBgmDuck==='function')setBgmDuck(false);gachaCeremonyEnd();} // v191: an aborted single drops its unsettled record (and keeps any reserved guarantee for the next pull, the standing rule) - v197: an aborted urtest 5-pull drops its flag with its record. v199 (items 11/14): an aborted ceremony releases the ceremony track too - goGachaHome funnels here, so the home return and the view switch are covered
 function stagePackFor(){
   // v121: the pack face is the boutique pack for the CURRENT
   // gacha mode - Pome's per-mode art (ladies / mens), so the
@@ -19217,8 +19338,9 @@ function revealFlourish(){
     if(topCell&&typeof topCell.animate==='function')topCell.animate([{boxShadow:'0 0 0 rgba(255,220,130,0)'},{boxShadow:'0 0 22px rgba(255,220,130,.55)',offset:.18},{boxShadow:'0 0 0 rgba(255,220,130,0)'}],{duration:1400,easing:'ease-out'});
   }
   schedule(()=>{if(totalShown>=totalTarget)snapResultTotal(true);},1400); // v140: once the last count-up settles, the plaque is the exact total (a no-op when the animations already landed it). v170: the flourish flag lets the snap sign the total in the top tier's colour (section 9 #7)
-  const rst=revealState; // v170 (debug No.004): the finale owns the field until its tail is done - the sweeps (900ms + stagger) and the snap (1400ms) have all landed by 1500ms, and only then do card taps open details again
-  schedule(()=>{if(revealState===rst&&rst)rst.settled=true;},1500);
+  const rst=revealState; // v170 (debug No.004): the finale owns the field until its tail is done - the five sweeps (900ms + 4 x 110ms stagger) have all landed by 1340ms, and only then do card taps open details again. v199 (item 9): 1500ms -> 1340ms, the real end of the sweep bands
+  if(rst)rst.flourishAt=performance.now(); // v199 (item 9): the peak-close path reads this - closing the peak after the finale has visibly ended settles at once
+  schedule(()=>{if(revealState===rst&&rst)rst.settled=true;},1340);
   if(pendingResultFx){const f=pendingResultFx;pendingResultFx=null;deferResultFx=false;f();}
 }
 function flipCardAt(i){
@@ -19283,7 +19405,7 @@ function revealAllNow(waitedFor){
     const slot=batch.queue[0];if(slot===undefined)return;
     batch.queue.splice(0,1);
     const cycle=flipRevealCellLead(slot)||0; // v153: the lead-in's cycle (hush / pull included) - the chain waits it out like any other
-    if(rank(selected()[slot])>=3){batch.done=false;return;} // v145: the ladder stops at an SSR - its ceremony owns the stage, the rest waits for a fresh press. v192: UR stops it the same way
+    // v199 (item 1): the v145 SSR / v192 UR stop is retired - the chain runs every card through the common path below. The next step waits out this flip's whole cycle, so the ceremonies never overlap.
     if(batch.queue.length)schedule(step,Math.max(400,cycle));
   };
   step();
@@ -19457,6 +19579,7 @@ function openPack() {
   // cover the skip / leave paths). v127: the charge-rise SE is
   // unwired - the pull sounds only the tear now (user call).
   if(typeof setBgmDuck==='function')setBgmDuck(true);
+  gachaCeremonyStart(); // v199 (items 11/14): the ceremony track starts with the charge - sound.js switches to the gacha track, or ducks the home track when the switch fails
   startChargeVideo();
   // v46 landing: hand over to phase 1 - five big face-down cards.
   // v135 (user call 2026-12-01): the two-stage flow is retired -
@@ -19680,7 +19803,8 @@ function initPeelGesture(){
   stageEl.addEventListener('pointercancel',peelEnd);
 }
 initPeelGesture();
-const peakEl=byId('peakOverlay');if(peakEl&&peakEl.addEventListener)peakEl.addEventListener('click',()=>{peakToken++;peakEl.hidden=true;}); // v152: the tap also retires the pending 9 s rescue, so it can never fire into a later peak
+const peakEl=byId('peakOverlay');if(peakEl&&peakEl.addEventListener)peakEl.addEventListener('click',()=>{peakToken++;peakEl.hidden=true;if(revealState&&!revealState.settled&&revealState.flourishAt&&performance.now()-revealState.flourishAt>=1340)revealState.settled=true;}); // v152: the tap also retires the pending 9 s rescue, so it can never fire into a later peak. v199 (item 9): closing the peak after the finale has visibly ended (1340ms past the flourish start) settles at once instead of waiting out the timer
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden)gachaCeremonyEnd();}); // v199 (items 11/14): a tab switch leaves the ceremony - the ceremony track releases instead of playing on under the hidden tab
 // v46: the phase gates. v135: the phase-2 gate is retired with the
 // two-stage flow - the result settles at the handover and the
 // flips run on it. v139: the flips are per-card taps - tapping a
