@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v192"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v194"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -2889,13 +2889,14 @@ body.gacha-men .packMouth{--edge:66.2%;height:15.1%}
    ONE perfect card at the large step, centred: the grid gives up
    its columns, the card takes a definite height so its photo /
    copy split divides like the compact set cards' do, only
-   bigger. Under it, two quiet lines: the piece's flavor, then
-   one evaluation-only cheer line. */
+   bigger. Under it, one quiet evaluation-only cheer line
+   (v194: the machine flavor line that stood above it is
+   retired from every surface). */
 #drawKindSeg{display:flex;gap:3px;width:fit-content;margin:0 auto 10px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px;box-shadow:var(--shadow-card)}
 #drawKindSeg button{border:none;background:transparent;border-radius:99px;color:var(--ink2);padding:.45rem .95rem;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.12em;white-space:nowrap}
 #drawKindSeg button[aria-pressed=true]{background:var(--ink);color:#fff}
 #grid.single{grid-template-columns:1fr;justify-items:center;margin-top:10px}
-#grid.single .card{width:min(74vw,300px);height:clamp(380px,58vh,470px);padding:7px;border-radius:22px}
+#grid.single .card{width:min(66vw,258px);height:clamp(336px,50vh,412px);padding:7px;border-radius:22px} /* v194: the flip-stage card shrinks from the 74vw / 470px step (user call 2026-12-04: too big - it crowded the line and the flip-all button to the screen edge) to ~66% of the viewport width at the same proportions, so card + line + button sit in one screen with air around them */
 #grid.single .cardMat{padding:4px;border-radius:17px}
 #grid.single .cardInner{border-radius:14px}
 #grid.single .card .ph.stage{aspect-ratio:auto;flex:1.25 1 0;min-height:0}
@@ -3045,6 +3046,7 @@ main{padding-top:14px}
 .flipCone.t4{background:linear-gradient(180deg,rgba(255,210,240,.34),rgba(190,220,255,.14) 55%,rgba(180,92,255,0) 88%)}
 #grid .card.foilSweepPrism .sweepBand{opacity:1;animation:foilSweepFx .7s ease-out;background:linear-gradient(90deg,transparent,rgba(255,93,143,.4) 30%,rgba(255,214,110,.5) 48%,rgba(140,255,170,.45) 62%,rgba(120,200,255,.5) 76%,rgba(180,92,255,.45) 88%,transparent)}
 .oddsRow.rar4 .oddsBar i{background:linear-gradient(90deg,#FF5D8F,#FFB84D,#FFE94D,#6FE87A,#4DC9FF,#B45CFF)}
+.oddsRow.rar4 .oddsTier{-webkit-text-fill-color:#fff;color:#fff;background:linear-gradient(120deg,#E14B9A,#F08C2E 24%,#C9A227 42%,#3FA34D 60%,#2E7FD9 78%,#7A3BD0);text-shadow:0 1px 2px rgba(30,8,54,.5)} /* v194: the .rar4 text-gradient on the row inherits -webkit-text-fill-color:transparent into the chip and erased the UR label - the chip now carries the prism gradient itself with solid white text */
 
 /* task014: the charge video element exists only in the preview build
    (the widget drops the element in bundle.py), so its rule lives in
@@ -3512,6 +3514,7 @@ body:has(#viewGacha:not([hidden])>#stage.charging:not([hidden])){background-imag
    release now fades them in (no pop, no bounce). */
 #gachaControls,#moreResult,#tabBar{transition:opacity .45s ease}
 body.revealGate #gachaControls,body.revealGate #tabBar,body.revealGate #moreResult #consultBtn,body.revealGate #moreResult #posterArea{opacity:0;pointer-events:none}
+body.revealGate #singleLine,body.revealGate #resultMirei{visibility:hidden} /* v194: the flip stage is purely visual (user call 2026-12-04) - Mirei's line takes its seat only when the flourish releases the gate. visibility, not display: the line keeps its space, so the settle lands with no layout jump. (On the gacha result #resultMirei is hidden by design anyway; this also covers the single's cheer in #singleLine.) */
 /* section 9 #9: on the result grid the rare foils become a thin
    band that can travel (spring-fx moves background-position with
    tilt / drag / breath); other screens keep the static foil. */
@@ -8887,11 +8890,12 @@ function openDetail(item,slot,count,srcEl){
  // duplicates the line, so hide it (textContent stays, so the
  // test-ui pin on the full name still holds).
  if(dfn){dfn.textContent=masked?'':item.name;dfn.hidden=masked||(displayItemName(item.name)===item.name);}
- // v147: the flavor line under the name (see itemFlavor). The
- // ？？？ sheet reads the category-only masked line; a memorial
- // piece keeps its provenance line instead and shows no flavor.
+ // v147: the flavor line under the name (see itemFlavor).
+ // v194: retired from every surface (user call 2026-12-04) -
+ // the element stays in the sheet, always empty and hidden;
+ // itemFlavor / itemFlavorMasked remain for the data layer.
  const dfv=byId('detailFlavor');
- if(dfv){const flv=masked?itemFlavorMasked(item,slot):(isMem?'':itemFlavor(item,slot));dfv.textContent=flv;dfv.hidden=!flv;}
+ if(dfv){dfv.textContent='';dfv.hidden=true;}
  byId('detailPrice').textContent=yen(item.price);
  byId('detailOwn').textContent=owned?'所持 ×'+owned:'未獲得';
  // v84: memorial pieces show their own rarity (outside the
@@ -17980,7 +17984,7 @@ function finish(showEffects=false) {
   const grid = byId('grid');
   grid.classList.toggle('compact',!isCloset); // task027 (follow-up 3): the gacha five use the small size class so the whole result fits one screen; the room keeps the full cards
   grid.classList.remove('single'); // v191: a set result never keeps the single pull's one-big-card layout
-  const slDone=byId('singleLine');if(slDone)slDone.hidden=true; // v191: the single pull's flavor / cheer lines retire with its result
+  const slDone=byId('singleLine');if(slDone)slDone.hidden=true; // v191: the single pull's cheer line retires with its result
   if(grid.dataset.complete !== current) grid.replaceChildren(...items.map((_,i) => card(i,false)));
   grid.dataset.complete = current;
   const total = yen(items.reduce((sum,item) => sum + item.price,0));
@@ -18076,10 +18080,11 @@ function finish(showEffects=false) {
 // recordSingleDraw (which spends a reserved guarantee in the
 // same save, like every draw record). The flips then run on the
 // card exactly as a set's do (buildReveal reads selected()).
-// The two quiet lines under the card are the piece's machine
-// flavor and one existing evaluation-only cheer line
-// (gachaCheerLines - evaluation only, no advice, no history, the
-// standing gacha rule); no new pool is authored for this.
+// The one quiet line under the card is an existing
+// evaluation-only cheer line (gachaCheerLines - evaluation only,
+// no advice, no history, the standing gacha rule); no new pool
+// is authored for this. (v194: the machine flavor line that used
+// to stand above it is retired - see the render block below.)
 function finishSingle(showEffects=false) {
   cancel();
   if(typeof setBgmDuck==='function')setBgmDuck(false); // task030: a skip (or any settle) lifts the charge duck
@@ -18104,7 +18109,7 @@ function finishSingle(showEffects=false) {
   if(sl){
     sl.replaceChildren();
     const lines=(typeof singleResultLines==='function')?singleResultLines(item):null; // extras.js, inside the v147 flavor block - the widget build strips it there, so this stays a guarded hook here
-    if(lines&&lines.flavor){const p=document.createElement('p');p.className='singleFlavor';p.textContent=lines.flavor;sl.append(p);}
+    // v194: the machine flavor line is retired from every surface (user call 2026-12-04) - singleResultLines still composes it for the data layer, but it is never rendered. The cheer alone stands under the card.
     if(lines&&lines.cheer){const p=document.createElement('p');p.className='singleCheer';p.textContent=lines.cheer;sl.append(p);}
     sl.hidden=!sl.children.length;
   }
