@@ -23,7 +23,7 @@
 // こと（CHANGES-v83.md 参照）。更新し忘れると写真キャッシュが
 // 前版のまま残る。
 // ============================================================
-const SW_VERSION = 'v205';
+const SW_VERSION = 'v206';
 const HTML_CACHE = 'cr-html-' + SW_VERSION;
 const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
 const ASSET_CACHE = 'cr-assets-' + SW_VERSION;
