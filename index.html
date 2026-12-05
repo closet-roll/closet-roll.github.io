@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v208"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v209"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -182,8 +182,10 @@ details label input[type=range]{vertical-align:middle;width:110px} /* task001: v
 .achProg{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .achTitleBtn{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .achTitleBtn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
-.achToast{position:fixed;left:50%;bottom:calc(var(--tabH,64px) + 18px);transform:translate(-50%,12px);background:rgba(38,32,24,.92);color:#FFF7E6;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:90;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
-.achToast.show{opacity:1;transform:translate(-50%,0)}
+.achToast,.crToast{position:fixed;left:50%;bottom:calc(var(--tabH,64px) + 18px);transform:translate(-50%,12px);background:rgba(38,32,24,.92);color:#FFF7E6;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:90;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.achToast.show,.crToast.show{opacity:1;transform:translate(-50%,0)}
+/* ui-anim item 2: quiet and reduced motion still the toast slide. The reduced motion case is already covered by the global rule that drops every transition, so this line covers the quiet setting only. */
+body.quiet .achToast,body.quiet .crToast{transition:none}
 #reviewFull{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:12px 14px;min-height:80px;margin-top:8px}
 #reviewFull p{margin:.4em 0;font-size:14px;line-height:1.65;color:var(--ink)}
 #reviewFull p:first-child{margin-top:0}
@@ -877,9 +879,11 @@ button:active{transform:translateY(1px);filter:brightness(1.05)}
 /* --- catalog inputs: 9-slice field skin (ends keep their caps) --- */
 #bookSearch,#duel{border-image-source:url(assets/input_field.webp);border-image-slice:45 84 fill;border-image-width:12px 26px;border-image-repeat:stretch;padding:8px 16px}
 
-/* --- settings switches (MYPAGE): the checkbox IS the switch art --- */
-#viewMypage input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:30px;margin:0 6px 0 0;padding:0;border:1px solid var(--line);border-radius:99px;background-color:#EFEAF8;background-image:url(assets/switch_off.webp);background-size:100% 100%;background-position:center;background-repeat:no-repeat;vertical-align:middle;cursor:pointer}
-#viewMypage input[type=checkbox]:checked{background-color:var(--accent);background-image:url(assets/switch_on.webp)}
+/* --- settings switches (MYPAGE): the checkbox IS the switch - pure-CSS track + sliding knob (UI-anim item 3: the webp pair retires, see test-ui.js v28 pin) --- */
+#viewMypage input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:30px;margin:0 6px 0 0;padding:0;border:1px solid var(--line);border-radius:99px;background-color:#EFEAF8;background-image:radial-gradient(circle at center,#fff 0,#fff 10px,rgba(31,24,64,.14) 11px,rgba(31,24,64,0) 12px);background-size:24px 24px;background-position:3px center;background-repeat:no-repeat;vertical-align:middle;cursor:pointer;transition:background-color .18s ease,background-position .18s ease,border-color .18s ease}
+#viewMypage input[type=checkbox]:checked{border-color:transparent;background-color:var(--accent);background-position:23px center}
+#viewMypage input[type=checkbox]:focus-visible{outline:3px solid var(--accent2);outline-offset:1px}
+body.quiet #viewMypage input[type=checkbox]{transition:none}
 
 /* --- task029: manual app update (MYPAGE) --- */
 #appUpdateDetails p{margin:6px 0}
@@ -1690,6 +1694,18 @@ button:active{transform:translateY(1px) scale(.985)}
 #pull.imgBtn,#homeDraw.imgBtn,#battleDraw.imgBtn,#battleSubmit.imgBtn,#closetJudge.imgBtn,#share.imgBtn,#bookMore.imgBtn,#poster.imgBtn,#favorite.imgBtn,.homeLinks button.imgBtn{background:transparent;background-image:none;border-color:transparent;border-image:none;box-shadow:none;text-shadow:none}
 #battleSubmit.imgBtn:disabled,#closetJudge.imgBtn:disabled{filter:none;opacity:1}
 #favorite.imgBtn.favSaved{box-shadow:0 0 0 2px var(--gold),var(--shadow-btn);border-radius:var(--radius-md)}
+/* ui-anim item 1: the favorite star hops once when a star is added
+   (toggleFavorite arms it; the newest star row in the mypage
+   history hops with it). Transform-only, .32s on the same
+   ease-out as the v186 tab ink, so it never moves layout or
+   opens a scroll. Removing a star stays still by design.
+   quiet / reduced motion still it, following the v201 frame
+   light (reduced motion is already killed by the global
+   switch near the top of this file). */
+@keyframes crFavBounce{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-5px) scale(1.15)}65%{transform:translateY(0) scale(1.04,.96)}100%{transform:translateY(0) scale(1)}}
+#favorite.favBounce,.recStar.favBounce{animation:crFavBounce .32s var(--ease-out)}
+.recStar{display:inline-block}
+body.quiet .favBounce{animation:none}
 .art-gacha-pull{--bn:url("assets/btn-gacha-pull-normal.webp");--bp:url("assets/btn-gacha-pull-pressed.webp");--bd:url("assets/btn-gacha-pull-disabled.webp");--ar:3.9375;--ah:52px}
 .art-battle-start{--bn:url("assets/btn-battle-start-normal.webp");--bp:url("assets/btn-battle-start-pressed.webp");--bd:url("assets/btn-battle-start-disabled.webp");--ar:4.3011;--ah:52px}
 .art-battle-confirm{--bn:url("assets/btn-battle-confirm-normal.webp");--bp:url("assets/btn-battle-confirm-pressed.webp");--bd:url("assets/btn-battle-confirm-disabled.webp");--ar:4.1477;--ah:52px}
@@ -2518,6 +2534,17 @@ body.quiet .card.r3:not(.cardSealed):not(.memorial),body.quiet #book .bookItem.r
 .bookItem.memorial .thumbStage{border-color:#B08A2E}
 .thumbStage img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;background:transparent;border-radius:0}
 @media(max-width:380px){.thumbStage{width:44px;height:44px}}
+/* ui-anim item 4 (skeleton): while an item photo is still loading,
+   the img itself wears the placeholder - a soft ground with the
+   frame shimmer sweeping across it (the crFrameShimmer keyframes
+   above, reused). The photo frame and the box size never change,
+   so the layout cannot jump when the photo lands; the load handler
+   in crImg (extras.js) drops the skel class, which also drops the
+   placeholder background. Quiet and reduced-motion keep the static
+   ground and still the sweep (see the body.quiet rule below and
+   the global reduced-motion kill-switch near the top). */
+img.skel,#detailImg.skel,#giftImg.skel,.thumbStage img.skel{background-color:#EDE7F6;background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.7) 50%,rgba(255,255,255,0) 65%);background-size:200% 100%;animation:crFrameShimmer 1.4s linear infinite}
+body.quiet img.skel{animation:none}
 /* v185 (pro-audit C3): the category silhouette that stands in
    for an unowned piece (CR_SLOT_SILHOUETTE in extras.js - the
    builder's line shapes, filled). One deep ink on the usual
@@ -11226,7 +11253,17 @@ function renderShopSlot(item,shop){
 // --- Item detail sheet + image fallback + attribute chips (UI completeness) ---
 const PIC_PATHS=['M4 16 L18 9 Q24 18 30 9 L44 16 L38 26 L33 23 L33 42 L15 42 L15 23 L10 26 Z','M11 8 L36 8 L39 43 L27 43 L24 24 L21 43 L9 43 Z','M5 27 L15 15 L21 21 L28 24 L32 29 L42 30 L44 37 L5 37 Z','M8 22 L39 22 L41 41 L6 41 Z M15 22 C15 4 32 4 32 22','M6 30 Q6 12 23 12 Q39 13 38 30 L46 33 Q33 36 23 31 Z'];
 function picURI(slot){const svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' fill='#574374'/><path d='"+(PIC_PATHS[slot]||PIC_PATHS[4])+"' fill='#d9c8f5'/></svg>";return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
-function crImg(img,slot){img.addEventListener('error',()=>{if(img.dataset.fb)return;img.dataset.fb='1';img.src=picURI(slot);});}
+function crImg(img,slot){
+ img.addEventListener('error',()=>{if(img.dataset.fb)return;img.dataset.fb='1';img.src=picURI(slot);});
+ // ui-anim item 4 (skeleton): the photo box shows its shimmer
+ // placeholder until the photo lands, so a slow load never reads
+ // as blank or broken. The frame keeps its size throughout, so
+ // the layout never jumps. Cached photos skip the placeholder;
+ // the fallback swap above still clears it through its own load.
+ if(!img.classList||img.complete)return;
+ img.classList.add('skel');
+ img.addEventListener('load',()=>{if(img.classList)img.classList.remove('skel');},{once:true});
+}
 // --- v20: ChatGPT asset set v0.1 (design/assets-v1) presentation hooks.
 // Paths are relative to index.html; build/bundle.py inlines them as data
 // URIs in the single-file bundles. Full-quality masters: work/assets-src/.
@@ -13478,7 +13515,17 @@ function starHas(code,mode){return starIndex(code,mode)>=0;}
 // art (style.css). The DOM text still toggles ★/☆ for the widget
 // build (CSS buttons) and the accessible name.
 function syncFavArt(){const f=byId('favorite');if(!f||!f.classList)return;if(starHas(current,resultMode))f.classList.add('favSaved');else f.classList.remove('favSaved');}
-function toggleFavorite(){const i=starIndex(current,resultMode);if(i>=0)state.stars.splice(i,1);else{const items=selected(),sc=scoreLook(items);state.stars.unshift({code:current,mode:resultMode,score:sc.overall,title:titleFor(items,sc)});}state.stars=state.stars.slice(0,30);save();setBtnText(byId('favorite'),i>=0?'☆ お気に入り':'★ 保存済み');syncFavArt();refreshRecords();if(typeof playSE==='function')playSE('se-heart');} // task001: favorite
+// ui-anim item 1: the favorite star hops once when a star is added
+// and settles quietly when one is removed. The hop is a
+// transform-only keyframe (style.css crFavBounce, .32s on the same
+// ease-out as the v186 tab ink), so it never moves layout or opens
+// a scroll. gentle() (quiet / reduced motion) skips it, and the
+// class comes off on animationend so the next add can hop again.
+// favBounceArmed carries the add across to refreshRecords, where
+// the newest star row in the mypage history hops with the button.
+let favBounceArmed=false;
+function bounceFavStar(el){if(!el||!el.classList||gentle())return;el.classList.remove('favBounce');void el.offsetWidth;el.classList.add('favBounce');el.addEventListener('animationend',()=>{el.classList.remove('favBounce');},{once:true});}
+function toggleFavorite(){const i=starIndex(current,resultMode);const adding=i<0;if(i>=0)state.stars.splice(i,1);else{const items=selected(),sc=scoreLook(items);state.stars.unshift({code:current,mode:resultMode,score:sc.overall,title:titleFor(items,sc)});}state.stars=state.stars.slice(0,30);save();setBtnText(byId('favorite'),i>=0?'☆ お気に入り':'★ 保存済み');syncFavArt();if(adding){favBounceArmed=true;bounceFavStar(byId('favorite'));}refreshRecords();if(typeof playSE==='function')playSE('se-heart');} // task001: favorite
 function resultExtras(items,s){
  // rage visual accent: heat the review block (and the persona badge) when
  // Mirei is angry - Lv1 warm edge, Lv2 hot, Lv3 red-hot frame.
@@ -13954,11 +14001,11 @@ function renderHomeGifts(){
 let giftPresentCb=null;
 function showGiftPresentation(itemId,onClose){
  const ov=byId('giftOverlay');
- let item=null;
- if(typeof catalog!=='undefined')catalog.forEach(g=>{g.forEach(it=>{if(it.id===itemId)item=it;});});
+ let item=null,slot=4;
+ if(typeof catalog!=='undefined')catalog.forEach((g,s)=>{g.forEach(it=>{if(it.id===itemId){item=it;slot=s;}});});
  if(!ov||!item){if(onClose)onClose();return;}
  const def=typeof memorialDef==='function'?memorialDef(item):null;
- const img=byId('giftImg');if(img){img.src=item.img;img.alt=item.brand+' '+item.name;}
+ const img=byId('giftImg');if(img){img.src=item.img;img.alt=item.brand+' '+item.name;if(typeof crImg==='function')crImg(img,slot);}
  const gb=byId('giftBrand');if(gb)gb.textContent=item.brand;
  const gn=byId('giftName');if(gn)gn.textContent=typeof displayItemName==='function'?displayItemName(item.name):item.name;
  const gl=byId('giftLine');if(gl)gl.textContent=def?('「'+def.provenance+'」'):'';
@@ -14226,10 +14273,14 @@ function refreshRecords(){
   for(const [k,v] of stats){const d=document.createElement('div');d.className='stat';const s=document.createElement('small');s.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(s,b);rec.append(d);}
   if(state.titles.length){const d=document.createElement('div');d.className='stat wide';const s=document.createElement('small');s.textContent='称号';const b=document.createElement('b');b.textContent=state.titles.join('、');d.append(s,b);rec.append(d);}
  }
+ const bounceNewFav=favBounceArmed;favBounceArmed=false;
  if(!viewSeen.mypage)return;
  const recent=byId('recent');recent.replaceChildren();
  for(const [prefix,rows] of [['★',state.stars],['履歴',state.recent]])for(const r of rows){
- const a=document.createElement('a');a.textContent=(r.single||/^s\d+\.\d+$/.test(r.code||''))?(prefix+' · 単発 · '+r.title):(prefix+' · '+r.score+'点 '+r.title);a.href=r.code.includes('.')?'#v6-'+r.mode+'-'+r.code:(r.code.length===5?'#v4-':'#v3-')+r.code;recent.append(a);}
+ const a=document.createElement('a');const label=(r.single||/^s\d+\.\d+$/.test(r.code||''))?(prefix+' · 単発 · '+r.title):(prefix+' · '+r.score+'点 '+r.title);
+ if(prefix==='★'){const st=document.createElement('span');st.className='recStar';st.textContent='★';a.append(st,label.slice(1));if(bounceNewFav&&r===state.stars[0])bounceFavStar(st);}
+ else a.textContent=label;
+ a.href=r.code.includes('.')?'#v6-'+r.mode+'-'+r.code:(r.code.length===5?'#v4-':'#v3-')+r.code;recent.append(a);}
  if(typeof renderAchievements==='function')renderAchievements();
  renderBook(false);
 }
@@ -14293,7 +14344,7 @@ function achMetrics(){
   high:state.high||0,maxTotal:(typeof state.max==='number'&&isFinite(state.max))?state.max:0,
   consults:state.closetCount||0,matches,wins,bestStreak,roomTier:tier,maxDupe};
 }
-let achBusy=false;const achToastQueue=[];let achToastTimer=0;
+let achBusy=false;const achToastQueue=[];
 function achEvaluate(opts){
  if(achBusy)return false;achBusy=true;
  try{
@@ -14328,16 +14379,34 @@ function achEvaluate(opts){
  }catch{}
  achBusy=false;return false;
 }
-function achToastDrain(){
- if(achToastTimer)return;
- const def=achToastQueue.shift();if(!def)return;
+// ui-anim item 2: one shared toast for every transient notice.
+// The achievement toast was the only toast in the app, so it becomes
+// the shared one: same pill, same 2600ms on screen, same slide up.
+// Callers use showToast(text); the node keeps the legacy achToast id
+// so existing hooks on it keep working. The queue is first in first
+// out, and the 250ms gap between toasts is unchanged.
+const CR_TOAST_MS=2600;
+let crToastTimer=0;const crToastQueue=[];
+function showToast(text){
+ if(text==null)return;
+ const t=String(text);if(!t)return;
+ crToastQueue.push(t);
+ crToastDrain();
+}
+function crToastDrain(){
+ if(crToastTimer)return;
+ const text=crToastQueue.shift();if(text==null)return;
  try{
   let box=byId('achToast');
-  if(!box){box=document.createElement('div');box.id='achToast';box.className='achToast';box.setAttribute('role','status');document.body.append(box);}
-  box.textContent='実績達成：'+def.name+'　+'+def.pts+' pt';
+  if(!box){box=document.createElement('div');box.id='achToast';box.className='achToast crToast';box.setAttribute('role','status');document.body.append(box);}
+  box.textContent=text;
   box.classList.remove('show');void box.offsetWidth;box.classList.add('show');
-  achToastTimer=setTimeout(()=>{achToastTimer=0;try{box.classList.remove('show');}catch{}setTimeout(achToastDrain,250);},2600);
- }catch{achToastTimer=0;}
+  crToastTimer=setTimeout(()=>{crToastTimer=0;try{box.classList.remove('show');}catch{}setTimeout(()=>{crToastDrain();achToastDrain();},250);},CR_TOAST_MS);
+ }catch{crToastTimer=0;}
+}
+function achToastDrain(){
+ const def=achToastQueue.shift();if(!def)return;
+ showToast('実績達成：'+def.name+'　+'+def.pts+' pt');
 }
 function achSetTitle(id){
  const def=ACH_DEFS.find(d=>d.id===id);
