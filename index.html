@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v215"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v216"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -17839,7 +17839,7 @@ let roomState=null;
 let roomTyping=null;   // {timer,text,onShown}
 let roomCur=null;      // current ROOM_DIALOGUES event (flow lines keep it null)
 let roomLines=null,roomIdx=0,roomOnEnd=null;
-let roomStage='idle';  // 'off'|'lines'|'wait'|'opts'|'resp'|'menu'|'idle'
+let roomStage='idle';  // 'off'|'lines'|'wait'|'opts'|'resp'|'menu'|'notebook'|'idle'
 // v66: per-visit conversation bookkeeping for the goodbye split -
 // acted: any menu pick other than さようなら; topics: finished chat
 // episodes + consultations. Not persisted (a visit is one sitting).
@@ -18382,6 +18382,8 @@ function roomShowMenu(mode,afterTierUp){
  }
  roomStage='menu';
  const hintM=byId('roomOffHint');if(hintM)hintM.hidden=true; // v137: the menu is never the off state
+ // mirei-room-redesign-wave4: 手帳の入口ボタンはメニュー表示時に必ず付ける。
+ roomNotebookEnsureMenuButton();
  // task022 rework (A7): the tap counter is NOT reset here any
  // more - resetting on every menu return (and again when the
  // tap line finished) kept the count at 0->1->0, so the 2nd
@@ -18905,6 +18907,8 @@ function roomPowerOff(){
  roomCur=null;roomLines=null;roomOnEnd=null;
  if(roomTyping){clearTimeout(roomTyping.timer);roomTyping=null;}
  roomHideMenu();
+ // mirei-room-redesign-wave4: 手帳を開いたまま電源オフになった場合も閉じる。
+ roomNotebookHideOverlay();
  const ch=byId('roomChoices');if(ch)ch.hidden=true;
  if(roomState){roomState.active=null;roomSave();}
  // v129: ask for the back portrait by name - setRoomPose falls
@@ -19595,6 +19599,163 @@ function roomPlayReadback(rb,onEnd){
  setRoomPose(roomReadbackPose(rb.face));
  roomPlayLines(rb.lines.slice(),0,onEnd);
 }
+// --- mirei-room-redesign-wave4: ミレイの手帳の表示 ---
+// 手帳の記録データ (roomState.notebook) は第3波のまま。ここでは表示だけを作る。
+// 入口はメニューのボタン「ミレイの手帳」で、開くのはメニューからのみ
+// （会話の流れ・舞台・テキスト面とは干渉しない）。1ページ3件、ページめくり形式。
+// 画面スクロールは使わない：オーバーレイは #roomHome 内に absolute で固定し、
+// 内容は overflow:hidden で1ビューポートに収める。quiet / reduced-motion には
+// アニメーションを持たない（即表示・即非表示）ことで合わせる。
+// NB 対応のない言い当て（RB 88本のうち48本）は手帳に何も残らないのが仕様で、
+// 表示上も「記録されていません」類の文言・カウンタは作らない（項目2）。
+// ギフト来訪の greeting 言い当ては出さない（項目3：変更メモ参照。実装の変更なし）。
+const ROOM_NOTEBOOK_PAGE_SIZE=3;
+// 記録0件の時に手帳に置く一言（新規台詞はこの1行のみ）。
+const ROOM_NOTEBOOK_EMPTY_LINE='まだ何も書かれていないわ。あんたのことが分かったら、ここに書き足していくから。';
+const ROOM_NOTEBOOK_CSS=[
+ '#roomNotebook,#roomNotebook *{box-sizing:border-box}',
+ '#roomNotebook{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;background:linear-gradient(180deg,#fdf9ec,#f6ecd2);color:#4a3a26;padding:18px 18px 14px;overflow:hidden}',
+ '#roomNotebook .roomNotebookHead{flex:none;text-align:center;font-size:17px;font-weight:800;letter-spacing:.12em;padding:2px 0 8px;border-bottom:1px solid rgba(120,90,40,.4);margin-bottom:10px}',
+ '#roomNotebook .roomNotebookBody{flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:12px}',
+ '#roomNotebook .roomNotebookEntry{border-left:2px solid rgba(190,90,70,.45);padding-left:12px}',
+ '#roomNotebook .roomNotebookDate{margin:0 0 2px;font-size:13px;font-weight:800;color:#8a6a3a;letter-spacing:.06em}',
+ '#roomNotebook .roomNotebookText{margin:0;font-size:15px;line-height:1.75;white-space:pre-wrap}',
+ '#roomNotebook .roomNotebookEmpty{margin:auto 0;text-align:center;font-size:15px;line-height:1.9;white-space:pre-wrap}',
+ '#roomNotebook .roomNotebookFoot{flex:none;display:flex;align-items:center;gap:10px;margin-top:12px}',
+ '#roomNotebook .roomNotebookFoot button{flex:1;padding:10px 8px;border-radius:999px;border:1px solid rgba(120,90,40,.5);background:#fffdf6;color:#4a3a26;font-weight:700;font-size:14px;cursor:pointer}',
+ '#roomNotebook .roomNotebookFoot button:disabled{opacity:.35;cursor:default}',
+ '#roomNotebook .roomNotebookPage{flex:none;font-size:13px;color:#8a6a3a;min-width:44px;text-align:center}',
+ '#roomNotebook .roomNotebookClose{flex:none;margin-top:10px;padding:12px 14px;border-radius:999px;border:1px solid rgba(120,90,40,.5);background:#fffdf6;color:#4a3a26;font-weight:700;font-size:15px;cursor:pointer}',
+].join('\n');
+let roomNotebookPage=0;
+function roomNotebookEntries(){
+ return (roomState&&Array.isArray(roomState.notebook))?roomState.notebook:[];
+}
+function roomNotebookPageCount(){
+ const n=roomNotebookEntries().length;
+ return n===0?0:Math.ceil(n/ROOM_NOTEBOOK_PAGE_SIZE);
+}
+// 手帳の DOM（style＋オーバーレイ）を1回だけ作る。#roomHome の子として置くので
+// 舞台フルブリードの上に紙面が1枚載る形になり、舞台・テキスト面と干渉しない。
+function roomNotebookEnsure(){
+ if(typeof document==='undefined')return;
+ if(byId('roomNotebook'))return;
+ const home=byId('roomHome');if(!home)return;
+ if(!byId('roomNotebookStyle')){
+  const st=document.createElement('style');
+  st.id='roomNotebookStyle';st.textContent=ROOM_NOTEBOOK_CSS;
+  document.head.appendChild(st);
+ }
+ const ov=document.createElement('div');
+ ov.id='roomNotebook';ov.hidden=true;
+ const head=document.createElement('div');
+ head.className='roomNotebookHead';head.textContent='ミレイの手帳';
+ const body=document.createElement('div');
+ body.className='roomNotebookBody';body.id='roomNotebookBody';
+ const foot=document.createElement('div');
+ foot.className='roomNotebookFoot';foot.id='roomNotebookFoot';
+ const prev=document.createElement('button');
+ prev.type='button';prev.id='roomNotebookPrev';prev.textContent='← まえへ';
+ prev.onclick=()=>roomNotebookShowPage(roomNotebookPage-1);
+ const ind=document.createElement('span');
+ ind.className='roomNotebookPage';ind.id='roomNotebookPage';
+ const next=document.createElement('button');
+ next.type='button';next.id='roomNotebookNext';next.textContent='つぎへ →';
+ next.onclick=()=>roomNotebookShowPage(roomNotebookPage+1);
+ foot.append(prev,ind,next);
+ const close=document.createElement('button');
+ close.type='button';close.className='roomNotebookClose';close.id='roomNotebookClose';
+ close.textContent='とじる';close.onclick=()=>roomNotebookClose();
+ ov.append(head,body,foot,close);
+ home.appendChild(ov);
+}
+function roomNotebookRender(){
+ const ov=byId('roomNotebook');if(!ov)return;
+ const body=byId('roomNotebookBody');
+ const foot=byId('roomNotebookFoot');
+ const pageEl=byId('roomNotebookPage');
+ const prev=byId('roomNotebookPrev');
+ const next=byId('roomNotebookNext');
+ const entries=roomNotebookEntries();
+ const total=roomNotebookPageCount();
+ if(body){
+  body.replaceChildren();
+  if(!entries.length){
+   const p=document.createElement('p');
+   p.className='roomNotebookEmpty';p.textContent=ROOM_NOTEBOOK_EMPTY_LINE;
+   body.append(p);
+  }else{
+   // 蓄積順（古いものから）。1記録は「日付＋本文」：保存済みの text は
+   // 「12月6日。」＋本文の形なので、最初の「。」で日付と本文に分ける。
+   const start=roomNotebookPage*ROOM_NOTEBOOK_PAGE_SIZE;
+   const slice=entries.slice(start,start+ROOM_NOTEBOOK_PAGE_SIZE);
+   for(const e of slice){
+    const raw=(e&&typeof e.text==='string'&&e.text)?e.text:((e&&e.date)?e.date+'。':'');
+    const cut=raw.indexOf('。');
+    const date=cut>=0?raw.slice(0,cut+1):((e&&e.date)?e.date+'。':'');
+    const text=(cut>=0?raw.slice(cut+1):raw).replace(/^\n+/,'');
+    const div=document.createElement('div');div.className='roomNotebookEntry';
+    const d=document.createElement('p');d.className='roomNotebookDate';d.textContent=date;
+    const t=document.createElement('p');t.className='roomNotebookText';t.textContent=text;
+    div.append(d,t);body.append(div);
+   }
+  }
+ }
+ if(foot)foot.hidden=(total===0);
+ if(pageEl)pageEl.textContent=total===0?'':(roomNotebookPage+1)+' / '+total;
+ if(prev)prev.disabled=(roomNotebookPage<=0);
+ if(next)next.disabled=(roomNotebookPage>=total-1);
+}
+function roomNotebookShowPage(n){
+ const total=roomNotebookPageCount();
+ if(total===0)roomNotebookPage=0;
+ else roomNotebookPage=Math.max(0,Math.min(n,total-1));
+ roomNotebookRender();
+}
+// メニューからのみ開く。開いている間は roomStage='notebook' で、会話の
+// 進行（roomAdvance / chat / consult / bye のガード）はすべて止まる。
+// 手帳を読むだけでは roomVisit.acted は立てない（ミレイと話したことには
+// ならないので、さようならの空手レジスタは変わらない）。
+function roomNotebookOpen(){
+ if(roomStage!=='menu'||!roomState)return;
+ roomNotebookEnsure();
+ const ov=byId('roomNotebook');if(!ov)return;
+
+ roomNotebookPage=0;
+ roomHideMenu();
+ const box=byId('roomBox');if(box)box.hidden=true;
+ const ch=byId('roomChoices');if(ch)ch.hidden=true;
+ const tr=byId('roomTraits');if(tr)tr.hidden=true;
+ ov.hidden=false;
+ roomNotebookShowPage(0);
+ roomStage='notebook';
+}
+function roomNotebookClose(){
+ const ov=byId('roomNotebook');if(ov)ov.hidden=true;
+
+ const menu=byId('roomMenu');if(menu)menu.hidden=false;
+ const box=byId('roomBox');if(box)box.hidden=false;
+ roomRenderTraits();
+ roomStage='menu';
+}
+// 電源オフ（タブ再入場・さようなら）では手帳も閉じる。オーバーレイだけを
+// 隠し、メニュー類の復旧は roomPowerOff 側の通常の流れに任せる。
+function roomNotebookHideOverlay(){
+ const ov=byId('roomNotebook');if(ov)ov.hidden=true;
+
+ const box=byId('roomBox');if(box)box.hidden=false;
+}
+// メニュー内の入口ボタン。roomShowMenu からも呼ぶ（ハーネス経由など
+// initRoom を通らない経路でも、メニューが表示される時は必ず付く）。
+function roomNotebookEnsureMenuButton(){
+ const menu=byId('roomMenu');if(!menu)return;
+ if(byId('roomMenuNotebook'))return;
+ const b=document.createElement('button');
+ b.type='button';b.id='roomMenuNotebook';b.textContent='ミレイの手帳';
+ b.onclick=()=>roomNotebookOpen();
+ const bye=byId('roomMenuBye');
+ if(bye)menu.insertBefore(b,bye);else menu.appendChild(b);
+}
 // --- entry / exit ---
 function roomEnter(opts){
  if(!roomEnabled()){closetShowBuilder();return;}
@@ -19681,6 +19842,8 @@ function initRoom(){
  const mc=byId('roomMenuChat');if(mc)mc.onclick=()=>roomStartChat();
  const ms=byId('roomMenuConsult');if(ms)ms.onclick=()=>roomMenuConsult();
  const mb=byId('roomMenuBye');if(mb)mb.onclick=()=>roomMenuBye();
+ // mirei-room-redesign-wave4: 手帳の入口ボタン（メニュー表示時にも ensure する）。
+ roomNotebookEnsureMenuButton();
  const rn=byId('roomReturnNext');if(rn)rn.onclick=()=>roomReturnNext();
  const box=byId('roomBox');if(box)box.onclick=()=>roomAdvance();
  const art=byId('roomArt');if(art)art.onclick=()=>roomArtTap();
