@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v226"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v227"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -3504,7 +3504,12 @@ body.quiet #roomArtB{transition:none}
    padding) via a negative margin on the last bar, and the two
    bars tighten - the whole consult screen (back bar + result +
    next bar) fits above the tab bar with no scrolling at all. */
-#closetView.showingResult #roomReturnBar{margin-bottom:-128px}
+/* quality-cycle-6 (ISSUE-026, 実験): 上寄せ＋余白集約。space-between だと空白が
+   各ブロック間へ分散して「引き伸ばされた」印象になるため、flex-start にして
+   余白を次へバーの上 1箇所へ集約する（margin-top:auto。margin-bottom:-128px
+   は維持し、次へバーの下端位置は変えない）。段階3の試遊で before／after を
+   目視判断し、悪ければ revert すること。 */
+#closetView.showingResult #roomReturnBar{margin-top:auto;margin-bottom:-128px}
 /* quality-cycle-5 (ISSUE-026): 診断画面を flex column 化し、内容が短い
    時の余白を各ブロック間へ配分する（次へバーを下端に固定しない。
    コメント欄・サムネイル列は大きくしない。fitResultToPageInner の
@@ -3516,7 +3521,7 @@ body.quiet #roomArtB{transition:none}
    flex アイテムから外す（0高でも space-between の区切りになってしまう
    ため）。内容がはみ出す時は min-height を超えて伸び、space-between
    の隙間は 0 になるので縮小側の挙動は変わらない。 */
-#closetView.showingResult{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100dvh - 14px - 128px - env(safe-area-inset-bottom,0px))}
+#closetView.showingResult{display:flex;flex-direction:column;justify-content:flex-start;min-height:calc(100dvh - 14px - 128px - env(safe-area-inset-bottom,0px))}
 #closetView.showingResult .closetHead{display:contents}
 #closetView.showingResult #closetResultBar{margin:4px 0}
 /* v219 review (reviewer fix, 2026-12-07): v137 の「タブバーの上に
@@ -3633,7 +3638,9 @@ body.quiet #roomArtB{transition:none}
 #closetView.showingResult #roomReturnBar button{padding-top:9px;padding-bottom:9px}
 #result.consult #stageATitle{margin-top:2px}
 #closetView.showingResult #closetResultBar{margin:2px 0}
-#closetView.showingResult #roomReturnBar{margin-top:6px}
+/* quality-cycle-6 (ISSUE-026): ここにあった #roomReturnBar{margin-top:6px}
+   は削除。同じ詳細度の後勝ちルールとして cycle-6 の margin-top:auto を
+   殺し、次へバーが内容直下に浮いていた（space-between 前提の名残）。 */
 /* room-ui batch4 (2026-12-08): 「← 部屋へ」を小型タグに。地は
    btn-backroom-normal.webp（押下は pressed）。文言「← 部屋へ」は
    ライブテキストで、左端の糸ループ・穴にかからないよう左余白を
@@ -4532,6 +4539,26 @@ body.revealGate #gearBtn{visibility:hidden;pointer-events:none}
 }
 @media (max-height:690px){
  .roomBox{height:260px}
+}
+/* quality-cycle-6 (ISSUE-028): メニュー行が2行以上になると4番目のボタン
+   がボックスを約3〜4pxはみ出す。行数連動の詰め（roomShowMenuNow が
+   #roomBox に data-menu-lines を付ける）。1行時は属性が無いため見た目は
+   変わらない。短画面（720px以下）では既に padding 8px・gap 6px なので、
+   2行時の追加の詰めは 690px 以下でのみ効かせる。3行は現状0件だが同じ
+   仕組みでさらに詰める。幾何（調査 §1-5 の計算式）：
+   @844 2行 743px・3行 746px（box下端 784）、@700 2行 635px・3行 622px
+   （box下端 640）、@667 2行 588px・3行 597px（box下端 607）。 */
+.roomBox[data-menu-lines="2"] .roomMenu{gap:6px}
+.roomBox[data-menu-lines="2"] .roomMenu button{padding-top:8px;padding-bottom:8px}
+.roomBox[data-menu-lines="3"] .roomMenu{gap:4px}
+.roomBox[data-menu-lines="3"] .roomMenu button{padding-top:6px;padding-bottom:6px}
+@media (max-height:720px){
+ .roomBox[data-menu-lines="3"] .roomMenu button{padding-top:4px;padding-bottom:4px}
+}
+@media (max-height:690px){
+ .roomBox[data-menu-lines="2"] .roomMenu{gap:4px}
+ .roomBox[data-menu-lines="2"] .roomMenu button{padding-top:6px;padding-bottom:6px}
+ .roomBox[data-menu-lines="3"] .roomMenu button{padding-top:4px;padding-bottom:4px}
 }
 
 /* --- (2) UI素材化 第1バッチ (v222, 2026-12-07): 台詞ボックス=型紙 /
@@ -15598,6 +15625,22 @@ function achToastDrain(){
  const def=achToastQueue.shift();if(!def)return;
  showToast('実績達成：'+def.name+'　+'+def.pts+' pt');
 }
+// quality-cycle-6 (ISSUE-027): 手帳を開いた時点で表示中のトーストを隠す。
+// 021 の留め置きは「これから出すトースト」を止めるだけで、表示中のものは
+// そのままだった。表示中のトーストを隠し、テキストをキューの先頭へ戻す。
+// 閉じた後の表示は既存の1秒再確認に委ねる（ここでリトライタイマーを仕掛ける）。
+function crToastHideForNotebook(){
+ let hid=false;
+ const box=typeof byId==='function'?byId('achToast'):null;
+ if(box&&box.classList&&box.classList.contains('show')){
+  const t=box.textContent;
+  if(t)crToastQueue.unshift(t);
+  box.classList.remove('show');
+  hid=true;
+ }
+ if(crToastTimer){clearTimeout(crToastTimer);crToastTimer=0;}
+ if(hid&&!crToastRetryTimer)crToastRetryTimer=setTimeout(()=>{crToastRetryTimer=0;crToastDrain();},1000);
+}
 function achSetTitle(id){
  const def=ACH_DEFS.find(d=>d.id===id);
  if(!def||!state.achDone[id])return;
@@ -19138,7 +19181,7 @@ function roomTypeLine(text,onShown){
  const hint0=byId('roomOffHint');if(hint0&&text)hint0.hidden=true;
  if(roomTyping){clearTimeout(roomTyping.timer);roomTyping=null;}
  const myEpoch=++roomTypeEpoch;
- const shown=()=>{if(myEpoch!==roomTypeEpoch)return;onShown&&onShown();};
+ const shown=()=>{if(myEpoch!==roomTypeEpoch)return;onShown&&onShown();roomApplyMenuLines();};
  if(gentle()){el.textContent=text;shown();return;}
  let i=0;
  const tick=()=>{
@@ -19159,6 +19202,7 @@ function roomFinishTyping(){
  const el=byId('roomLines');if(el)el.textContent=t.text;
  roomStage='wait';
  if(t.onShown)t.onShown();
+ roomApplyMenuLines();
  return true;
 }
 // v66: put a line in the box instantly (prompts, the silent back
@@ -19167,6 +19211,7 @@ function roomSetLine(text){
  if(roomTyping){clearTimeout(roomTyping.timer);roomTyping=null;}
  const hint0=byId('roomOffHint');if(hint0&&text)hint0.hidden=true; // v137: see roomTypeLine
  const el=byId('roomLines');if(el)el.textContent=text;
+ roomApplyMenuLines();
 }
 // mirei-room-redesign-wave5: 現在再生中の行列に対する行単位ポーズ表。
 // 導入行と応答行はどちらも index 0 から始まるため、イベント単位の
@@ -19398,6 +19443,20 @@ let roomMenuWaitSeq=0;
 // investigation-fixes (2026-12-07) 項目1: メニュー本体の表示
 // (旧 roomShowMenu の後半)。呼出前にメニューポーズが背面レイヤーへ
 // 即時反映されていることが前提。
+// quality-cycle-6 (ISSUE-028): メニュー行の行数を #roomBox の
+// data-menu-lines へ反映する。行はメニュー表示の瞬間にタイプライターの
+// 途中であることがあり（初回挨拶の最終行がメニュー表示後も書き続ける）、
+// その時は測定が部分文字列を見て属性が付かない。行の確定時（完了・
+// タップ完了・即時設定）にも呼び直すため、ここに切り出す。メニューが
+// 隠れている間は no-op（読書中などの行には触れない）。
+function roomApplyMenuLines(){
+ const menu=byId('roomMenu');if(!menu||menu.hidden)return;
+ const linesEl=byId('roomLines');
+ const menuText=linesEl?(linesEl.textContent||''):'';
+ const menuLines=Math.max(1,Math.ceil(menuText.length/25));
+ const box=byId('roomBox');
+ if(box){if(menuLines>=2)box.setAttribute('data-menu-lines',String(menuLines));else box.removeAttribute('data-menu-lines');}
+}
 function roomShowMenuNow(mode,afterTierUp){
  roomStage='menu';
  roomSetSerialTitle(null); // メニュー表示時は連載の話数・タイトルを消す
@@ -19430,6 +19489,13 @@ function roomShowMenuNow(mode,afterTierUp){
  }
  if(typeof prompt!=='string')prompt=roomFlowPick('menu_prompt.'+(mode==='first'?'first':'again'));
  if(typeof prompt==='string')roomSetLine(prompt);
+ // quality-cycle-6 (ISSUE-028): メニュー行が2行になると4番目のボタンが
+ // ボックスを約3〜4pxはみ出す。行数を #roomLines の文字数（25字/行基準）
+ // で測り、#roomBox へ data-menu-lines を付ける。1行時は外す。
+ // scrollHeight による実測はフォント読込のタイミングに左右されるため使わない。
+ // 行がタイプライター途中の場合があるため、確定時の呼び直しは
+ // roomApplyMenuLines（roomTypeLine／roomFinishTyping／roomSetLine）が担う。
+ roomApplyMenuLines();
 }
 function roomShowMenu(mode,afterTierUp){
  // mirei-room-se (2026-12-07): ティアアップの峰は se-complete を
@@ -19450,11 +19516,14 @@ function roomShowMenu(mode,afterTierUp){
  // the gift lands exactly once, at event completion.
  const giftTier=roomState?roomPendingGiftTier():0;
  if(giftTier){
-  roomState.tierUpPending=false;roomSave();
   roomHideMenu();
   const e=roomPickLevelupEvent(giftTier);
   // F1a: 贈り物イベントの開始を節目として記録する。
-  if(e){roomVisit.milestone='gift';roomStartEvent(e,null,()=>roomGrantGift(e));return;}
+  // quality-cycle-6 (ISSUE-023): tierUpPending の消去は贈呈イベントの存在確認
+  // の後に移す。Lv4（CG005-LV4 は DS-019 に統合され null）のようにイベントが
+  // 無い場合、フラグだけ消えて tier_up も出ない順序欠陥があった。イベントが
+  // 存在する時のみ消去する。17→20／47→50 の挙動は変えない（贈呈が代わりに出る）。
+  if(e){roomState.tierUpPending=false;roomSave();roomVisit.milestone='gift';roomStartEvent(e,null,()=>roomGrantGift(e));return;}
  }
  if(roomState&&roomState.tierUpPending){
   roomState.tierUpPending=false;roomSave();
@@ -19679,7 +19748,9 @@ function roomChoose(e,i){
  // branchQueue へ積む（branch_story 以外の question 等の opt.next
  // も多段化の担い手になる）。キューは roomPlayBridge の優先 (2)
  // で先頭から1件ずつ使う。
- if(opt.next){if(!Array.isArray(roomVisit.branchQueue))roomVisit.branchQueue=[];roomVisit.branchQueue.push(opt.next);}
+ // quality-cycle-6 (ISSUE-005): d<0 の選択では cold が立ち、話題の締めで
+ // キューが破棄されるため、積んでも連鎖しない dead next になる。積まない。
+ if(opt.next&&!(typeof opt.d==='number'&&opt.d<0)){if(!Array.isArray(roomVisit.branchQueue))roomVisit.branchQueue=[];roomVisit.branchQueue.push(opt.next);}
  roomVisit.pendingCallbacks=roomEligibleEvents().filter(x=>x.cat==='callback'&&!cbBefore.has(x.id)&&!roomState.done[x.id]).map(x=>x.id);
  roomSave();
  setRoomPose(roomRespPose(e,opt));
@@ -21330,7 +21401,11 @@ const ROOM_NOTEBOOK_CSS=[
  // （「？？？」）を流用し、タイトルは出さない。一覧ページは
  // space-evenly ではなく上寄せ（リストとして読める形にする）。
  '#roomNotebook .roomNotebookBody.roomNotebookSerialPage{justify-content:flex-start}',
- '#roomNotebook .roomNotebookSerial{flex:none;display:flex;flex-direction:column;gap:6px}',
+ // quality-cycle-6 (ISSUE-029): 連載一覧の空白帯（@844 で約242px）を行間配分で
+ // 解消する。body の子は .roomNotebookSerial 1個だけ（flex:none）なので
+ // body に space-evenly を戻しても配分されない。serial 自体を flex:1 にして
+ // 行間を space-evenly で配分する。記録ページには触らない（serial 専用）。
+ '#roomNotebook .roomNotebookSerial{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;justify-content:space-evenly}',
  '#roomNotebook .roomNotebookSerialRow{margin:0;font-size:14px;line-height:1.6;padding:2px 4px}',
  // quality-cycle-5 (開示連載の見せ方): 次話行のタップ可表示。
  // 次話が開いている時だけ枠＋背景＋「›」でボタンらしく見せ、
@@ -21653,6 +21728,9 @@ function roomNotebookShowPage(n){
 // ならないので、さようならの空手レジスタは変わらない）。
 function roomNotebookOpen(){
  if(roomStage!=='menu'||!roomState)return;
+ // quality-cycle-6 (ISSUE-027): 開いた時点で表示中のトーストを隠す
+ // （テキストはキューへ戻し、閉じた後の表示は既存の1秒再確認に委ねる）。
+ if(typeof crToastHideForNotebook==='function')crToastHideForNotebook();
  roomNotebookEnsure();
  const ov=byId('roomNotebook');if(!ov)return;
 
