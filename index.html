@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v229"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v230"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -3133,6 +3133,20 @@ body.gacha-men .packMouth{--edge:66.2%;height:15.1%}
 #closetView.fitTightest #closetResultBar button{padding:6px 12px;font-size:12px}
 #closetView.fitTightest .personaInitial .mireiFaceImg{width:36px;height:36px}
 #closetView.fitTightest #result.consult .consultMini img{height:26px}
+/* quality-cycle-8 (ISSUE-026): split L3 into two steps. fitTightestA
+   (L3a) carries the non-params shrink (glyph/review/honors/bar/face/
+   mini) and fitTightest (L3b) keeps only the params 2-column rules.
+   Measured L2->L3 was -92..-111px against an L2 overflow of only
+   +7..+95px, so the single step overshot and left the whole slack
+   as an empty band. Same specificity as fitTightest; when both are
+   present the params rules (fitTightest only) apply. */
+#closetView.fitTightestA #overallGlyphs img{height:44px}
+#closetView.fitTightestA #result.consult #reviewFull p{font-size:10.5px;line-height:1.3}
+#closetView.fitTightestA #result.consult #reviewFull{padding:3px 10px}
+#closetView.fitTightestA #result.consult #honors{font-size:11px}
+#closetView.fitTightestA #closetResultBar button{padding:6px 12px;font-size:12px}
+#closetView.fitTightestA .personaInitial .mireiFaceImg{width:36px;height:36px}
+#closetView.fitTightestA #result.consult .consultMini img{height:26px}
 /* v135: the unified result - the flip cover on the result cards
    (shared card-back art), the in-place half-turn fallback, the
    全部めくる gate under the grid, and the reveal backdrop's
@@ -16302,7 +16316,7 @@ function clearResultFit(){
   resetResultFitSession();
   const g=byId('grid');if(g&&g.style){g.style.removeProperty('--crFitRow');g.style.removeProperty('--crSingleW');}
   const v=byId('viewGacha');if(v&&v.classList)v.classList.remove('fitTight');
-  const c=byId('closetView');if(c&&c.classList)c.classList.remove('fitTight','fitTighter','fitTightest');
+  const c=byId('closetView');if(c&&c.classList)c.classList.remove('fitTight','fitTighter','fitTightestA','fitTightest');
   fitLevel=0;
  }catch(e){}
 }
@@ -16353,7 +16367,7 @@ function fitResultToPageInner(){
    // three levels, and the second pass never loosened them, so a
    // short result stayed fully tightened. Stripping first makes
    // every call self-correcting.
-   if(cv&&cv.classList)cv.classList.remove('fitTight','fitTighter','fitTightest');
+   if(cv&&cv.classList)cv.classList.remove('fitTight','fitTighter','fitTightestA','fitTightest');
    // v205 (Fix A'): measure the TRUE block extent from rects (slot
    // bottom minus bar top, gaps included). The first draft summed
    // heights and under-measured by ~50px when result images were
@@ -16389,7 +16403,11 @@ function fitResultToPageInner(){
    // inside the 6px tab gap, so no level is spent on it.
    if(h>avail+FIT_DEADBAND_PX&&cv&&cv.classList){cv.classList.add('fitTight');level=1;h=measure();}
    if(h>avail+FIT_DEADBAND_PX&&cv&&cv.classList){cv.classList.add('fitTighter');level=2;h=measure();}
-   if(h>avail+FIT_DEADBAND_PX&&cv&&cv.classList){cv.classList.add('fitTightest');level=3;h=measure();}
+   // quality-cycle-8 (ISSUE-026): L3 split - fitTightestA (level 3)
+   // is the non-params shrink; fitTightest (level 4) is only the
+   // params 2-column step. The single L3 overshot by -92..-111px.
+   if(h>avail+FIT_DEADBAND_PX&&cv&&cv.classList){cv.classList.add('fitTightestA');level=3;h=measure();}
+   if(h>avail+FIT_DEADBAND_PX&&cv&&cv.classList){cv.classList.add('fitTightest');level=4;h=measure();}
    out.level=level;fitLevel=level;
    out.overflowAfter=Math.round(h-avail);
    try{window.__fit=out;}catch(e){}
