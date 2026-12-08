@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v228"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v229"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -4552,6 +4552,20 @@ body.revealGate #gearBtn{visibility:hidden;pointer-events:none}
 .roomBox[data-menu-lines="2"] .roomMenu button{padding-top:8px;padding-bottom:8px}
 .roomBox[data-menu-lines="3"] .roomMenu{gap:4px}
 .roomBox[data-menu-lines="3"] .roomMenu button{padding-top:6px;padding-bottom:6px}
+/* quality-cycle-7 (ISSUE-031): safety net for a 4-line menu line.
+   Never occurs in live play (menu lines are at most 2 rows), but
+   without a "4" rule the 4th button would overflow the box by
+   ~54px. Geometry (same formula as ISSUE-028): @844 4th bottom
+   ~771 < 784, @700 ~631 < 640, @667 ~600 < 607. */
+.roomBox[data-menu-lines="4"] .roomMenu{gap:4px}
+.roomBox[data-menu-lines="4"] .roomMenu button{padding-top:6px;padding-bottom:6px}
+@media (max-height:720px){
+ .roomBox[data-menu-lines="4"] .roomMenu button{padding-top:2px;padding-bottom:2px}
+}
+@media (max-height:690px){
+ .roomBox[data-menu-lines="4"] .roomMenu{gap:2px}
+ .roomBox[data-menu-lines="4"] .roomMenu button{padding-top:2px;padding-bottom:2px}
+}
 @media (max-height:720px){
  .roomBox[data-menu-lines="3"] .roomMenu button{padding-top:4px;padding-bottom:4px}
 }
@@ -16348,7 +16362,26 @@ function fitResultToPageInner(){
    const slot=rect('closetResultSlot');
    if(!slot)return out;
    const bar=rect('closetResultBar');
-   const avail=tabTop-(bar?bar.top:slot.top)-6;
+   // quality-cycle-7 (ISSUE-026 案A): the tab bar is hidden during
+   // a consultation, so tabTop is 0 and avail went negative - all
+   // three fit levels were pinned on every diagnosis even at @844,
+   // where ~200px of space sat empty below the content. Anchor the
+   // allowance on the return bar (fixed at the viewport bottom)
+   // instead, so each height gets only the levels it needs. The
+   // gacha branch below is untouched (its tab bar is visible).
+   const rb=rect('roomReturnBar');
+   // quality-cycle-7 stage 2 (ISSUE-026 案A'): the bar's top is NOT
+   // fixed at the viewport bottom - #closetView's children overflow
+   // it (overflow:visible, no scroll), so when the slot is tall the
+   // bar is pushed below the viewport and rb.top follows the content.
+   // Measured v229: @667/@700 the slot bottom is 735 and the bar
+   // (735-778) is off-screen and unreachable by scrolling, while the
+   // brief's own criterion asked fit to re-apply at @667. Cap the
+   // anchor at the viewport bottom minus the bar's own height, i.e.
+   // the position the bar is MEANT to sit at (the brief's
+   // "(viewport bottom)"). At @844 the cap is a no-op (801 vs 802).
+   const rbBottomCap=rb?Math.min(rb.top,window.innerHeight-rb.height):tabTop;
+   const avail=rbBottomCap-(bar?bar.top:slot.top)-6;
    let h=measure();
    out.overflowBefore=Math.round(h-avail);
    let level=0;
@@ -19229,6 +19262,14 @@ let roomPlayLineMood=null;
 // logged quietly (never shown on screen).
 let roomLinePoseFamily=null;
 let roomLinePoseFamilyChanges=0;
+// quality-cycle-7 (ISSUE-032): the stage name of the column
+// currently playing ('lines' or 'resp'). roomAdvance restores it
+// when the next line starts, so a mid-typing tap on line 2+
+// completes the line instead of skipping it (the contract in the
+// typewriter comment above). Never hard-code 'lines' here: a
+// 'resp' column restored as 'lines' would break the save/restore
+// of response rows (roomMarkActive / roomStartEvent).
+let roomPlayStage='lines';
 function roomApplyLinePose(idx){
  let pose=null;
  if(roomPlayLinePose&&roomPlayLinePose[idx])pose=roomPlayLinePose[idx];
@@ -19247,6 +19288,7 @@ function roomApplyLinePose(idx){
 }
 function roomPlayLines(lines,idx,onEnd,stageName){
  roomLines=lines;roomIdx=idx;roomOnEnd=onEnd;roomStage=stageName||'lines';
+ roomPlayStage=roomStage; // ISSUE-032: keep the column stage for roomAdvance
  // ISSUE-030: 完了コールバックは行の再生が持つ段階 ('lines'/'resp')
  // の時にだけ 'wait' へ戻す。メニュー表示中に最終行が打ち終わる
  // （挨拶の最終行がタイプライター途中でメニューが出る）と、孤児に
@@ -19283,7 +19325,11 @@ function roomAdvance(){
  // interaction 1件を挟んでブリッジへ）。「つづける／やめる」の
  // 二択は出さない。
  if(roomStage==='pause'){roomPlayRoomSE('se-tap');roomPauseTap();return;}
- if(roomStage==='lines'&&roomTyping){roomPlayRoomSE('se-tap');roomFinishTyping();return;}
+ // ISSUE-032: a mid-typing tap completes the line in either
+ // column ('lines' or 'resp'). Before, only 'lines' line 1 did;
+ // line 2+ typed under stage 'wait' and the tap skipped the line,
+ // and a 'resp' line-1 tap was swallowed.
+ if((roomStage==='lines'||roomStage==='resp')&&roomTyping){roomPlayRoomSE('se-tap');roomFinishTyping();return;}
  if(roomStage!=='wait')return;
  roomPlayRoomSE('se-tap');
  roomIdx++;
@@ -19293,6 +19339,9 @@ function roomAdvance(){
   if(f)f();
   return;
  }
+ // ISSUE-032: the next line starts in the column's own stage
+ // (never hard-coded 'lines' - see roomPlayStage above).
+ roomStage=roomPlayStage;
  // ISSUE-030: roomPlayLines と同じガード。メニュー表示中に打ち
  // 終わった行が 'menu' を 'wait' で上書きしない。
  roomTypeLine(roomLines[roomIdx],()=>{if(roomStage==='lines'||roomStage==='resp')roomStage='wait';});
