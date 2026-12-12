@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v243"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v244"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -17563,7 +17563,7 @@ function initExtras(){
  preloadBookFonts(); // quality-cycle-15 (ISSUE-035): 図鑑フォントの先読み（任意の追加改善）
  if(typeof initSound==='function')initSound(); // task001: BGM/SE settings UI + unlock
  document.addEventListener('click',()=>{if(state.sound&&!audioContext){try{audioContext=new (window.AudioContext||window.webkitAudioContext)();}catch{}}},true);
- document.addEventListener('click',e=>{const t=e&&e.target;if(t&&typeof t.closest==='function'&&t.closest('button:not(#roomNotebookPrev):not(#roomNotebookNext),#share,.card,.miniCard'))sfxClick();},true); // mirei-room-se (2026-12-07): 手帳のページ送りボタンは se-page 専用のため全域 se-tap の対象外（roomNotebookShowPage が se-page を鳴らす）
+ document.addEventListener('click',e=>{const t=e&&e.target;if(t&&typeof t.closest==='function'&&t.closest('button:not(#roomNotebookPrev):not(#roomNotebookNext):not(#roomNotebookClose):not(#roomMenuNotebook):not(#roomMenuChat):not(#roomMenuBye):not(.roomChoiceBtn):not(#tabGacha):not(#tabBattle):not(#tabCatalog):not(#tabCloset),#share,.card,.miniCard'))sfxClick();},true); // room-sound (2026-12-12): 部屋の節目ボタンは専用SE／無音のため全域 se-tap の対象外（手帳送り・手帳を開く・話題開始は se-page、選択確定は合成SE、手帳を閉じる・さようならは無音。タブは initRouter 側で se-tap を鳴らすため対象外＝従来のタブ二重鳴りも解消）
  // home-improvements-add 2026-12-07 (訂正メモ3B): the home
  // #oddsLink is gone - the mypage how-to opens the same
  // dialog through #oddsOpenBtn (bound with the other
@@ -18032,7 +18032,7 @@ const seLoading = {}; // name -> Promise
 // pack tear - the one sound the pull makes now) sits a little
 // lower than the other SE: present over the ducked BGM, never
 // forward (user call 2026-12-01: quieter overall).
-const SE_GAIN = { 'se-pouch': 0.7, 'se-flip-n': 1.15, 'se-flip-sr': 1.0, 'se-flip-ssr-hit': 1.0, 'se-ssr-fanfare-v2': 1.0, 'se-count-tick': 0.5, 'se-tap': 0.8, 'se-page': 0.9, 'se-heart': 0.35, 'se-sparkle': 1.1, 'se-herald-sr': 0.6, 'se-herald-ssr': 0.7, 'se-herald-ur': 0.7, 'se-peel-creak': 0.8, 'se-flip-r': 1.0, 'se-new-pop': 0.9, 'se-count-land': 0.9, 'se-complete': 0.9, 'se-settle-soft': 0.9, 'se-flip': 1.15, 'se-lose': 0.9, 'se-turn': 0.5 };
+const SE_GAIN = { 'se-pouch': 0.7, 'se-flip-n': 1.15, 'se-flip-sr': 1.0, 'se-flip-ssr-hit': 1.0, 'se-ssr-fanfare-v2': 1.0, 'se-count-tick': 0.5, 'se-tap': 0.8, 'se-page': 0.9, 'se-heart': 0.35, 'se-sparkle': 1.1, 'se-herald-sr': 0.6, 'se-herald-ssr': 0.7, 'se-herald-ur': 0.7, 'se-peel-creak': 0.8, 'se-flip-r': 1.0, 'se-new-pop': 0.9, 'se-count-land': 0.9, 'se-complete': 0.9, 'se-settle-soft': 0.9, 'se-flip': 1.15, 'se-lose': 0.9, 'se-turn': 0.5, 'room-advance': 0.3, 'room-select': 0.5, 'room-type': 0.08, 'room-readback': 0.65 }; // room-sound (2026-12-12): 部屋の合成SE個別音量（設計書 §3.5。台詞送り0.3・選択0.5、ページ0.9・ハート0.35・振り向き0.5は既存）
 // v142 gains (measured against the pouch, the ceremony's reference
 // voice at RMS -21dB under seVolume): the generated files arrive at
 // RMS -18..-28dB in their active regions. The flip base gets a small
@@ -31281,6 +31281,149 @@ let roomArtKey = null;
 let roomArtFrontB = false;
 let roomArtFadeTimer = null;
 const ROOM_ART_FADE_MS = 450; // v241: 差分切替のクロスフェード（style.css #roomArtB と同値）
+// --- ミレイの部屋の音（2026-12-12、設計書 §3.3-3.5） ---
+// 静かな部屋：音は操作の節目だけ。表情変化（roomShowArt 等の共通口）
+// には音を入れない。節目SE・合成SEはすべて共通口 roomPlayRoomSE /
+// roomPlayRoomSynth を通し、gentle()（quiet／reduced-motion）と
+// state.sound を尊重する。BGM・設定UI・音量既定値は変更しない。
+// 合成SEのパラメータはここに定数化し、実機聴取後に調整できる形にする。
+// gain は sound.js の SE_GAIN（room-advance 0.3／room-select 0.5／
+// room-type 0.08／room-readback 0.65）があればそれを正とし、無ければ
+// 下の fallback を使う。peak は seVol × gain × basePeak。
+const ROOM_SOUND = {
+  heartThrottleMs: 2000,        // ハート：1イベント1回・2秒スロットル
+  menuSuppressAfterTapMs: 150,  // 同じタップで台詞送り→メニュー表示の重ね防止
+  turnRateMin: 0.94, turnRateSpan: 0.12,   // 振り向き rate 揺らぎ 0.94-1.06
+  turnGainMin: 0.9, turnGainSpan: 0.2,     // 振り向き gain 揺らぎ 0.9-1.1（基本は SE_GAIN se-turn 0.5）
+  peakSceneIds: ['N3-2-6', 'N3-3-5'],      // 峰：糸1・糸2の開示最終話（場面完了時に se-complete）
+  peakHushMs: 1800,             // 峰の hush ダッキング（0.12、sound.js setHushDuck）を効かせる長さ
+  advance: { gain: 0.3, basePeak: 0.5, durMs: 40, bandHz: 1600, bandQ: 0.9, pitchJitter: 0.05 },
+  select: { gain: 0.5, basePeak: 0.5, brassHz: 2500, brassDurMs: 70, clothDurMs: 50, clothBandHz: 1400, clothRatio: 0.45 },
+  type: { gain: 0.08, basePeak: 0.5, durMs: 22, bandHz: 1900, bandQ: 1.1, punct: '。、！？…・' },
+  readback: { gain: 0.65, basePeak: 0.34, freqs: [587.33, 880], durMs: 420 }
+};
+let roomLastHeartSEAt = 0;
+let roomLastAdvanceSEAt = 0;
+let roomSuppressMenuSEUntil = 0; // button 経由で既に鳴った／無音指定の表示の抑制期限
+let roomSuppressScenePageOnce = false; // 振り向き・さようなら等、場面開始の se-page を重ねない
+let roomPeakHushTimer = null;
+function roomSoundAllowed() {
+  try { if (typeof gentle === 'function' && gentle()) return false; } catch (e) {}
+  try { if (typeof state !== 'undefined' && state && state.sound === false) return false; } catch (e) {}
+  return true;
+}
+// 共通口（旧 roomPlayRoomSE 相当）。playSE が無い環境（widget 等）では
+// 無音で false を返し、エラーを投げない。
+function roomPlayRoomSE(name, opts) {
+  if (typeof playSE !== 'function') return false;
+  if (!roomSoundAllowed()) return false;
+  try { return !!playSE(name, opts); } catch (e) { return false; }
+}
+function roomPlayHeartSE() {
+  const now = Date.now();
+  if (now - roomLastHeartSEAt < ROOM_SOUND.heartThrottleMs) return false;
+  const ok = roomPlayRoomSE('se-heart'); // gain は SE_GAIN se-heart 0.35
+  if (ok) roomLastHeartSEAt = now;
+  return ok;
+}
+function roomPlayTurnSE() {
+  return roomPlayRoomSE('se-turn', {
+    rate: ROOM_SOUND.turnRateMin + Math.random() * ROOM_SOUND.turnRateSpan,
+    gainMul: ROOM_SOUND.turnGainMin + Math.random() * ROOM_SOUND.turnGainSpan
+  });
+}
+function roomPlayMenuOpenSE() {
+  const now = Date.now();
+  if (now - roomLastAdvanceSEAt < ROOM_SOUND.menuSuppressAfterTapMs) return false;
+  if (now < roomSuppressMenuSEUntil) return false;
+  return roomPlayRoomSE('se-tap');
+}
+function roomPlayPeakSE() {
+  if (!roomSoundAllowed()) return false;
+  const ok = roomPlayRoomSE('se-complete');
+  if (typeof setHushDuck === 'function') {
+    try {
+      setHushDuck(true); // hush 0.12（既存機構）
+      if (roomPeakHushTimer) clearTimeout(roomPeakHushTimer);
+      roomPeakHushTimer = setTimeout(() => {
+        roomPeakHushTimer = null;
+        try { setHushDuck(false); } catch (e) {}
+      }, ROOM_SOUND.peakHushMs);
+    } catch (e) {}
+  }
+  return ok;
+}
+// 合成SE（extras.js tone()／sfxTear() のノイズ＋バンドパス前例の拡張）。
+// 既存の AudioContext 上でのみ鳴らす（解錠・新規生成はしない）。
+function roomSoundCtx() {
+  try { if (typeof audioContext !== 'undefined' && audioContext) return audioContext; } catch (e) {}
+  try { if (typeof getCtx === 'function') return getCtx(false); } catch (e) {}
+  return null;
+}
+function roomSynthPeak(kind) {
+  const c = ROOM_SOUND[kind];
+  let gain = c.gain;
+  try {
+    if (typeof SE_GAIN !== 'undefined' && SE_GAIN && typeof SE_GAIN['room-' + kind] === 'number')
+      gain = SE_GAIN['room-' + kind];
+  } catch (e) {}
+  let seVol = 0.8;
+  try {
+    if (typeof state !== 'undefined' && state && typeof state.seVol === 'number') seVol = state.seVol;
+  } catch (e) {}
+  return seVol * gain * c.basePeak;
+}
+function roomSynthNoise(ctx, durMs, bandHz, bandQ, peak, pitchJitter) {
+  const dur = durMs / 1000;
+  const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const src = ctx.createBufferSource(); src.buffer = buf;
+  if (pitchJitter && src.playbackRate)
+    src.playbackRate.value = 1 + (Math.random() * 2 - 1) * pitchJitter;
+  const f = ctx.createBiquadFilter();
+  f.type = 'bandpass'; f.Q.value = bandQ; f.frequency.value = bandHz;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(peak, ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
+  src.connect(f); f.connect(g); g.connect(ctx.destination);
+  src.start();
+}
+function roomSynthTone(ctx, freq, durMs, type, peak, delayMs) {
+  const t0 = ctx.currentTime + (delayMs || 0) / 1000;
+  const dur = durMs / 1000;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(peak, t0);
+  g.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t0); o.stop(t0 + dur + 0.02);
+}
+// kind: 'advance'（台詞送り）／'select'（選択確定）／'type'（タイプライター）／
+// 'readback'（言い当て：se-heart より一段上の小さな和音）
+function roomPlayRoomSynth(kind) {
+  if (!roomSoundAllowed()) return false;
+  const ctx = roomSoundCtx();
+  if (!ctx || ctx.state !== 'running') return false;
+  try {
+    const c = ROOM_SOUND[kind], peak = roomSynthPeak(kind);
+    if (kind === 'advance') {
+      roomSynthNoise(ctx, c.durMs, c.bandHz, c.bandQ, peak, c.pitchJitter);
+      roomLastAdvanceSEAt = Date.now();
+    } else if (kind === 'select') {
+      // 真鍮の小さなクリック＋布擦れ。罠選択肢でも音は変えない。
+      roomSynthTone(ctx, c.brassHz, c.brassDurMs, 'square', peak, 0);
+      roomSynthNoise(ctx, c.clothDurMs, c.clothBandHz, 0.9, peak * c.clothRatio, 0.05);
+    } else if (kind === 'type') {
+      roomSynthNoise(ctx, c.durMs, c.bandHz, c.bandQ, peak, 0.05);
+    } else if (kind === 'readback') {
+      c.freqs.forEach((fr, i) => roomSynthTone(ctx, fr, c.durMs, i ? 'sine' : 'triangle', peak, i * 60));
+      roomSynthNoise(ctx, 60, 1500, 0.9, peak * 0.3, 0.05);
+    } else return false;
+    return true;
+  } catch (e) { return false; }
+}
 let roomPlay = null;
 let roomTierUpPending = false; // ティア上昇検知（tierup スロット用）
 
@@ -31351,6 +31494,7 @@ function roomRenderTierMotif() {
 function roomHearts(n, blue) {
   const wrap = roomEl('roomHearts');
   if (!wrap || !n) return;
+  roomPlayHeartSE(); // ハート浮遊：1イベント1回・2秒スロットル
   for (let i = 0; i < Math.min(Math.abs(n), 3); i++) {
     const h = document.createElement('span');
     h.className = 'roomHeart' + (blue ? ' blue' : '');
@@ -31471,8 +31615,17 @@ function roomTypeLine(text) {
   let i = 0;
   el.textContent = '';
   roomPlay.timer = setInterval(() => {
+    const prev = i;
     i += 2;
     el.textContent = text.slice(0, i);
+    // タイプライター音は行頭と句読点のみ（極小の紙擦れ）。
+    // quiet 時は上の分岐でタイプライター自体が無効＝自動で無音。
+    const fresh = text.slice(prev, i);
+    // 連続する句読点（……等）は1回だけ。直前が句読点なら重ねない。
+    const prevCh = prev > 0 ? text[prev - 1] : '';
+    if (prev === 0 || ([...fresh].some((ch) => ROOM_SOUND.type.punct.includes(ch)) &&
+        !ROOM_SOUND.type.punct.includes(prevCh)))
+      roomPlayRoomSynth('type');
     if (i >= text.length) roomStopTyping();
   }, 24);
 }
@@ -31493,9 +31646,11 @@ function roomShowChoices(opts, handler) {
   opts.forEach((o, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
+    btn.className = 'roomChoiceBtn'; // 全域 se-tap の対象外（選択確定の合成SEだけ鳴らす）
     btn.textContent = o.t;
     btn.onclick = (ev) => {
       if (ev) ev.stopPropagation();
+      roomPlayRoomSynth('select');
       roomHideChoices();
       handler(i);
     };
@@ -31545,6 +31700,7 @@ function roomAdvanceLine() {
 function roomAdvance() {
   if (roomStage === 'off') { roomStartVisit(true); return; }
   if (roomStage !== 'lines' || !roomPlay) return;
+  roomPlayRoomSynth('advance'); // 台詞送り（舞台タップ経路のみ。button 経由は全域リスナー）
   if (roomPlay.typing) {
     roomStopTyping();
     const el = roomEl('roomLines');
@@ -31559,10 +31715,19 @@ function roomPlayScene(id, onDone) {
   let pb;
   try {
     pb = E.createPlayback(roomAllScenes(), roomState, roomCtx, id, roomArtKey);
-  } catch (e) { if (onDone) onDone(); return; }
+  } catch (e) { roomSuppressScenePageOnce = false; if (onDone) onDone(); return; }
+  // 話題・場面の切り替え：場面開始で se-page 1回。振り向き直後の
+  // 第一場面と、さようならの締め場面では重ねない／鳴らさない。
+  if (roomSuppressScenePageOnce) roomSuppressScenePageOnce = false;
+  else roomPlayRoomSE('se-page');
   const step = () => {
     const seg = pb.current();
-    if (!seg || pb.finished()) { roomSave(); if (onDone) onDone(); return; }
+    if (!seg || pb.finished()) {
+      roomSave();
+      // 峰（開示最終話）：場面完了時に se-complete＋hush ダッキング
+      if (ROOM_SOUND.peakSceneIds.includes(id)) roomPlayPeakSE();
+      if (onDone) onDone(); return;
+    }
     const before = roomState.affinity || 0;
     roomPlaySegments([seg], () => {
       try { pb.advance(); } catch (e) {}
@@ -31601,6 +31766,7 @@ function roomTryReadback(slot, onDone) {
   const home = roomEl('roomHome');
   if (home) { home.dataset.readback = rb.id; home.dataset.readbackSlot = slot; }
   roomSave();
+  roomPlayRoomSynth('readback'); // 言い当て発火：se-heart より一段上
   roomPlaySegments([seg], done);
   return true;
 }
@@ -31623,7 +31789,9 @@ function roomShowMenu(line) {
   if (box) box.hidden = false;
   roomNotebookEnsureMenuButton();
   const menu = roomEl('roomMenu');
+  const menuWasHidden = !!menu && (menu.hidden || roomStage !== 'menu');
   if (menu) menu.hidden = false;
+  if (menuWasHidden) roomPlayMenuOpenSE(); // メニュー表示：開く時だけ se-tap
   const el = roomEl('roomLines');
   if (el) el.textContent = line || '……どうするの';
   const hint = roomEl('roomOffHint');
@@ -31643,6 +31811,14 @@ function roomStartVisit(countVisit) {
   roomVisit = { affinityAtStart: roomState.affinity || 0, topics: 0, acted: false };
   roomSyncPlayerName();
   roomSave();
+  // 振り向き（背中→正面）：off 状態・背中の絵・初回導入の時だけ se-turn。
+  // 「さようなら」で背を向ける経路（roomMenuBye／roomPowerOff）は無音。
+  const turning = roomStage === 'off' || !roomState.introDone ||
+    (typeof roomArtKey === 'string' && /back/.test(roomArtKey));
+  if (turning) {
+    roomPlayTurnSE();
+    roomSuppressScenePageOnce = true; // 第一場面の se-page を振り向きに重ねない
+  }
   if (!roomState.introDone) {
     const queue = E.INTRO_ORDER.filter((id) => !roomState.done[id]);
     const next = () => {
@@ -31706,6 +31882,7 @@ function roomMenuBye() {
     { topics: roomVisit ? roomVisit.topics : 0 });
   const home = roomEl('roomHome');
   if (home) home.dataset.hook = hook ? hook.id : 'N1-4';
+  roomSuppressScenePageOnce = true; // さようならは無音（締め場面の se-page も鳴らさない）
   if (hook) {
     roomPlaySegments([{ sceneId: hook.id, phase: 'closing',
       lines: (hook.lines || []).map((t) => ({ text: t, art: E.DEFAULT_ART.closing })),
@@ -32051,7 +32228,11 @@ function roomNotebookRender() {
 }
 function roomNotebookShowPage(n) {
   const total = roomNotebookPageCount();
-  roomNotebookPage = total === 0 ? 0 : Math.min(Math.max(0, n), total - 1);
+  const target = total === 0 ? 0 : Math.min(Math.max(0, n), total - 1);
+  // 手帳ページ送り：実際にページが変わる時だけ se-page。
+  // 送りボタンは全域 se-tap の対象外（extras.js）のため二重鳴りしない。
+  if (target !== roomNotebookPage) roomPlayRoomSE('se-page');
+  roomNotebookPage = target;
   roomNotebookRender();
 }
 
@@ -32099,12 +32280,16 @@ function roomNotebookOpen() {
   if (box) box.hidden = true;
   if (E) roomShowArt(E.DEFAULT_ART.notebook);
   ov.hidden = false;
-  roomNotebookShowPage(0);
+  roomNotebookPage = 0;
+  roomNotebookShowPage(0); // 開いた直後の0ページ目では送り音を鳴らさない
+  roomPlayRoomSE('se-page'); // 手帳を開く
+
   roomStage = 'notebook';
   roomSetDataset();
 }
 function roomNotebookClose() {
   roomNotebookHideOverlay();
+  roomSuppressMenuSEUntil = Date.now() + 250; // 手帳を閉じるのは無音（復帰メニューも鳴らさない）
   roomShowMenu();
 }
 function roomNotebookHideOverlay() {
@@ -32190,6 +32375,7 @@ function roomShowRoomHome() {
   try { navState = { view: 'closet', sub: null }; } catch (e) {}
 }
 function roomReturnToMenu() {
+  roomSuppressMenuSEUntil = Date.now() + 250; // button 経由（全域 se-tap 済み）に重ねない
   roomShowRoomHome();
   if (!roomState) roomState = roomLoad();
   if (!roomVisit) roomVisit = { affinityAtStart: roomState.affinity || 0, topics: 0, acted: false };
