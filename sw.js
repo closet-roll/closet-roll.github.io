@@ -23,7 +23,7 @@
 // こと（CHANGES-v83.md 参照）。更新し忘れると写真キャッシュが
 // 前版のまま残る。
 // ============================================================
-const SW_VERSION = 'v262';
+const SW_VERSION = 'v263';
 const HTML_CACHE = 'cr-html-' + SW_VERSION;
 const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
 // v249: 素材キャッシュは版ごとに消さない。従来は SW_VERSION を上げる
@@ -31,7 +31,7 @@ const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
 // なり、実機で入室直後の空白・切替の引っかかりを招いていた。
 // ASSET_VERSION は「同名素材の中身を差し替えた時だけ」上げること。
 // 上げなければ、HTML の版が進んでも素材キャッシュは残る。
-const ASSET_VERSION = 'v259';
+const ASSET_VERSION = 'v263';
 const ASSET_CACHE = 'cr-assets-' + ASSET_VERSION;
 const KNOWN_CACHES = [HTML_CACHE, PHOTO_CACHE, ASSET_CACHE];
 
