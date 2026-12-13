@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v257"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v258"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -18330,6 +18330,7 @@ function soundStatus() {
  * 2026-12-13 v256 いのり台本統合版を組み込み（build/inori-integrate-v256.py）。
  *   旧見出し359件を対応表で照合して差し替え、追加36件を新規場面化。
  *   多段選択肢・条件分岐は追い場面 IN-<採用ID>-<n> として連鎖。
+ * v258 いのり統合版の追補（2026-12-13）: 追加36件の発生条件とバリアント行の出し分け、導入ポーズの前倒し。
  */
 const ROOM_RENEWAL_SCENES = [
  {
@@ -18360,7 +18361,10 @@ const ROOM_RENEWAL_SCENES = [
     "att": {
      "person": -1
     },
-    "next": "N1-1-1-B"
+    "next": "N1-1-1-B",
+    "lineFace": {
+     "0": "normal"
+    }
    },
    {
     "t": "服のこと、教わりに来ました",
@@ -18377,7 +18381,10 @@ const ROOM_RENEWAL_SCENES = [
     "att": {
      "person": -1
     },
-    "next": "N1-1-1-B"
+    "next": "N1-1-1-B",
+    "lineFace": {
+     "0": "akire"
+    }
    },
    {
     "t": "通りかかっただけです",
@@ -18391,10 +18398,17 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "N1-1-1-B"
+    "next": "N1-1-1-B",
+    "lineFace": {
+     "0": "sharp"
+    }
    }
   ],
-  "once": true
+  "once": true,
+  "lineFace": {
+   "0": "p1-back",
+   "1": "turn-normal"
+  }
  },
  {
   "id": "N1-1-1-B",
@@ -18403,7 +18417,7 @@ const ROOM_RENEWAL_SCENES = [
   "title": "入口 — 服に目が留まる（続き）",
   "kind": "intro",
   "followup": true,
-  "pose": "P1",
+  "pose": "P3",
   "lines": [
    "あ、お客さん。ちょっと。",
    "そのシャツ、襟の裏、見せてもらっていい？",
@@ -18455,7 +18469,8 @@ const ROOM_RENEWAL_SCENES = [
     "next": "IN-01-2"
    }
   ],
-  "note": " [v256 いのり統合版 01「お客さん、ちょっと」で差し替え]"
+  "note": " [v256 いのり統合版 01「お客さん、ちょっと」で差し替え]",
+  "face": "normal"
  },
  {
   "id": "N1-1-2",
@@ -18484,7 +18499,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-02-1"
+    "next": "IN-02-1",
+    "lineFace": {
+     "0": "E9"
+    }
    },
    {
     "t": "どのくらい持ってればいいですか？",
@@ -18502,7 +18520,10 @@ const ROOM_RENEWAL_SCENES = [
      "approach": 1,
      "person": 1
     },
-    "next": "IN-02-1"
+    "next": "IN-02-1",
+    "lineFace": {
+     "0": "E9"
+    }
    },
    {
     "t": "今、手を離したらどうなります？",
@@ -18519,10 +18540,19 @@ const ROOM_RENEWAL_SCENES = [
      "approach": -1,
      "person": -1
     },
-    "next": "IN-02-1"
+    "next": "IN-02-1",
+    "lineFace": {
+     "0": "E9"
+    }
    }
   ],
-  "once": true
+  "once": true,
+  "lineFace": {
+   "0": "p12-profile-shelf",
+   "1": "p12-profile-shelf",
+   "2": "normal",
+   "3": "E9"
+  }
  },
  {
   "id": "N1-1-3",
@@ -18557,7 +18587,10 @@ const ROOM_RENEWAL_SCENES = [
      "person": -1
     },
     "kind": "reason",
-    "next": "N1-1-3-B"
+    "next": "N1-1-3-B",
+    "setf": [
+     "intro_reason_cheap"
+    ]
    },
    {
     "t": "祖母が好きだった色で",
@@ -18573,7 +18606,10 @@ const ROOM_RENEWAL_SCENES = [
      "intuition": 0
     },
     "kind": "reason",
-    "next": "N1-1-3-B"
+    "next": "N1-1-3-B",
+    "setf": [
+     "intro_reason_grandma"
+    ]
    },
    {
     "t": "特に理由はないです",
@@ -18588,7 +18624,10 @@ const ROOM_RENEWAL_SCENES = [
      "intuition": 0
     },
     "kind": "reason",
-    "next": "N1-1-3-B"
+    "next": "N1-1-3-B",
+    "setf": [
+     "intro_reason_none"
+    ]
    },
    {
     "t": "はい。待ち合わせで見つけてもらいたくて",
@@ -18603,7 +18642,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "N1-1-3-B"
+    "next": "N1-1-3-B",
+    "setf": [
+     "intro_reason_meet"
+    ]
    }
   ],
   "once": true
@@ -18723,11 +18765,37 @@ const ROOM_RENEWAL_SCENES = [
   "kind": "greeting",
   "pose": "P6",
   "face": "normal",
-  "lines": [
-   "いらっしゃいま……あんたか。そこ、足元。まだ裾に印つけてるから、またいで。"
-  ],
+  "lines": [],
   "note": "真顔（E1）→normal（序盤の切り捨て温度） [v256 いのり統合版 G01「通常の第一声」で差し替え]",
-  "opts": []
+  "opts": [],
+  "lineVariants": [
+   {
+    "lines": [
+     "いらっしゃいま……あんたか。そこ、足元。まだ裾に印つけてるから、またいで。"
+    ]
+   },
+   {
+    "lines": [
+     "五分早い。ちょうどいい、時計、五分進んでるから。"
+    ]
+   },
+   {
+    "lines": [
+     "そこの伝票、風で飛ぶから押さえといて。……手、離していいよ。そっちに文鎮あるから。ふふっ、ずっとそうしてる気だった？"
+    ]
+   },
+   {
+    "lines": [
+     "あ、ごめん。ちょっと待っ……よし、通った。針に糸通す時に限って、よく人が来るのよ。"
+    ]
+   },
+   {
+    "minDone": 10,
+    "lines": [
+     "手、空いてる？　……って聞くと、あんた、もう鞄置いてるよね。今日はほんとに見るだけ。"
+    ]
+   }
+  ]
  },
  {
   "id": "N1-2-1-warm",
@@ -18737,12 +18805,45 @@ const ROOM_RENEWAL_SCENES = [
   "kind": "greeting",
   "pose": "P6",
   "face": "E9",
-  "lines": [
-   "あ、いた。……ごめん。あたし今、あんたがいるつもりで、奥からけっこう喋ってた。",
-   "⑦ おかえり。……今日、言う方、一回も迷わなかった。"
-  ],
+  "lines": [],
   "note": "訪問回数が重なると同じ枠で少しだけ丸くなる温度カーブの見本。真顔（E1）→E9（中盤以降の日常の既定） [v256 いのり統合版 G25「通常の第一声・親しくなってから」で差し替え]",
-  "opts": []
+  "opts": [],
+  "lineVariants": [
+   {
+    "lines": [
+     "あ、いた。……ごめん。あたし今、あんたがいるつもりで、奥からけっこう喋ってた。"
+    ]
+   },
+   {
+    "lines": [
+     "そのまま聞いて。今日のあたし、朝から一回も針、落としてな……（小さな金属音）……今の、なし。"
+    ]
+   },
+   {
+    "lines": [
+     "……ううん。今日は、顔見てから挨拶しようと思って。こんにちは。"
+    ]
+   },
+   {
+    "lines": [
+     "あんた、今日、お腹空いてる？　……空いてなくても、あたしが今から食べるのに、ちょっと付き合って。"
+    ]
+   },
+   {
+    "lines": [
+     "……ああ、よかった。今日、これ、誰に言おうかと思ってた。見て。五百円玉、三枚とも、あたしの生まれた年。"
+    ]
+   },
+   {
+    "cond": [
+     "r12_okaeri"
+    ],
+    "once": true,
+    "lines": [
+     "おかえり。……今日、言う方、一回も迷わなかった。"
+    ]
+   }
+  ]
  },
  {
   "id": "N1-2-2a",
@@ -18927,11 +19028,29 @@ const ROOM_RENEWAL_SCENES = [
   "title": "振り向き（入室の儀式）",
   "kind": "greeting",
   "pose": "P2",
-  "lines": [
-   "（はさみの音が二度。最後の一センチを切り終え、ようやく顔を上げる）お待たせ。"
-  ],
+  "lines": [],
   "note": "背中→振り向き。顔固定ポーズのため真顔（E1）の指定は落とした [v256 いのり統合版 G08「振り向くまで」で差し替え]",
-  "opts": []
+  "opts": [],
+  "lineVariants": [
+   {
+    "lines": [
+     "お待たせ。"
+    ]
+   },
+   {
+    "cond": [
+     "r12_okaeri"
+    ],
+    "lines": [
+     "……よし。今日はあんたから。"
+    ]
+   },
+   {
+    "lines": [
+     "……よし。今日はあんたから。"
+    ]
+   }
+  ]
  },
  {
   "id": "N1-2-4",
@@ -19424,9 +19543,7 @@ const ROOM_RENEWAL_SCENES = [
   "pose": "P6",
   "face": "normal",
   "lines": [
-   "（序盤）帰り、戸、最後まで引いて。……もうちょい。うん。ありがと。",
-   "……うん。やっぱり戸が要るわ。帰っていいよ。",
-   "（後半）気をつけて。"
+   "……うん。やっぱり戸が要るわ。帰っていいよ。"
   ],
   "note": "真顔→少しだけ微笑（E1→E9）の遷移。引きは2種のどちらか1つを残す（両方は置かない） [v256 いのり統合版 E01「次への引き」で差し替え]",
   "opts": [
@@ -19453,6 +19570,46 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     }
+   }
+  ],
+  "lineVariants": [
+   {
+    "maxDone": 14,
+    "lines": [
+     "帰り、戸、最後まで引いて。……もうちょい。うん。ありがと。"
+    ]
+   },
+   {
+    "maxDone": 14,
+    "lines": [
+     "次は、自分でいちばん気に入ってるの着てきて。理由は今から考えなくていいよ。聞くかどうか、あたしも分かんないし。"
+    ]
+   },
+   {
+    "minDone": 15,
+    "maxDone": 39,
+    "lines": [
+     "じゃ、またね。……あ、早い早い。鞄、開いたまま。あんた、あたしが「またね」って言うと同時に立つよね。"
+    ]
+   },
+   {
+    "minDone": 15,
+    "maxDone": 39,
+    "lines": [
+     "あんたさ、帰る時、必ず一回、机の上見てくよね。……今日はあたしも見た。忘れ物、たぶんないよ。"
+    ]
+   },
+   {
+    "minDone": 40,
+    "lines": [
+     "じゃ、また。……あ、待って。今あたし、この話、戸が閉まってから絶対いい返し思いつくやつだ。十秒ちょうだい。"
+    ]
+   },
+   {
+    "minDone": 40,
+    "lines": [
+     "気をつけて。"
+    ]
    }
   ]
  },
@@ -21649,7 +21806,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "att": {
      "person": -1
-    }
+    },
+    "setf": [
+     "r03_answer_gold"
+    ]
    },
    {
     "t": "青い方です",
@@ -21662,7 +21822,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r03_answer_blue"
+    ]
    },
    {
     "t": "顔です",
@@ -21679,7 +21842,10 @@ const ROOM_RENEWAL_SCENES = [
     "att": {
      "person": 1
     },
-    "next": "D3-S12-B"
+    "next": "D3-S12-B",
+    "setf": [
+     "r03_answer_face"
+    ]
    },
    {
     "t": "……ごめんなさい。相談、飛びました",
@@ -22238,7 +22404,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "att": {
      "person": 1
-    }
+    },
+    "setf": [
+     "d01_answer_ogura"
+    ]
    },
    {
     "t": "甘いの苦手で。お煎餅ならいくらでも",
@@ -22254,7 +22423,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "att": {
      "approach": -1
-    }
+    },
+    "setf": [
+     "d01_answer_senbei"
+    ]
    },
    {
     "t": "今日はお茶だけ、いただけますか",
@@ -22267,7 +22439,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d01_answer_tea"
+    ]
    }
   ]
  },
@@ -25121,19 +25296,111 @@ const ROOM_RENEWAL_SCENES = [
   "kind": "event",
   "followup": true,
   "pose": "P8",
-  "lines": [
-   "『値段を聞いて二度見した。初対面でさっそく、お店がまだあるか聞いてしまった。』",
-   "『気づくまで三日。机に小さい傷が二つ。』",
-   "『まだ怒ってるって、言ってくれた。』",
-   "『あの人が来る前に、上着を二回替える日がある。』",
-   "『続きは次の頁。』"
-  ],
+  "lines": [],
   "linePose": {
    "3": "P6"
   },
   "note": "どの選択肢でも、ここへ合流する。彼女は閉じた手帳に手を置いたまま、少しだけ間を取る。例の呼び方の前後には間（ウェイト）を置く。彼女は、その言い方に自分で気づいたように、一瞬だけ目を伏せる（P8 顔固定のため表情指定は付けず、間と所作で運ぶ）。彼女は手帳を棚に戻し、向き直る。最終行のみ正面ポーズ P6＋E9 へ切り替える。場面の締め。次回以降、手帳を開く場面でプレイヤーのページが増えることは、もうない [v256 いのり統合版 FIN「最後の一頁」で差し替え]",
   "opts": [],
-  "next": "IN-FIN-3"
+  "next": "IN-FIN-3",
+  "condLineGroups": [
+   {
+    "cond": [
+     "intro_reason_cheap"
+    ],
+    "at": "end",
+    "lines": [
+     "『値段を聞いて二度見した。初対面でさっそく、お店がまだあるか聞いてしまった。』"
+    ]
+   },
+   {
+    "cond": [
+     "intro_reason_grandma"
+    ],
+    "at": "end",
+    "lines": [
+     "『おばあさんの好きな色。次は、本人の好きな色も聞く。』"
+    ]
+   },
+   {
+    "cond": [
+     "intro_reason_none"
+    ],
+    "at": "end",
+    "lines": [
+     "『特にない、とのこと。隣の色を変えてまで理由を作らせようとした。』"
+    ]
+   },
+   {
+    "cond": [
+     "intro_reason_meet"
+    ],
+    "at": "end",
+    "lines": [
+     "『見つけてもらうため。正解。先に答えを言ったので半点。』"
+    ]
+   },
+   {
+    "cond": [
+     "inori_07_seen",
+     "button_metal"
+    ],
+    "at": "end",
+    "lines": [
+     "『気づくまで三日。机に小さい傷が二つ。』"
+    ]
+   },
+   {
+    "cond": [
+     "inori_07_seen",
+     "button_shell"
+    ],
+    "at": "end",
+    "lines": [
+     "『気づくまで三日。残りの一枚は、缶に入れると紛れるので別に。』"
+    ]
+   },
+   {
+    "cond": [
+     "inori_07_seen",
+     "button_wood"
+    ],
+    "at": "end",
+    "lines": [
+     "『気づくまで三日。四個削った。三個は薄くしすぎた。』"
+    ]
+   },
+   {
+    "cond": [
+     "inori_11_angry"
+    ],
+    "at": "end",
+    "lines": [
+     "『まだ怒ってるって、言ってくれた。』"
+    ]
+   },
+   {
+    "cond": [
+     "inori_11_ask"
+    ],
+    "at": "end",
+    "lines": [
+     "『両手をしまったら、ちゃんと最後まで聞けた。』"
+    ]
+   },
+   {
+    "cond": [
+     "dp_s08_done"
+    ],
+    "at": "end",
+    "lines": [
+     "『あの人が来る前に、上着を二回替える日がある。』"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "『続きは次の頁。』"
+  ]
  },
  {
   "id": "GH-BROOCH",
@@ -26131,7 +26398,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "EV-S01-C"
+    "next": "EV-S01-C",
+    "setf": [
+     "button_metal"
+    ]
    },
    {
     "t": "貝を握る",
@@ -26145,7 +26415,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "EV-S01-C"
+    "next": "EV-S01-C",
+    "setf": [
+     "button_shell"
+    ]
    },
    {
     "t": "木を握る",
@@ -26159,7 +26432,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "EV-S01-C"
+    "next": "EV-S01-C",
+    "setf": [
+     "button_wood"
+    ]
    }
   ]
  },
@@ -28953,12 +29229,56 @@ const ROOM_RENEWAL_SCENES = [
   "kind": "notebook",
   "pose": "P6",
   "face": "E9",
-  "lines": [
-   "『「隠したい」に線を引く。「見つけてほしい」。一人目、あたし。』"
-  ],
+  "lines": [],
   "opts": [],
   "note": "書く瞬間[ポーズ：正面P6][表情：真顔E1]→E9。地の文：（見習いが帰った後。最初の言葉にだけ、線を引いて書き足す）。手帳文「「隠したい」に線を引く。「見つけてほしい」。一人目、あたし。」 [v256 いのり統合版 Z06「隠す、を消す」で差し替え]",
-  "once": true
+  "once": true,
+  "condLineGroups": [
+   {
+    "cond": [
+     "q16_answer_reverse"
+    ],
+    "lines": [
+     "『「隠したい」に線を引く。「見つけてほしい」。一人目、あたし。』"
+    ]
+   },
+   {
+    "cond": [
+     "q16_answer_only"
+    ],
+    "lines": [
+     "『今日見つけた柄のことは、誰にも教えない。ここにも描かない。』"
+    ]
+   },
+   {
+    "cond": [
+     "q16_answer_here"
+    ],
+    "lines": [
+     "『隙間はこれくらい。』"
+    ]
+   }
+  ],
+  "memoVariants": [
+   {
+    "cond": [
+     "q16_answer_reverse"
+    ],
+    "text": "「隠したい」に線を引く。「見つけてほしい」。一人目、あたし。"
+   },
+   {
+    "cond": [
+     "q16_answer_only"
+    ],
+    "text": "今日見つけた柄のことは、誰にも教えない。ここにも描かない。"
+   },
+   {
+    "cond": [
+     "q16_answer_here"
+    ],
+    "text": "隙間はこれくらい。"
+   }
+  ]
  },
  {
   "id": "TP-2-03",
@@ -28986,12 +29306,57 @@ const ROOM_RENEWAL_SCENES = [
   "face": "E9",
   "lines": [
    "『休みの日は昼まで寝てる。』",
-   "『あたしが。』",
-   "『あの人が言ったのは「一歩も出なかった」。何時に起きたかまでは聞いてない。』"
+   "『あたしが。』"
   ],
   "opts": [],
   "note": "書く瞬間[ポーズ：正面P6][表情：真顔E1]→E9。地の文：（片耳のイヤリングの話の後。描いた一個の横に、離してもう一個描く）。手帳文「休みの日は昼まで寝てる。」 [v256 いのり統合版 Z08「昼まで寝てたのは」で差し替え]",
-  "once": true
+  "once": true,
+  "condLineGroups": [
+   {
+    "cond": [
+     "q09_answer_rain"
+    ],
+    "lines": [
+     "『あの人が言ったのは「一歩も出なかった」。何時に起きたかまでは聞いてない。』"
+    ]
+   },
+   {
+    "cond": [
+     "q09_answer_person"
+    ],
+    "lines": [
+     "『人と会った。』"
+    ]
+   },
+   {
+    "cond": [
+     "q09_answer_radio"
+    ],
+    "lines": [
+     "『ラジオ。今度、何曜日の何時か聞く。お店でも入るかな。』"
+    ]
+   }
+  ],
+  "memoVariants": [
+   {
+    "cond": [
+     "q09_answer_rain"
+    ],
+    "text": "あの人が言ったのは「一歩も出なかった」。何時に起きたかまでは聞いてない。"
+   },
+   {
+    "cond": [
+     "q09_answer_person"
+    ],
+    "text": "人と会った。"
+   },
+   {
+    "cond": [
+     "q09_answer_radio"
+    ],
+    "text": "ラジオ。今度、何曜日の何時か聞く。お店でも入るかな。"
+   }
+  ]
  },
  {
   "id": "TP-2-05",
@@ -29018,12 +29383,71 @@ const ROOM_RENEWAL_SCENES = [
   "pose": "P6",
   "face": "E9",
   "lines": [
-   "『出かけるまで、あと三分あったら。』",
-   "『鍵と財布。ポケットを叩くとこ、あたしがやってみせた。本人のはまだ見てない。』"
+   "『出かけるまで、あと三分あったら。』"
   ],
   "opts": [],
   "note": "書く瞬間[ポーズ：正面P6][表情：真顔E1]→E9。地の文：（帰り際。迷っていた服を、本人がもう一度鏡に合わせる間）。手帳文「出かけるまで、あと三分あったら。」 [v256 いのり統合版 Z10「玄関の三分」で差し替え]",
-  "once": true
+  "once": true,
+  "condLineGroups": [
+   {
+    "cond": [
+     "q11_answer_key"
+    ],
+    "lines": [
+     "『鍵と財布。ポケットを叩くとこ、あたしがやってみせた。本人のはまだ見てない。』"
+    ]
+   },
+   {
+    "cond": [
+     "q11_answer_hidden"
+    ],
+    "lines": [
+     "『見えない所を直す。靴下の小指の話はあたしの方。』"
+    ]
+   },
+   {
+    "cond": [
+     "q11_answer_coat"
+    ],
+    "lines": [
+     "『上着を替える。あたしがそこにいたら絶対に口を出す。玄関を出るまでは黙ってること。』"
+    ]
+   },
+   {
+    "cond": [
+     "q11_answer_early"
+    ],
+    "lines": [
+     "『三分早く出る。……三分余ったら、あたしも今度ここを早く閉めてみよう。』"
+    ]
+   }
+  ],
+  "memoVariants": [
+   {
+    "cond": [
+     "q11_answer_key"
+    ],
+    "text": "鍵と財布。ポケットを叩くとこ、あたしがやってみせた。本人のはまだ見てない。"
+   },
+   {
+    "cond": [
+     "q11_answer_hidden"
+    ],
+    "text": "見えない所を直す。靴下の小指の話はあたしの方。"
+   },
+   {
+    "cond": [
+     "q11_answer_coat"
+    ],
+    "text": "上着を替える。あたしがそこにいたら絶対に口を出す。玄関を出るまでは黙ってること。"
+   },
+   {
+    "cond": [
+     "q11_answer_early"
+    ],
+    "text": "三分早く出る。……三分余ったら、あたしも今度ここを早く閉めてみよう。"
+   }
+  ]
  },
  {
   "id": "TP-2-07",
@@ -29548,7 +29972,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": -1
-    }
+    },
+    "setf": [
+     "q09_answer_rain"
+    ]
    },
    {
     "t": "人と会ってました",
@@ -29562,7 +29989,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 1,
      "intuition": 0
     },
-    "next": "IN-Q09-1"
+    "next": "IN-Q09-1",
+    "setf": [
+     "q09_answer_person"
+    ]
    },
    {
     "t": "ラジオ聞いてました",
@@ -29575,7 +30005,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q09_answer_radio"
+    ]
    },
    {
     "t": "じゃあ、ミレイさんには、いい方とほんとの方、どっちから？",
@@ -29588,7 +30021,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q09_answer_ask"
+    ]
    }
   ],
   "note": "共通差分[ポーズ：正面P6][表情：真顔E1]→E9（中盤以降の日常の既定）。所持・着用・履歴データがある時だけ立てる。表明3件すべてに反応台詞あり。 [v256 いのり統合版 Q09「休み明けの嘘」で差し替え]"
@@ -29669,7 +30105,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q11_answer_key"
+    ]
    },
    {
     "t": "誰にも見えないところ、直します",
@@ -29682,7 +30121,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q11_answer_hidden"
+    ]
    },
    {
     "t": "上着を替えて、たぶん遅刻します",
@@ -29695,7 +30137,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 1,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q11_answer_coat"
+    ]
    },
    {
     "t": "三分早く出ます",
@@ -29708,7 +30153,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q11_answer_early"
+    ]
    }
   ],
   "note": "共通差分[ポーズ：正面P6][表情：真顔E1]→E9（中盤以降の日常の既定）。所持・着用・履歴データがある時だけ立てる。表明3件すべてに反応台詞あり。 [v256 いのり統合版 Q11「玄関の三分」で差し替え]"
@@ -29988,7 +30436,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q16_answer_reverse"
+    ]
    },
    {
     "t": "気づいたの、ミレイさんだけです",
@@ -30002,7 +30453,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q16_answer_only"
+    ]
    },
    {
     "t": "はい。今日は、ここまで",
@@ -30015,7 +30469,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q16_answer_here"
+    ]
    },
    {
     "t": "隠してるんじゃなくて、温めてます",
@@ -30028,7 +30485,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "q16_answer_warm"
+    ]
    }
   ],
   "note": "切れ味改稿（2026-12-13、智生承認）で差し替え。原稿 design/mirei-script-rewrite-batch1-2-sharp-2026-12-13.md。 [v256 いのり統合版 Q16「ちらっと見えた」で差し替え]"
@@ -30506,8 +30966,7 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    },
-    "next": "IN-D05-1"
+    }
    },
    {
     "t": "半分、食べます？",
@@ -30523,11 +30982,87 @@ const ROOM_RENEWAL_SCENES = [
     "att": {
      "approach": 1,
      "person": 1
-    },
-    "next": "IN-D05-1"
+    }
    }
   ],
-  "note": "切れ味改稿（2026-12-13、智生承認）で差し替え。原稿 design/mirei-script-rewrite-batch1-2-sharp-2026-12-13.md。 [v256 いのり統合版 D05「あんたの方」で差し替え]"
+  "note": "切れ味改稿（2026-12-13、智生承認）で差し替え。原稿 design/mirei-script-rewrite-batch1-2-sharp-2026-12-13.md。 [v256 いのり統合版 D05「あんたの方」で差し替え]",
+  "optsCond": [
+   {
+    "cond": [
+     "d01_answer_senbei"
+    ],
+    "opts": [
+     {
+      "t": "ミレイさんもお煎餅食べるんですね",
+      "lines": [
+       "食べないよ。",
+       "……湿気る前に来てね。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "いくらでも、とは言いましたけど",
+      "lines": [
+       "うん。あたしも三袋目くらいでちょっと思った。",
+       "でも三つ買うと、もう三つ付いてきたの。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     }
+    ]
+   },
+   {
+    "cond": [
+     "d01_answer_tea"
+    ],
+    "opts": [
+     {
+      "t": "普通のはないんですか",
+      "lines": [
+       "あたしが普段飲んでるの、右。",
+       "左が一応、お客さん用。ちゃんと薄めてあるよ。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "今日は甘い物も食べたいです",
+      "lines": [
+       "はい。",
+       "……選ぶ？　今、九種類ある。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     }
+    ]
+   }
+  ],
+  "req": [
+   "D4-S08"
+  ],
+  "afterVisits": [
+   {
+    "id": "D4-S08",
+    "gap": 3
+   }
+  ]
  },
  {
   "id": "TP-4-03",
@@ -32131,7 +32666,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 1
     },
-    "next": "DG-S01-B"
+    "next": "DG-S01-B",
+    "setf": [
+     "q23_pattern"
+    ]
    },
    {
     "t": "無地の方",
@@ -32144,7 +32682,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "DG-S01-B"
+    "next": "DG-S01-B",
+    "setf": [
+     "q23_plain"
+    ]
    }
   ]
  },
@@ -32170,7 +32711,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": -1
     },
-    "next": "DG-S01-C"
+    "next": "DG-S01-C",
+    "setf": [
+     "q24_price"
+    ]
    },
    {
     "t": "手触り",
@@ -32184,7 +32728,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": -1,
      "intuition": 1
     },
-    "next": "DG-S01-C"
+    "next": "DG-S01-C",
+    "setf": [
+     "q24_touch"
+    ]
    }
   ],
   "note": " [v256 いのり統合版 Q24「値札の向き」で差し替え]"
@@ -32212,7 +32759,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 1,
      "intuition": 0
     },
-    "next": "DG-S01-D"
+    "next": "DG-S01-D",
+    "setf": [
+     "q25_praise"
+    ]
    },
    {
     "t": "楽な方",
@@ -32225,7 +32775,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": -1,
      "intuition": 0
     },
-    "next": "DG-S01-D"
+    "next": "DG-S01-D",
+    "setf": [
+     "q25_comfort"
+    ]
    }
   ],
   "note": " [v256 いのり統合版 Q25「褒められた数」で差し替え]"
@@ -32252,7 +32805,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "DG-S01-E"
+    "next": "DG-S01-E",
+    "setf": [
+     "q26_new"
+    ]
    },
    {
     "t": "いつもの店",
@@ -32266,7 +32822,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "DG-S01-E"
+    "next": "DG-S01-E",
+    "setf": [
+     "q26_usual"
+    ]
    }
   ],
   "note": " [v256 いのり統合版 Q26「どっちの扉」で差し替え]"
@@ -32279,8 +32838,7 @@ const ROOM_RENEWAL_SCENES = [
   "followup": true,
   "face": "E9",
   "lines": [
-   "最後。明日、楽しみにしてたお出かけ。服、いつ決める？",
-   "（紙を裏返す）……ちょっと今、名前、確認していい？　あたし、誰のこと考えてたんだろう。"
+   "最後。明日、楽しみにしてたお出かけ。服、いつ決める？"
   ],
   "opts": [
    {
@@ -32294,7 +32852,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 1
     },
-    "next": "IN-Q27-1"
+    "next": "IN-Q27-1",
+    "setf": [
+     "q27_morning"
+    ]
    },
    {
     "t": "前の晩。揃えて寝ます",
@@ -32307,7 +32868,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": -1
     },
-    "next": "IN-Q27-1"
+    "next": "IN-Q27-1",
+    "setf": [
+     "q27_night"
+    ]
    }
   ],
   "note": " [v256 いのり統合版 Q27「朝、答えが変わる」で差し替え]"
@@ -33142,9 +33706,10 @@ const ROOM_RENEWAL_SCENES = [
    "あんた、もう少しいられる？　そこの布、端だけ持ってて。"
   ],
   "opts": [],
-  "pose": "P1",
+  "pose": "P3",
   "followup": true,
-  "note": " [v256 いのり統合版 01「お客さん、ちょっと」で差し替え]"
+  "note": " [v256 いのり統合版 01「お客さん、ちょっと」で差し替え]",
+  "face": "surprise"
  },
  {
   "id": "IN-02-1",
@@ -33158,9 +33723,10 @@ const ROOM_RENEWAL_SCENES = [
    "じゃ、そっち座って。手、借りたし。一つくらいなら相談に乗る。"
   ],
   "opts": [],
-  "pose": "p12-profile-shelf",
+  "pose": "P3",
   "followup": true,
-  "note": " [v256 いのり統合版 02「手を離さないで」で差し替え]"
+  "note": " [v256 いのり統合版 02「手を離さないで」で差し替え]",
+  "face": "E9"
  },
  {
   "id": "IN-05-1",
@@ -33331,7 +33897,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 07「三日前」で差し替え]"
+  "note": " [v256 いのり統合版 07「三日前」で差し替え]",
+  "req": [
+   "EV-S01"
+  ],
+  "afterDays": [
+   {
+    "id": "EV-S01",
+    "days": 2
+   }
+  ]
  },
  {
   "id": "IN-07-1",
@@ -33339,13 +33914,39 @@ const ROOM_RENEWAL_SCENES = [
   "ep": 1,
   "title": "三日前",
   "kind": "daily",
-  "lines": [
-   "（金属）これ付けてから、お茶飲むたびに机が鳴るの。ほら。",
-   "缶に二枚あったでしょう。片方はあたし。もう片方、まだ取っといてあるよ。"
-  ],
+  "lines": [],
   "opts": [],
   "followup": true,
-  "note": " [v256 いのり統合版 07「三日前」で差し替え]"
+  "note": " [v256 いのり統合版 07「三日前」で差し替え]",
+  "condLineGroups": [
+   {
+    "cond": [
+     "button_metal"
+    ],
+    "lines": [
+     "これ付けてから、お茶飲むたびに机が鳴るの。ほら。"
+    ]
+   },
+   {
+    "cond": [
+     "button_shell"
+    ],
+    "lines": [
+     "缶に二枚あったでしょう。片方はあたし。もう片方、まだ取っといてあるよ。"
+    ]
+   },
+   {
+    "cond": [
+     "button_wood"
+    ],
+    "lines": [
+     "割烹着のは缶に戻した。これ、似たの探して、真ん中だけ自分で削ったの。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "缶に二枚あったでしょう。片方はあたし。もう片方、まだ取っといてあるよ。"
+  ]
  },
  {
   "id": "IN-08-1",
@@ -33420,7 +34021,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 09「裏を見てもいいですか」で差し替え]"
+  "note": " [v256 いのり統合版 09「裏を見てもいいですか」で差し替え]",
+  "req": [
+   "DP-S02"
+  ],
+  "afterVisits": [
+   {
+    "id": "DP-S02",
+    "gap": 1
+   }
+  ]
  },
  {
   "id": "IN-09-1",
@@ -33501,7 +34111,7 @@ const ROOM_RENEWAL_SCENES = [
     },
     "next": "IN-10-1",
     "setf": [
-     "inori_11_1"
+     "thread_color_red"
     ]
    },
    {
@@ -33517,7 +34127,7 @@ const ROOM_RENEWAL_SCENES = [
     },
     "next": "IN-10-1",
     "setf": [
-     "inori_11_2"
+     "thread_color_navy"
     ]
    },
    {
@@ -33533,12 +34143,14 @@ const ROOM_RENEWAL_SCENES = [
     },
     "next": "IN-10-1",
     "setf": [
-     "inori_11_3"
+     "thread_color_one"
     ]
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 10「赤い糸」で差し替え]"
+  "note": " [v256 いのり統合版 10「赤い糸」で差し替え]",
+  "minDone": 20,
+  "minAffinity": 20
  },
  {
   "id": "IN-10-1",
@@ -33562,7 +34174,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "inori_11_1"
+    ]
    },
    {
     "t": "じゃあ最初から一人で決めてください",
@@ -33575,7 +34190,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "inori_11_2"
+    ]
    },
    {
     "t": "喜んでほしいのも、本当に好きなのも、両方です",
@@ -33588,7 +34206,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "inori_11_3"
+    ]
    }
   ],
   "followup": true,
@@ -33688,7 +34309,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "inori_11_angry"
+    ]
    },
    {
     "t": "もう一回、聞いてください",
@@ -33701,69 +34325,11 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
-   },
-   {
-    "t": "やっぱり赤です",
-    "lines": [
-     "じゃ、赤。……うん、あたしも嬉しい。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
-   },
-   {
-    "t": "やっぱり紺です",
-    "lines": [
-     "うん。じゃ、ちょっとだけ艶のある紺、見てくれる？"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
-   },
-   {
-    "t": "一個だけ。ここです",
-    "lines": [
-     "袖の裏かあ。あたし、てっきり一番上かと。",
-     "……開けてみないと分かんないね、これ。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
-   },
-   {
-    "t": "昨日と変えてもいいですか？",
-    "lines": [
-     "もちろん。今なら、糸一本切れば済むもん。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
-   },
-   {
-    "t": "先にミレイさんの意見を聞きたいです",
-    "lines": [
-     "……赤。",
-     "もう、ずっと指さしたかった。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
+    },
+    "next": "IN-11-5",
+    "setf": [
+     "inori_11_ask"
+    ]
    }
   ],
   "followup": true,
@@ -33868,7 +34434,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D03「十秒で描いて」で差し替え]"
+  "note": " [v256 いのり統合版 D03「十秒で描いて」で差し替え]",
+  "req": [
+   "SY-S05"
+  ],
+  "afterVisits": [
+   {
+    "id": "SY-S05",
+    "gap": 1
+   }
+  ]
  },
  {
   "id": "IN-D03-1",
@@ -33965,7 +34540,12 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D04「いつもの、の人」で差し替え]"
+  "note": " [v256 いのり統合版 D04「いつもの、の人」で差し替え]",
+  "minDone": 15,
+  "weekday": 3,
+  "notSameVisitAs": [
+   "D4-S04"
+  ]
  },
  {
   "id": "IN-D04-1",
@@ -33989,36 +34569,7 @@ const ROOM_RENEWAL_SCENES = [
   "title": "あんたの方",
   "kind": "daily",
   "lines": [],
-  "opts": [
-   {
-    "t": "ミレイさんもお煎餅食べるんですね",
-    "lines": [
-     "食べないよ。",
-     "……湿気る前に来てね。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-D05-2"
-   },
-   {
-    "t": "いくらでも、とは言いましたけど",
-    "lines": [
-     "うん。あたしも三袋目くらいでちょっと思った。",
-     "でも三つ買うと、もう三つ付いてきたの。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-D05-2"
-   }
-  ],
+  "opts": [],
   "pose": "p4-backroom-unpack",
   "followup": true,
   "note": " [v256 いのり統合版 D05「あんたの方」で差し替え]"
@@ -34030,34 +34581,7 @@ const ROOM_RENEWAL_SCENES = [
   "title": "あんたの方",
   "kind": "daily",
   "lines": [],
-  "opts": [
-   {
-    "t": "普通のはないんですか",
-    "lines": [
-     "あたしが普段飲んでるの、右。",
-     "左が一応、お客さん用。ちゃんと薄めてあるよ。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
-   },
-   {
-    "t": "今日は甘い物も食べたいです",
-    "lines": [
-     "はい。",
-     "……選ぶ？　今、九種類ある。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
-   }
-  ],
+  "opts": [],
   "pose": "p4-backroom-unpack",
   "followup": true,
   "note": " [v256 いのり統合版 D05「あんたの方」で差し替え]"
@@ -34114,7 +34638,8 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D06「お似合いですよ」で差し替え]"
+  "note": " [v256 いのり統合版 D06「お似合いですよ」で差し替え]",
+  "minDone": 15
  },
  {
   "id": "IN-D06-1",
@@ -34241,7 +34766,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D07「四時十七分」で差し替え]"
+  "note": " [v256 いのり統合版 D07「四時十七分」で差し替え]",
+  "req": [
+   "EV-S01"
+  ],
+  "afterVisits": [
+   {
+    "id": "EV-S01",
+    "gap": 1
+   }
+  ]
  },
  {
   "id": "IN-D07-1",
@@ -34264,7 +34798,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d07_answer_none"
+    ]
    },
    {
     "t": "会いに来ました",
@@ -34276,7 +34813,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d07_answer_meet"
+    ]
    },
    {
     "t": "何しに来たか忘れました",
@@ -34289,7 +34829,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d07_answer_forgot"
+    ]
    }
   ],
   "followup": true,
@@ -34318,8 +34861,7 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    },
-    "next": "IN-D08-1"
+    }
    },
    {
     "t": "じゃあ、今度は逸らしません",
@@ -34332,7 +34874,8 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "next": "IN-D08-1"
    },
    {
     "t": "片方の目だけ閉じる",
@@ -34345,11 +34888,14 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "next": "IN-D08-1"
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D08「片目ずつなら」で差し替え]"
+  "note": " [v256 いのり統合版 D08「片目ずつなら」で差し替え]",
+  "minDone": 25,
+  "minAffinity": 20
  },
  {
   "id": "IN-D08-1",
@@ -34433,7 +34979,11 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d09_answer_genkan"
+    ],
+    "next": "IN-D09-2"
    },
    {
     "t": "帰ってきたのは、ずっと待ってた方です",
@@ -34446,7 +34996,11 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d09_answer_waiting"
+    ],
+    "next": "IN-D09-2"
    },
    {
     "t": "隣の部屋に一票です",
@@ -34459,7 +35013,11 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d09_answer_neighbor"
+    ],
+    "next": "IN-D09-2"
    },
    {
     "t": "そこ、自分で書いていいですか",
@@ -34477,7 +35035,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D09「先に帰る人」で差し替え]"
+  "note": " [v256 いのり統合版 D09「先に帰る人」で差し替え]",
+  "req": [
+   "N1-2-8"
+  ],
+  "afterVisits": [
+   {
+    "id": "N1-2-8",
+    "gap": 3
+   }
+  ]
  },
  {
   "id": "IN-D09-1",
@@ -34498,7 +35065,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-D09-2"
+    "next": "IN-D09-2",
+    "setf": [
+     "d09_answer_teacher"
+    ]
    },
    {
     "t": "『うちの見習いは、二番があるという話自体を疑っています。』",
@@ -34512,7 +35082,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-D09-2"
+    "next": "IN-D09-2",
+    "setf": [
+     "d09_answer_doubt"
+    ]
    }
   ],
   "followup": true,
@@ -34538,7 +35111,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d09_posted"
+    ]
    },
    {
     "t": "二人の間だけにしませんか",
@@ -34551,7 +35127,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "d09_not_posted"
+    ]
    }
   ],
   "followup": true,
@@ -34562,7 +35141,7 @@ const ROOM_RENEWAL_SCENES = [
   "series": "IN",
   "ep": 1,
   "title": "一人目のお客さん",
-  "kind": "daily",
+  "kind": "event",
   "lines": [
    "割ってないよ。ちょっと実験。",
    "今朝から一回も、鏡、見ないで過ごしてみたの。"
@@ -34612,7 +35191,11 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D10「一人目のお客さん」で差し替え]"
+  "note": " [v256 いのり統合版 D10「一人目のお客さん」で差し替え]",
+  "minDone": 10,
+  "notSameVisitAs": [
+   "D4-S09"
+  ]
  },
  {
   "id": "IN-D10-1",
@@ -34691,13 +35274,7 @@ const ROOM_RENEWAL_SCENES = [
   "ep": 1,
   "title": "続きは店頭で",
   "kind": "daily",
-  "lines": [
-   "しっ。今、読まれてる。",
-   "『……だそうです。ちなみに私も、お母さまと同じく外国だと思っておりましたが……』",
-   "『靴を履いたのに、戻ってきた。いいですねえ。ずいぶん長い玄関だったんでしょうねえ』",
-   "『それでは今日は、二番から』",
-   "『続いては、当店にお越しの、見習いさんからのお便りです』"
-  ],
+  "lines": [],
   "opts": [
    {
     "t": "いつも楽しく拝聴しております",
@@ -34729,7 +35306,110 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D11「続きは店頭で」で差し替え]"
+  "note": " [v256 いのり統合版 D11「続きは店頭で」で差し替え]",
+  "req": [
+   "IN-D09"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-D09",
+    "gap": 1
+   }
+  ],
+  "afterDays": [
+   {
+    "id": "IN-D09",
+    "days": 7,
+    "ifFlag": "d09_posted"
+   }
+  ],
+  "condLineGroups": [
+   {
+    "cond": [
+     "d09_posted"
+    ],
+    "at": "end",
+    "lines": [
+     "しっ。今、読まれてる。",
+     "『……だそうです。ちなみに私も、お母さまと同じく外国だと思っておりましたが……』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_posted",
+     "d09_answer_genkan"
+    ],
+    "at": "end",
+    "lines": [
+     "『靴を履いたのに、戻ってきた。いいですねえ。ずいぶん長い玄関だったんでしょうねえ』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_posted",
+     "d09_answer_waiting"
+    ],
+    "at": "end",
+    "lines": [
+     "『先ほどスタッフ全員で歌詞を読み直しました。今日一番、スタジオが静かになりました』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_posted",
+     "d09_answer_neighbor"
+    ],
+    "at": "end",
+    "lines": [
+     "『見習いさんも隣の部屋派。お母さま、こちらに一票ございますよ』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_posted",
+     "d09_answer_teacher"
+    ],
+    "at": "end",
+    "lines": [
+     "『先生の歌でしか二番をご存じないとのこと。先生、今からご一緒にどうぞ』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_posted",
+     "d09_answer_doubt"
+    ],
+    "at": "end",
+    "lines": [
+     "『追伸に大きな字で「あります」。その通り、ちゃんとございます』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_posted"
+    ],
+    "at": "end",
+    "lines": [
+     "『それでは今日は、二番から』"
+    ]
+   },
+   {
+    "cond": [
+     "d09_not_posted"
+    ],
+    "at": "end",
+    "lines": [
+     "『続いては、当店にお越しの、見習いさんからのお便りです』"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "『続いては、当店にお越しの、見習いさんからのお便りです』"
+  ],
+  "condSkipOpts": [
+   "d09_posted"
+  ],
+  "next": "IN-D11-1"
  },
  {
   "id": "IN-D11-1",
@@ -34786,7 +35466,7 @@ const ROOM_RENEWAL_SCENES = [
   "series": "IN",
   "ep": 1,
   "title": "四時十七分、用事なし",
-  "kind": "daily",
+  "kind": "event",
   "lines": [
    "わっ。",
    "……あぶな。あんた、鼻、無事？"
@@ -34834,7 +35514,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 D12「四時十七分、用事なし」で差し替え]"
+  "note": " [v256 いのり統合版 D12「四時十七分、用事なし」で差し替え]",
+  "req": [
+   "IN-D07"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-D07",
+    "gap": 4
+   }
+  ]
  },
  {
   "id": "IN-D12-1",
@@ -34843,15 +35532,6 @@ const ROOM_RENEWAL_SCENES = [
   "title": "四時十七分、用事なし",
   "kind": "daily",
   "lines": [
-   "こないださ。あんた、用もないのに来たでしょう。",
-   "あれ、あたしもやってみたくて。",
-   "……でもあたし、もうここにいるじゃない。",
-   "一回くらい、あたしの方から言ってみようと思って。",
-   "この前あんた、ここ座って、すごい簡単そうに言ったでしょ。",
-   "……会いに来たって。",
-   "こないだ、あんたが何しに来たか忘れた日。",
-   "あのあと、あたし、用事思い出すまで一緒にその辺歩けばよかったなって。",
-   "……あたしもその時、すっかり忘れてたけど。",
    "だから、角まで迎えに。"
   ],
   "opts": [
@@ -34898,7 +35578,43 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "followup": true,
-  "note": " [v256 いのり統合版 D12「四時十七分、用事なし」で差し替え]"
+  "note": " [v256 いのり統合版 D12「四時十七分、用事なし」で差し替え]",
+  "condLineGroups": [
+   {
+    "cond": [
+     "d07_answer_none"
+    ],
+    "lines": [
+     "こないださ。あんた、用もないのに来たでしょう。",
+     "あれ、あたしもやってみたくて。",
+     "……でもあたし、もうここにいるじゃない。"
+    ]
+   },
+   {
+    "cond": [
+     "d07_answer_meet"
+    ],
+    "lines": [
+     "一回くらい、あたしの方から言ってみようと思って。",
+     "この前あんた、ここ座って、すごい簡単そうに言ったでしょ。",
+     "……会いに来たって。"
+    ]
+   },
+   {
+    "cond": [
+     "d07_answer_forgot"
+    ],
+    "lines": [
+     "こないだ、あんたが何しに来たか忘れた日。",
+     "あのあと、あたし、用事思い出すまで一緒にその辺歩けばよかったなって。",
+     "……あたしもその時、すっかり忘れてたけど。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "こないださ。あんた、用もないのに来たでしょう。",
+   "あれ、あたしもやってみたくて。"
+  ]
  },
  {
   "id": "IN-M01",
@@ -34954,7 +35670,13 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M01「地球に一人、洗濯日和」で差し替え]"
+  "note": " [v256 いのり統合版 M01「地球に一人、洗濯日和」で差し替え]",
+  "req": [
+   "N1-2-5"
+  ],
+  "notSameVisitAs": [
+   "EV-S01"
+  ]
  },
  {
   "id": "IN-M01-1",
@@ -35037,7 +35759,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "m01_answer_knock"
+    ]
    },
    {
     "t": "ガラスに映った自分を見ます",
@@ -35049,7 +35774,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "m01_answer_glass"
+    ]
    },
    {
     "t": "その日は帰ります。明日も灯りがついてたら行きます",
@@ -35062,7 +35790,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "m01_answer_tomorrow"
+    ]
    }
   ],
   "followup": true,
@@ -35125,7 +35856,10 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M02「お名前を、もう一つ」で差し替え]"
+  "note": " [v256 いのり統合版 M02「お名前を、もう一つ」で差し替え]",
+  "req": [
+   "DP-S01"
+  ]
  },
  {
   "id": "IN-M02-1",
@@ -35204,7 +35938,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M03-1"
+    "next": "IN-M03-1",
+    "setf": [
+     "m03_answer_shop"
+    ]
    },
    {
     "t": "友達がやってて、真似してみました",
@@ -35218,7 +35955,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M03-1"
+    "next": "IN-M03-1",
+    "setf": [
+     "m03_answer_friend"
+    ]
    },
    {
     "t": "鏡の前でいじってたら、こうなりました",
@@ -35232,11 +35972,17 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M03-1"
+    "next": "IN-M03-1",
+    "setf": [
+     "m03_answer_self"
+    ]
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M03「ほかの先生」で差し替え]"
+  "note": " [v256 いのり統合版 M03「ほかの先生」で差し替え]",
+  "req": [
+   "IN-07"
+  ]
  },
  {
   "id": "IN-M03-1",
@@ -35301,15 +36047,35 @@ const ROOM_RENEWAL_SCENES = [
   "ep": 1,
   "title": "ほかの先生",
   "kind": "daily",
-  "lines": [
-   "次、その人に会ったら、お礼言っといて。",
-   "……あんた、教えてもらう時、誰にでもあんな顔するの？",
-   "これ、あたしが最初に見た？",
-   "……いや、順番はどうでもいいんだけど。"
-  ],
+  "lines": [],
   "opts": [],
   "followup": true,
-  "note": " [v256 いのり統合版 M03「ほかの先生」で差し替え]"
+  "note": " [v256 いのり統合版 M03「ほかの先生」で差し替え]",
+  "next": "IN-M04",
+  "condLineGroups": [
+   {
+    "condAny": [
+     "m03_answer_shop",
+     "m03_answer_friend"
+    ],
+    "lines": [
+     "次、その人に会ったら、お礼言っといて。",
+     "……あんた、教えてもらう時、誰にでもあんな顔するの？"
+    ]
+   },
+   {
+    "cond": [
+     "m03_answer_self"
+    ],
+    "lines": [
+     "これ、あたしが最初に見た？",
+     "……いや、順番はどうでもいいんだけど。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "次、その人に会ったら、お礼言っといて。"
+  ]
  },
  {
   "id": "IN-M04",
@@ -35331,7 +36097,7 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M04-1"
+    "next": "IN-M04-2"
    },
    {
     "t": "ミレイさんの時はもっと真剣です",
@@ -35344,7 +36110,7 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M04-1"
+    "next": "IN-M04-2"
    },
    {
     "t": "……妬きました？",
@@ -35358,11 +36124,62 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M04-1"
+    "next": "IN-M04-2"
    }
   ],
-  "once": true,
-  "note": " [v256 いのり統合版 M04「今のは聞かなかったことに」で差し替え]"
+  "note": " [v256 いのり統合版 M04「今のは聞かなかったことに」で差し替え]",
+  "followup": true,
+  "optsCond": [
+   {
+    "cond": [
+     "m03_answer_self"
+    ],
+    "opts": [
+     {
+      "t": "はい。一番に見せたくて",
+      "lines": [
+       "……そっか。",
+       "ちょっと最初からやらせて。あたし、褒めるとこ全部飛ばした。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M04-2"
+     },
+     {
+      "t": "先に友達に見せました",
+      "lines": [
+       "そっか。",
+       "その人、ちゃんとびっくりした？　ここ、あんたが自分で考えたって聞いて。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M04-2"
+     },
+     {
+      "t": "順番、気にするんですね",
+      "lines": [
+       "してるねえ。",
+       "……あたし、こんなことで張り合うんだ。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M04-2"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "IN-M04-1",
@@ -35371,50 +36188,7 @@ const ROOM_RENEWAL_SCENES = [
   "title": "今のは聞かなかったことに",
   "kind": "daily",
   "lines": [],
-  "opts": [
-   {
-    "t": "はい。一番に見せたくて",
-    "lines": [
-     "……そっか。",
-     "ちょっと最初からやらせて。あたし、褒めるとこ全部飛ばした。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-M04-2"
-   },
-   {
-    "t": "先に友達に見せました",
-    "lines": [
-     "そっか。",
-     "その人、ちゃんとびっくりした？　ここ、あんたが自分で考えたって聞いて。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-M04-2"
-   },
-   {
-    "t": "順番、気にするんですね",
-    "lines": [
-     "してるねえ。",
-     "……あたし、こんなことで張り合うんだ。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-M04-2"
-   }
-  ],
+  "opts": [],
   "followup": true,
   "note": " [v256 いのり統合版 M04「今のは聞かなかったことに」で差し替え]"
  },
@@ -35492,7 +36266,16 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M05「ひと晩、嫌なやつ」で差し替え]"
+  "note": " [v256 いのり統合版 M05「ひと晩、嫌なやつ」で差し替え]",
+  "req": [
+   "N3-2-4"
+  ],
+  "afterVisits": [
+   {
+    "id": "N3-2-4",
+    "gap": 1
+   }
+  ]
  },
  {
   "id": "IN-M05-1",
@@ -35601,7 +36384,10 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M06「下手になったところ」で差し替え]"
+  "note": " [v256 いのり統合版 M06「下手になったところ」で差し替え]",
+  "req": [
+   "N1-2-7"
+  ]
  },
  {
   "id": "IN-M06-1",
@@ -35711,11 +36497,16 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-M07-1"
+    "next": "IN-M07-1",
+    "setf": [
+     "m07_dorayaki"
+    ]
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M07「空席の予約」で差し替え]"
+  "note": " [v256 いのり統合版 M07「空席の予約」で差し替え]",
+  "minDone": 20,
+  "minAffinity": 20
  },
  {
   "id": "IN-M07-1",
@@ -35842,7 +36633,19 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M08「似合わなくなったら」で差し替え]"
+  "note": " [v256 いのり統合版 M08「似合わなくなったら」で差し替え]",
+  "req": [
+   "IN-M01"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-M01",
+    "gap": 3
+   }
+  ],
+  "notSameVisitAs": [
+   "IN-D10"
+  ]
  },
  {
   "id": "IN-M08-1",
@@ -35997,7 +36800,25 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M09「日曜の写真」で差し替え]"
+  "note": " [v256 いのり統合版 M09「日曜の写真」で差し替え]",
+  "req": [
+   "IN-M07"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-M07",
+    "gap": 2
+   }
+  ],
+  "lineReplace": [
+   {
+    "cond": [
+     "m07_dorayaki"
+    ],
+    "from": "見て。これ",
+    "to": "ほら、駅の向こうの。これ"
+   }
+  ]
  },
  {
   "id": "IN-M09-1",
@@ -36111,7 +36932,11 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M10「次のお直し」で差し替え]"
+  "note": " [v256 いのり統合版 M10「次のお直し」で差し替え]",
+  "req": [
+   "N3-2-6-C",
+   "IN-M05"
+  ]
  },
  {
   "id": "IN-M10-1",
@@ -36227,7 +37052,14 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 M11「宛名のない封筒」で差し替え]"
+  "note": " [v256 いのり統合版 M11「宛名のない封筒」で差し替え]",
+  "req": [
+   "IN-M02",
+   "N3-3-4"
+  ],
+  "blockIfFlag": [
+   "inori_pending_in_11"
+  ]
  },
  {
   "id": "IN-M11-1",
@@ -36310,7 +37142,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "m11_call_shop"
+    ]
    },
    {
     "t": "服を直してくれるところです",
@@ -36322,7 +37157,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "m11_call_repair"
+    ]
    },
    {
     "t": "まだ、誰にも教えてないです",
@@ -36335,7 +37173,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "m11_call_secret"
+    ]
    }
   ],
   "followup": true,
@@ -36346,20 +37187,172 @@ const ROOM_RENEWAL_SCENES = [
   "series": "IN",
   "ep": 1,
   "title": "ひとりぶんの灯り",
-  "kind": "daily",
+  "kind": "event",
   "lines": [
    "悪いけど、いっぺん外出て。そこから読めるか、見てほしいの。",
-   "……どう？",
-   "『冴島ミレイの店』"
+   "……どう？"
   ],
-  "opts": [],
+  "opts": [
+   {
+    "t": "戸を開ける",
+    "lines": [
+     "……おかえり。"
+    ],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "next": "IN-M12-5"
+   }
+  ],
   "once": true,
   "note": " [v256 いのり統合版 M12「ひとりぶんの灯り」で差し替え]",
-  "next": [
-   "IN-M12-1",
-   "IN-M12-2",
-   "IN-M12-3",
-   "IN-M12-4"
+  "req": [
+   "IN-M01",
+   "IN-M02",
+   "IN-M11",
+   "IN-11"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-11",
+    "gap": 1
+   }
+  ],
+  "condLineGroups": [
+   {
+    "cond": [
+     "m11_call_shop"
+    ],
+    "at": "end",
+    "lines": [
+     "『冴島ミレイの店』"
+    ]
+   },
+   {
+    "cond": [
+     "m11_call_repair"
+    ],
+    "at": "end",
+    "lines": [
+     "『服のお直し　冴島ミレイ』"
+    ]
+   },
+   {
+    "cond": [
+     "m11_call_secret"
+    ],
+    "at": "end",
+    "lines": [
+     "『冴島ミレイ』とだけ、小さく書いてある。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "『冴島ミレイの店』"
+  ],
+  "optsCond": [
+   {
+    "cond": [
+     "m01_answer_knock"
+    ],
+    "opts": [
+     {
+      "t": "ガラスを二度、軽く叩く",
+      "lines": [
+       "……こういう音か。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M12-5"
+     },
+     {
+      "t": "戸を開ける",
+      "lines": [
+       "……おかえり。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M12-5"
+     }
+    ]
+   },
+   {
+    "cond": [
+     "m01_answer_glass"
+    ],
+    "opts": [
+     {
+      "t": "ガラスに映る前髪を直す",
+      "lines": [
+       "ふふっ。今の、あたしが先。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M12-5"
+     },
+     {
+      "t": "戸を開ける",
+      "lines": [
+       "……おかえり。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M12-5"
+     }
+    ]
+   },
+   {
+    "cond": [
+     "m01_answer_tomorrow"
+    ],
+    "opts": [
+     {
+      "t": "一歩下がって、店全体を見る",
+      "lines": [
+       "『明日も開けます』"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M12-5"
+     },
+     {
+      "t": "戸を開ける",
+      "lines": [
+       "……おかえり。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      },
+      "next": "IN-M12-5"
+     }
+    ]
+   }
   ]
  },
  {
@@ -36596,7 +37589,11 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R01「まだ開けてない」で差し替え]"
+  "note": " [v256 いのり統合版 R01「まだ開けてない」で差し替え]",
+  "req": [
+   "N1-2-5"
+  ],
+  "minDone": 15
  },
  {
   "id": "IN-R01-1",
@@ -36621,7 +37618,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r01_answer_meet"
+    ]
    },
    {
     "t": "段差があるからですよ",
@@ -36634,7 +37634,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r01_answer_step"
+    ]
    },
    {
     "t": "次は当てられないと思いますよ",
@@ -36647,7 +37650,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r01_answer_challenge"
+    ]
    }
   ],
   "followup": true,
@@ -36706,7 +37712,11 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R02「採寸、一名交代」で差し替え]"
+  "note": " [v256 いのり統合版 R02「採寸、一名交代」で差し替え]",
+  "minDone": 10,
+  "notSameVisitAs": [
+   "TR-S02"
+  ]
  },
  {
   "id": "IN-R02-1",
@@ -36821,7 +37831,11 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r04_shoes"
+    ],
+    "next": "IN-R04-1"
    },
    {
     "t": "わざと重たい足音を立て、最後に小走りで戸に寄る",
@@ -36833,7 +37847,11 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r04_heavy"
+    ],
+    "next": "IN-R04-1"
    },
    {
     "t": "いつも通り歩き、最後の一歩だけ止める",
@@ -36847,11 +37865,23 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R04-1"
+    "next": "IN-R04-1",
+    "setf": [
+     "r04_stop"
+    ]
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R04「抜き足、差し足」で差し替え]"
+  "note": " [v256 いのり統合版 R04「抜き足、差し足」で差し替え]",
+  "req": [
+   "IN-R01"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-R01",
+    "gap": 3
+   }
+  ]
  },
  {
   "id": "IN-R04-1",
@@ -36860,8 +37890,6 @@ const ROOM_RENEWAL_SCENES = [
   "title": "抜き足、差し足",
   "kind": "daily",
   "lines": [
-   "（靴を脱いだ）あたしの負け。くやしい。靴脱ぐとこまでやるとは思わなかった。",
-   "あたしの勝ち。詰めが甘い。最後に一回、いつもの小走り入ったよ。",
    "はい。商店街で配ってた飴。あんた、どっち？"
   ],
   "opts": [
@@ -36888,23 +37916,85 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     }
-   },
-   {
-    "t": "それ、もしかして勝った人の分だったんですか",
-    "lines": [
-     "うん。",
-     "……でもさ、一人で二個食べてるとこ、もう一人が見てるの、だいぶ変じゃない？"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    }
    }
   ],
   "followup": true,
-  "note": " [v256 いのり統合版 R04「抜き足、差し足」で差し替え]"
+  "note": " [v256 いのり統合版 R04「抜き足、差し足」で差し替え]",
+  "condLineGroups": [
+   {
+    "cond": [
+     "r01_answer_challenge",
+     "r04_shoes"
+    ],
+    "lines": [
+     "あたしの負け。くやしい。靴脱ぐとこまでやるとは思わなかった。"
+    ]
+   },
+   {
+    "cond": [
+     "r01_answer_challenge",
+     "r04_heavy"
+    ],
+    "lines": [
+     "あたしの勝ち。詰めが甘い。最後に一回、いつもの小走り入ったよ。"
+    ]
+   },
+   {
+    "cond": [
+     "r01_answer_challenge",
+     "r04_stop"
+    ],
+    "lines": [
+     "あたし、声はかけたけど、自分で開けたね。……引き分けでどう？"
+    ]
+   }
+  ],
+  "optsCond": [
+   {
+    "cond": [
+     "r01_answer_challenge"
+    ],
+    "opts": [
+     {
+      "t": "レモンで",
+      "lines": [
+       "よし。あたし、いちご。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "いちごで",
+      "lines": [
+       "……じゃあ、レモン。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "それ、もしかして勝った人の分だったんですか",
+      "lines": [
+       "うん。",
+       "……でもさ、一人で二個食べてるとこ、もう一人が見てるの、だいぶ変じゃない？"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "IN-R05",
@@ -36961,7 +38051,11 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R05「営業時間外の声」で差し替え]"
+  "note": " [v256 いのり統合版 R05「営業時間外の声」で差し替え]",
+  "minDone": 10,
+  "notSameVisitAs": [
+   "N1-2-7"
+  ]
  },
  {
   "id": "IN-R05-1",
@@ -36986,7 +38080,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R05-2"
+    "next": "IN-R05-2",
+    "setf": [
+     "r05_answer_osewa"
+    ]
    },
    {
     "t": "どうしました？　こんな時間に",
@@ -37000,7 +38097,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R05-2"
+    "next": "IN-R05-2",
+    "setf": [
+     "r05_answer_doushita"
+    ]
    },
    {
     "t": "もう寝てました",
@@ -37014,7 +38114,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R05-2"
+    "next": "IN-R05-2",
+    "setf": [
+     "r05_answer_sleeping"
+    ]
    }
   ],
   "followup": true,
@@ -37070,7 +38173,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R06-1"
+    "next": "IN-R06-3",
+    "setf": [
+     "r06_front"
+    ]
    },
    {
     "t": "鏡、もう一枚持ちましょうか",
@@ -37084,12 +38190,16 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    },
-    "next": "IN-R06-1"
+    }
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R06「後ろ、お願いします」で差し替え]"
+  "note": " [v256 いのり統合版 R06「後ろ、お願いします」で差し替え]",
+  "minDone": 15,
+  "notSameVisitAs": [
+   "IN-D08",
+   "EV2-S03"
+  ]
  },
  {
   "id": "IN-R06-1",
@@ -37169,7 +38279,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R07-1"
+    "next": "IN-R07-1",
+    "setf": [
+     "r07_top2"
+    ]
    },
    {
     "t": "二枚目。お店に入りやすそうです",
@@ -37183,7 +38296,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R07-1"
+    "next": "IN-R07-1",
+    "setf": [
+     "r07_top2"
+    ]
    },
    {
     "t": "どんな失敗したんですか？",
@@ -37196,11 +38312,16 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "next": "IN-R07-1"
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R07「だめな方の一枚」で差し替え]"
+  "note": " [v256 いのり統合版 R07「だめな方の一枚」で差し替え]",
+  "minDone": 15,
+  "notSameVisitAs": [
+   "IN-09"
+  ]
  },
  {
   "id": "IN-R07-1",
@@ -37209,7 +38330,6 @@ const ROOM_RENEWAL_SCENES = [
   "title": "だめな方の一枚",
   "kind": "daily",
   "lines": [
-   "……やっぱり、最後のも見て。これだけ、どこが変か、はっきり言ってほしい。",
    "あたし、あんたが入ってくる時、いつもこんな顔？"
   ],
   "opts": [
@@ -37257,7 +38377,17 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "followup": true,
-  "note": " [v256 いのり統合版 R07「だめな方の一枚」で差し替え]"
+  "note": " [v256 いのり統合版 R07「だめな方の一枚」で差し替え]",
+  "condLineGroups": [
+   {
+    "cond": [
+     "r07_top2"
+    ],
+    "lines": [
+     "……やっぱり、最後のも見て。これだけ、どこが変か、はっきり言ってほしい。"
+    ]
+   }
+  ]
  },
  {
   "id": "IN-R07-2",
@@ -37279,7 +38409,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r07_photo_keep"
+    ]
    },
    {
     "t": "その肩のところだけ切ってください",
@@ -37292,7 +38425,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r07_photo_crop"
+    ]
    },
    {
     "t": "消してもらっていいですか",
@@ -37305,7 +38441,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r07_photo_delete"
+    ]
    }
   ],
   "followup": true,
@@ -37333,9 +38472,6 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "setf": [
-     "inori_r08_1"
-    ],
     "next": [
      "IN-R08-1",
      "IN-R08-2",
@@ -37354,9 +38490,6 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "setf": [
-     "inori_r08_2"
-    ],
     "next": [
      "IN-R08-1",
      "IN-R08-2",
@@ -37375,9 +38508,6 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "setf": [
-     "inori_r08_3"
-    ],
     "next": [
      "IN-R08-1",
      "IN-R08-2",
@@ -37390,7 +38520,21 @@ const ROOM_RENEWAL_SCENES = [
   "afterVisit": {
    "id": "D3-S12",
    "gap": 1
-  }
+  },
+  "req": [
+   "D3-S12"
+  ],
+  "afterVisits": [
+   {
+    "id": "D3-S12",
+    "gap": 3
+   }
+  ],
+  "condAny": [
+   "r03_answer_gold",
+   "r03_answer_blue",
+   "r03_answer_face"
+  ]
  },
  {
   "id": "IN-R08-1",
@@ -37429,7 +38573,7 @@ const ROOM_RENEWAL_SCENES = [
   ],
   "followup": true,
   "cond": [
-   "inori_r08_1"
+   "r03_answer_gold"
   ],
   "note": " [v256 いのり統合版 R08「気づいてほしい方」で差し替え]"
  },
@@ -37470,7 +38614,7 @@ const ROOM_RENEWAL_SCENES = [
   ],
   "followup": true,
   "cond": [
-   "inori_r08_2"
+   "r03_answer_blue"
   ],
   "note": " [v256 いのり統合版 R08「気づいてほしい方」で差し替え]"
  },
@@ -37511,7 +38655,7 @@ const ROOM_RENEWAL_SCENES = [
   ],
   "followup": true,
   "cond": [
-   "inori_r08_3"
+   "r03_answer_face"
   ],
   "note": " [v256 いのり統合版 R08「気づいてほしい方」で差し替え]"
  },
@@ -37539,7 +38683,7 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R09-1"
+    "next": "IN-R09-3"
    },
    {
     "t": "全然。ミレイさんは？",
@@ -37553,7 +38697,7 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R09-1"
+    "next": "IN-R09-3"
    },
    {
     "t": "お相手、私でよければ",
@@ -37567,52 +38711,12 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R09-1"
-   },
-   {
-    "t": "手、どうぞ",
-    "lines": [
-     "……これ、どれくらい力入れていいの？",
-     "あ。うん。分かった。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-R09-1"
-   },
-   {
-    "t": "背中合わせで、同じ方に一歩ずつ行きましょう",
-    "lines": [
-     "はい、右。",
-     "……あたし達、今、両方合ってたよね？"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-R09-1"
-   },
-   {
-    "t": "こっちで数えます。回ってみてください",
-    "lines": [
-     "お願い。あ、速くしないでね。"
-    ],
-    "d": 0,
-    "axis": {
-     "adventure": 0,
-     "show": 0,
-     "intuition": 0
-    },
-    "next": "IN-R09-1"
+    "next": "IN-R09-3"
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R09「一曲ぶんの先生」で差し替え]"
+  "note": " [v256 いのり統合版 R09「一曲ぶんの先生」で差し替え]",
+  "minDone": 20
  },
  {
   "id": "IN-R09-1",
@@ -37736,7 +38840,8 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R10「左手の癖」で差し替え]"
+  "note": " [v256 いのり統合版 R10「左手の癖」で差し替え]",
+  "minDone": 25
  },
  {
   "id": "IN-R10-1",
@@ -37791,7 +38896,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r10_no_touch"
+    ]
    }
   ],
   "followup": true,
@@ -37830,7 +38938,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "setf": [
+     "r10_no_touch"
+    ]
    }
   ],
   "followup": true,
@@ -37892,7 +39003,19 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R11「もしもし、まだいますか」で差し替え]"
+  "note": " [v256 いのり統合版 R11「もしもし、まだいますか」で差し替え]",
+  "req": [
+   "IN-R05"
+  ],
+  "afterVisits": [
+   {
+    "id": "IN-R05",
+    "gap": 4
+   }
+  ],
+  "notSameVisitAs": [
+   "IN-D11"
+  ]
  },
  {
   "id": "IN-R11-1",
@@ -37901,8 +39024,6 @@ const ROOM_RENEWAL_SCENES = [
   "title": "もしもし、まだいますか",
   "kind": "daily",
   "lines": [
-   "（お世話）あのね、今日は、お世話になっております、は抜き。あたしもちゃんと、冴島でございます、やめたから。",
-   "この前あたしが、声、聞きたくてって言った時。あんた、手、下ろすの早かったよねえ。",
    "これだと、けっこう電話だね。"
   ],
   "opts": [
@@ -37950,7 +39071,36 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "followup": true,
-  "note": " [v256 いのり統合版 R11「もしもし、まだいますか」で差し替え]"
+  "note": " [v256 いのり統合版 R11「もしもし、まだいますか」で差し替え]",
+  "condLineGroups": [
+   {
+    "cond": [
+     "r05_answer_osewa"
+    ],
+    "lines": [
+     "あのね、今日は、お世話になっております、は抜き。あたしもちゃんと、冴島でございます、やめたから。"
+    ]
+   },
+   {
+    "cond": [
+     "r05_answer_doushita"
+    ],
+    "lines": [
+     "この前あたしが、声、聞きたくてって言った時。あんた、手、下ろすの早かったよねえ。"
+    ]
+   },
+   {
+    "cond": [
+     "r05_answer_sleeping"
+    ],
+    "lines": [
+     "今日はもうちょっとだけ起きてて。今度はちゃんと、おやすみ言ってから切るから。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "あのね、今日は、お世話になっております、は抜き。あたしもちゃんと、冴島でございます、やめたから。"
+  ]
  },
  {
   "id": "IN-R11-2",
@@ -38103,7 +39253,12 @@ const ROOM_RENEWAL_SCENES = [
    }
   ],
   "once": true,
-  "note": " [v256 いのり統合版 R12「ベルが鳴る、一秒前」で差し替え]"
+  "note": " [v256 いのり統合版 R12「ベルが鳴る、一秒前」で差し替え]",
+  "req": [
+   "IN-R04",
+   "IN-R07",
+   "IN-D12"
+  ]
  },
  {
   "id": "IN-R12-1",
@@ -38130,7 +39285,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R12-2"
+    "next": "IN-R12-2",
+    "setf": [
+     "r12_okaeri"
+    ]
    },
    {
     "t": "ベルが鳴ってから「いらっしゃいませ」",
@@ -38143,7 +39301,8 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "next": "IN-R12-3"
    },
    {
     "t": "椅子に座ったまま、笑って迎える",
@@ -38155,11 +39314,24 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    }
+    },
+    "next": "IN-R12-4"
    }
   ],
   "followup": true,
-  "note": " [v256 いのり統合版 R12「ベルが鳴る、一秒前」で差し替え]"
+  "note": " [v256 いのり統合版 R12「ベルが鳴る、一秒前」で差し替え]",
+  "condLineGroups": [
+   {
+    "cond": [
+     "r07_photo_keep"
+    ],
+    "at": "end",
+    "lines": [
+     "……あの写真、あんたの肩のとこで切れてたでしょう。",
+     "あたし、あの続きが見たい。"
+    ]
+   }
+  ]
  },
  {
   "id": "IN-R12-2",
@@ -38194,7 +39366,7 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "IN-R12-3"
+    "next": "IN-R12-4"
    }
   ],
   "followup": true,
@@ -40712,6 +41884,162 @@ const ROOM_RENEWAL_SCENES = [
   "next": [
    "IN-Q27-2",
    "IN-Q27-3"
+  ],
+  "condLineGroups": [
+   {
+    "condCount": {
+     "flags": [
+      "q23_pattern",
+      "q24_price",
+      "q25_comfort",
+      "q26_usual",
+      "q27_night"
+     ],
+     "min": 0,
+     "max": 0
+    },
+    "lines": [
+     "……ちょっと今、名前、確認していい？　あたし、誰のこと考えてたんだろう。"
+    ]
+   },
+   {
+    "condCount": {
+     "flags": [
+      "q23_pattern",
+      "q24_price",
+      "q25_comfort",
+      "q26_usual",
+      "q27_night"
+     ],
+     "min": 1,
+     "max": 2
+    },
+    "lines": [
+     "あ、思ったよりだいぶ……。……直しません。"
+    ]
+   },
+   {
+    "condCount": {
+     "flags": [
+      "q23_pattern",
+      "q24_price",
+      "q25_comfort",
+      "q26_usual",
+      "q27_night"
+     ],
+     "min": 3,
+     "max": 4
+    },
+    "lines": [
+     "ここまで当てるとさ。外した方、気になるね。……次、買い物する時、ちょっと後ろから見てたい。"
+    ]
+   },
+   {
+    "condCount": {
+     "flags": [
+      "q23_pattern",
+      "q24_price",
+      "q25_comfort",
+      "q26_usual",
+      "q27_night"
+     ],
+     "min": 5,
+     "max": 5
+    },
+    "lines": [
+     "……あれ。あたし、あんたに「え、そっちなの」って言うの、ちょっと楽しみだったみたい。"
+    ]
+   },
+   {
+    "cond": [
+     "q23_pattern"
+    ],
+    "at": "end",
+    "lines": [
+     "生成りのシャツに、遠くからは縞、近くで見ると小さな魚の列。"
+    ]
+   },
+   {
+    "cond": [
+     "q23_plain"
+    ],
+    "at": "end",
+    "lines": [
+     "生成りの無地のシャツ。胸のポケットを一つ、線が見えるか見えないかの薄さで描き込む。"
+    ]
+   },
+   {
+    "cond": [
+     "q24_price"
+    ],
+    "at": "end",
+    "lines": [
+     "こっちは反物の最後、ちょうど一着ぶん。半端だから少し安くしてもらったの。余りなし。あたし、今日、裁つ時すごい緊張する。"
+    ]
+   },
+   {
+    "cond": [
+     "q24_touch"
+    ],
+    "at": "end",
+    "lines": [
+     "布、二つとも目つぶって触って。……うん。あたしもこっち。洗いざらしで、肘の内側にくっつかない方。"
+    ]
+   },
+   {
+    "cond": [
+     "q25_praise"
+    ],
+    "at": "end",
+    "lines": [
+     "襟の裏だけ、青。あんたが振り向いた時に、いちばん近くにいる人が、一番に気づくくらい。"
+    ]
+   },
+   {
+    "cond": [
+     "q25_comfort"
+    ],
+    "at": "end",
+    "lines": [
+     "背中の真ん中に、深いひだ、一つ取っとこ。腕、こう、思いっきり前に出して。……そう。そこまでやっても突っ張らないように。"
+    ]
+   },
+   {
+    "cond": [
+     "q26_new"
+    ],
+    "at": "end",
+    "lines": [
+     "白紙の隅に小さな扉と『本日開店』。下に『お客様第一号』と書き添える。"
+    ]
+   },
+   {
+    "cond": [
+     "q26_usual"
+    ],
+    "at": "end",
+    "lines": [
+     "紙の隅に、見慣れた二脚の椅子。片方の背にシャツを掛ける。"
+    ]
+   },
+   {
+    "cond": [
+     "q27_morning"
+    ],
+    "at": "end",
+    "lines": [
+     "……起きて、最初に目が行くとこ、置いとくね。選ばれますように。"
+    ]
+   },
+   {
+    "cond": [
+     "q27_night"
+    ],
+    "at": "end",
+    "lines": [
+     "……あした着るやつ、揃えたところに、一個だけまぜといて。"
+    ]
+   }
   ]
  },
  {
@@ -40721,7 +42049,6 @@ const ROOM_RENEWAL_SCENES = [
   "title": "朝、答えが変わる（一着分の絵）",
   "kind": "topic",
   "lines": [
-   "形と柄",
    "で、さっきの。誰に、いちばんに褒められたい？"
   ],
   "opts": [
@@ -40736,8 +42063,7 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    },
-    "next": "IN-Q27-3"
+    }
    },
    {
     "t": "知らない人です。思わず言っちゃうくらいの",
@@ -40750,14 +42076,13 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    },
-    "next": "IN-Q27-3"
+    }
    }
   ],
   "face": "E9",
   "followup": true,
   "cond": [
-   "inori_q27_2"
+   "q25_praise"
   ],
   "note": " [v256 いのり統合版 Q27「朝、答えが変わる」で差し替え]"
  },
@@ -40782,9 +42107,6 @@ const ROOM_RENEWAL_SCENES = [
     },
     "setf": [
      "inori_q27_4"
-    ],
-    "next": [
-     "IN-Q27-4"
     ]
    },
    {
@@ -40798,15 +42120,15 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
-    },
-    "next": [
-     "IN-Q27-4"
-    ]
+    }
    }
   ],
   "face": "E9",
   "followup": true,
-  "note": " [v256 いのり統合版 Q27「朝、答えが変わる」で差し替え]"
+  "note": " [v256 いのり統合版 Q27「朝、答えが変わる」で差し替え]",
+  "cond": [
+   "q25_comfort"
+  ]
  },
  {
   "id": "IN-Q27-4",
@@ -42449,6 +43771,254 @@ const ROOM_RENEWAL_SCENES = [
   "pose": "P8",
   "followup": true,
   "note": " [v256 いのり統合版 FIN「最後の一頁」で差し替え]"
+ },
+ {
+  "id": "IN-R06-3",
+  "series": "IN",
+  "ep": 1,
+  "title": "後ろ、お願いします",
+  "kind": "daily",
+  "followup": true,
+  "lines": [],
+  "opts": [
+   {
+    "t": "じゃ、後ろで結びますね",
+    "lines": [],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "next": "IN-R06-1"
+   }
+  ],
+  "note": " [v258 いのり追補で追加した追い場面]"
+ },
+ {
+  "id": "IN-R09-3",
+  "series": "IN",
+  "ep": 1,
+  "title": "一曲ぶんの先生",
+  "kind": "daily",
+  "followup": true,
+  "lines": [],
+  "opts": [
+   {
+    "t": "手、どうぞ",
+    "lines": [
+     "……これ、どれくらい力入れていいの？",
+     "あ。うん。分かった。"
+    ],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "next": "IN-R09-1"
+   },
+   {
+    "t": "背中合わせで、同じ方に一歩ずつ行きましょう",
+    "lines": [
+     "はい、右。",
+     "……あたし達、今、両方合ってたよね？"
+    ],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "next": "IN-R09-1"
+   },
+   {
+    "t": "こっちで数えます。回ってみてください",
+    "lines": [
+     "お願い。あ、速くしないでね。"
+    ],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "next": "IN-R09-1"
+   }
+  ],
+  "note": " [v258 いのり追補で追加した追い場面]"
+ },
+ {
+  "id": "IN-11-5",
+  "series": "IN",
+  "ep": 1,
+  "title": "あとでほどける",
+  "kind": "daily",
+  "followup": true,
+  "lines": [],
+  "opts": [
+   {
+    "t": "昨日と変えてもいいですか？",
+    "lines": [
+     "もちろん。今なら、糸一本切れば済むもん。"
+    ],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    }
+   },
+   {
+    "t": "先にミレイさんの意見を聞きたいです",
+    "lines": [
+     "……赤。",
+     "もう、ずっと指さしたかった。"
+    ],
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    }
+   }
+  ],
+  "note": " [v258 いのり追補で追加した追い場面]",
+  "optsCond": [
+   {
+    "cond": [
+     "thread_color_red"
+    ],
+    "opts": [
+     {
+      "t": "やっぱり赤です",
+      "lines": [
+       "じゃ、赤。……うん、あたしも嬉しい。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "昨日と変えてもいいですか？",
+      "lines": [
+       "もちろん。今なら、糸一本切れば済むもん。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "先にミレイさんの意見を聞きたいです",
+      "lines": [
+       "……赤。",
+       "もう、ずっと指さしたかった。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     }
+    ]
+   },
+   {
+    "cond": [
+     "thread_color_navy"
+    ],
+    "opts": [
+     {
+      "t": "やっぱり紺です",
+      "lines": [
+       "うん。じゃ、ちょっとだけ艶のある紺、見てくれる？"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "昨日と変えてもいいですか？",
+      "lines": [
+       "もちろん。今なら、糸一本切れば済むもん。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "先にミレイさんの意見を聞きたいです",
+      "lines": [
+       "……赤。",
+       "もう、ずっと指さしたかった。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     }
+    ]
+   },
+   {
+    "cond": [
+     "thread_color_one"
+    ],
+    "opts": [
+     {
+      "t": "一個だけ。ここです",
+      "lines": [
+       "袖の裏かあ。あたし、てっきり一番上かと。",
+       "……開けてみないと分かんないね、これ。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "昨日と変えてもいいですか？",
+      "lines": [
+       "もちろん。今なら、糸一本切れば済むもん。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     },
+     {
+      "t": "先にミレイさんの意見を聞きたいです",
+      "lines": [
+       "……赤。",
+       "もう、ずっと指さしたかった。"
+      ],
+      "d": 0,
+      "axis": {
+       "adventure": 0,
+       "show": 0,
+       "intuition": 0
+      }
+     }
+    ]
+   }
+  ]
  }
 ];
 const ROOM_RENEWAL_TEMPLATES = [
@@ -42461,11 +44031,36 @@ const ROOM_RENEWAL_TEMPLATES = [
   "template": true,
   "pose": "P3",
   "face": "normal",
-  "lines": [
-   "はい、どうぞ。……あ、まだ言わないで。どこにいちばん時間かけたか、あたし、先に探したい。"
-  ],
+  "lines": [],
   "note": "真顔（E1）→normal（相談の基調）。回を重ねた後の形で、序盤の通常相談では温度カーブに沿って移行させる [v256 いのり統合版 S01「鏡の前、空けてあるよ」で差し替え]",
-  "opts": []
+  "opts": [],
+  "lineVariants": [
+   {
+    "cond": [
+     "fin_done"
+    ],
+    "lines": [
+     "今日はどこが気に入ってる？　そこ残すとこから始めよっか。"
+    ]
+   },
+   {
+    "maxConsult": 0,
+    "lines": [
+     "そこ、鏡に近すぎる。もう一歩下がって。……今、顔しか映ってないよ。今日は靴まで見るよ。"
+    ]
+   },
+   {
+    "minAffinity": 50,
+    "lines": [
+     "座って。……ごめん。先にあたしが、いつものあんたを一回見てから、仕事したい。"
+    ]
+   },
+   {
+    "lines": [
+     "はい、どうぞ。……あ、まだ言わないで。どこにいちばん時間かけたか、あたし、先に探したい。"
+    ]
+   }
+  ]
  },
  {
   "id": "N1-3-2-high",
@@ -42475,11 +44070,32 @@ const ROOM_RENEWAL_TEMPLATES = [
   "kind": "consult",
   "band": "high",
   "template": true,
-  "lines": [
-   "……あ、ごめん。黙ってると減点するところ探してるみたい？　今日、あたしが手を入れたら、あたしの好きな服に寄るだけだわ。このまま行って。"
-  ],
+  "lines": [],
   "note": "枠の台詞。具体的な所見文は診断側のプールに委ねる。差分指定は台本に無い（前段の継続） [v256 いのり統合版 S04「高帯｜口を出す場所」で差し替え]",
-  "opts": []
+  "opts": [],
+  "condLineGroups": [
+   {
+    "breakdown": "echo_color",
+    "lines": [
+     "あ、そっか。近くで見てるとこっちばっかり気になるのに、三歩下がると、離れたとこにもう一回同じ色がある。……いいね。あんたが通り過ぎてから、もう一回見たい。"
+    ]
+   },
+   {
+    "breakdown": "strong_pattern_quiet",
+    "lines": [
+     "この柄、店で見たら、あたし、一回棚に戻すよ。手強そうだもん。……あんた、ちゃんと周りに場所空けて連れてきたね。今日はこれ以上、あたしからは足しません。"
+    ]
+   },
+   {
+    "breakdown": "cheap_link",
+    "lines": [
+     "……うん。いちばん安いの抜いたら、たぶん今日の、全部ばらけるよ。上の色と下の色、ここがちょうど両方持ってる。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "……あ、ごめん。黙ってると減点するところ探してるみたい？　今日、あたしが手を入れたら、あたしの好きな服に寄るだけだわ。このまま行って。"
+  ]
  },
  {
   "id": "N1-3-2-mid",
@@ -42489,11 +44105,32 @@ const ROOM_RENEWAL_TEMPLATES = [
   "kind": "consult",
   "band": "mid",
   "template": true,
-  "lines": [
-   "うん。もう人に見せていい。ここからは迷ってる一つだけ、替える前と後を並べたい。あたし、二ついっぺんに替えると、どっちがよかったかで、また一時間使うから。"
-  ],
+  "lines": [],
   "note": "枠の台詞。具体的な所見文は診断側のプールに委ねる。差分指定は台本に無い（前段の継続） [v256 いのり統合版 S03「中帯｜あと一手、かけるなら」で差し替え]",
-  "opts": []
+  "opts": [],
+  "condLineGroups": [
+   {
+    "breakdown": "shoes_isolated",
+    "lines": [
+     "あたしが最初に見たの、靴。で、ずっとここにいる。ちょっと、小物にも同じ色、一か所だけ置いてみて。……目が靴から戻る先、作ってやりたい。"
+    ]
+   },
+   {
+    "breakdown": "loose_waist",
+    "lines": [
+     "横向いてみて。ここ、裾が一番広いところで、下の幅も出てる。前だけちょっと入れられる？　……いま指二本ぶん、腰が見えたでしょう。あたしなら、まずそのくらいで止める。"
+    ]
+   },
+   {
+    "breakdown": "same_tone",
+    "lines": [
+     "近くで見ると、きれいだね。いっぺん鏡から離れて。……この距離で上下の境目、ちょっと探すでしょ。片方だけ、一段濃いの持ってきて。色は増やさずに見たい。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "うん。もう人に見せていい。ここからは迷ってる一つだけ、替える前と後を並べたい。あたし、二ついっぺんに替えると、どっちがよかったかで、また一時間使うから。"
+  ]
  },
  {
   "id": "N1-3-2-low",
@@ -42503,11 +44140,32 @@ const ROOM_RENEWAL_TEMPLATES = [
   "kind": "consult",
   "band": "low",
   "template": true,
-  "lines": [
-   "点だけ見て五つとも替えないで。一番残したいやつ、頭の中で一個だけ丸つけといて。ほかの四つ、一気に替えると、何が効いたか分かんなくなるからね。"
-  ],
+  "lines": [],
   "note": "枠の台詞。具体的な所見文は診断側のプールに委ねる。差分指定は台本に無い（前段の継続） [v256 いのり統合版 S02「低帯｜一つしか替えられないなら」で差し替え]",
-  "opts": []
+  "opts": [],
+  "condLineGroups": [
+   {
+    "breakdown": "color_compete",
+    "lines": [
+     "……信号なら、どれか一個ずつ点くんだけどね。あたし今、三か所で止められた。いちばん小さい面積の色、いったん隣と同じ色にしてみて。残った二色、どっちを見せたいか分かるから。"
+    ]
+   },
+   {
+    "breakdown": "big_pattern",
+    "lines": [
+     "上と下、両方、大きい柄。しかも、ちょうど腰で切れてる。ここ、鏡の前で手で隠してみて。……上だけで見た時、ずいぶんいい顔してるよ、この柄。下、まず無地で見たい。"
+    ]
+   },
+   {
+    "breakdown": "formal_rough",
+    "lines": [
+     "上半身、もう先方に着いて名刺出してる。足元、まだ家の前で犬と遊んでる。……どっちに行きたい？　今日は上に合わせるなら、まず足元の形を細く、色はそのまま。"
+    ]
+   }
+  ],
+  "condLineDefault": [
+   "点だけ見て五つとも替えないで。一番残したいやつ、頭の中で一個だけ丸つけといて。ほかの四つ、一気に替えると、何が効いたか分かんなくなるからね。"
+  ]
  },
  {
   "id": "N1-3-3-high",
@@ -42884,7 +44542,21 @@ const ROOM_RENEWAL_TEMPLATES = [
    "『違った。どこからあたしの想像だったか、あとで思い出すこと。』"
   ],
   "note": "手帳文の型 [v256 いのり統合版 S18「手帳・外れた日」で差し替え]",
-  "opts": []
+  "opts": [],
+  "notebookVariants": [
+   {
+    "match": "値段|安かっ|安くて|予算",
+    "text": "待ち合わせの話をしたのは、あたし。本人は値段で選んだ。"
+   },
+   {
+    "match": "鏡",
+    "text": "うちが今日の最初の鏡。ここの指紋、朝のうちに拭いとく。"
+   },
+   {
+    "match": "でも",
+    "text": "「でも」の前で、あたし、うなずくのが早い。"
+   }
+  ]
  },
  {
   "id": "N1-3-7-hit",
@@ -42897,7 +44569,17 @@ const ROOM_RENEWAL_TEMPLATES = [
    "『当たった。もう一回言ってほしかったけど、やめた。』"
   ],
   "note": "手帳文の型 [v256 いのり統合版 S19「手帳・当てた日」で差し替え]",
-  "opts": []
+  "opts": [],
+  "notebookVariants": [
+   {
+    "match": "裏地|自分",
+    "text": "あの色は本人の席から見える。次はまず隣に立つ。"
+   },
+   {
+    "match": "見せ|人前|脱い|見てもら",
+    "text": "脱いだ瞬間、相手の顔を見ること。あたしも見たい。"
+   }
+  ]
  },
  {
   "id": "N1-3-8-miss",
@@ -42933,11 +44615,21 @@ const ROOM_RENEWAL_TEMPLATES = [
   "title": "相談の帰り台詞 — 低帯の回",
   "kind": "consult",
   "template": true,
-  "lines": [
-   "あ、帰る前に。今、鏡で見た方と、最初あんたが好きだった方。明日の朝も好きな方、ちゃんと取っといて。"
-  ],
+  "lines": [],
   "note": "差分指定は台本に無い（前段の継続） [v256 いのり統合版 S15「低帯の帰り」で差し替え]",
-  "opts": []
+  "opts": [],
+  "lineVariants": [
+   {
+    "lines": [
+     "あ、帰る前に。今、鏡で見た方と、最初あんたが好きだった方。明日の朝も好きな方、ちゃんと取っといて。"
+    ]
+   },
+   {
+    "lines": [
+     "今日はここまで。あんた、帰りの店でいきなり五つ買わないでよ。次、手持ちから一個ずつ試そ。"
+    ]
+   }
+  ]
  },
  {
   "id": "N2-5-type1",
@@ -43682,7 +45374,7 @@ function freshState() {
     attitude: { approach: 0, person: 0 }, attitudeLog: [], attitudeSeeded: false,
     lastTrapVisit: -99, introDone: false, migrated: false, playerName: null,
     lastConsult: null, lastMissConsult: null, lastEndMood: null, doneVisit: {},
-    hookUse: {}, lastHookId: null, pendingGreeting: null };
+    doneDate: {}, hookUse: {}, lastHookId: null, pendingGreeting: null };
 }
 function doneCount(state) { return Object.keys(state.done).length; }
 
@@ -43764,6 +45456,10 @@ function normalizeState(state, raw, scenes) {
   if (typeof state.readbackDay !== 'string') state.readbackDay = '';
   if (typeof state.prevVisitDate !== 'string') state.prevVisitDate = null;
   if (!Array.isArray(state.notebook)) state.notebook = [];
+  if (!state.doneVisit || typeof state.doneVisit !== 'object' ||
+      Array.isArray(state.doneVisit)) state.doneVisit = {};
+  if (!state.doneDate || typeof state.doneDate !== 'object' ||
+      Array.isArray(state.doneDate)) state.doneDate = {};
   if (typeof state.consultCount !== 'number') state.consultCount = 0;
   if (typeof state.choiceCount !== 'number') state.choiceCount = 0;
   clampAffinity(state);
@@ -44247,6 +45943,9 @@ function applyReadback(state, rb, opts) {
 /* ---------- フラグ（§4.5） ---------- */
 /* 場面消化で立つフラグ。設計書 §4.5 の表＋データ note からの特定分 */
 var FLAG_ON_DONE = {
+  /* v258: FIN手帳本文の条件（Y38既読・07既読） */
+  'DP-S08': ['dp_s08_done'],
+  'IN-07': ['inori_07_seen'],
   'N1-1-4': ['praise_landmine_done'],
   'N1-2-5': ['reconciliation_done', 'intro_reconciliation_done'],
   'TP-3-10': ['belt_topic_done'],
@@ -44346,6 +46045,48 @@ function eligible(s, state, ctx) {
   for (var j = 0; j < (s.req || []).length; j++)
     if (!state.done[s.req[j]]) return false;
   if (ENDGAME[s.id] != null && doneCount(state) < ENDGAME[s.id]) return false;
+  /* v258 いのり統合版の追補: 追加場面の発生条件。
+     req=前提場面の消化、afterVisits=前提から訪問を空ける、
+     afterDays=前提から日数を空ける（doneDate が無い旧セーブは
+     訪問が変わっていれば満たす扱いにし、進行を止めない）、
+     notDone=先に消化していたら出さない、notSameVisitAs=同訪問回避、
+     condAny=どれか1つの回答フラグ、blockIfFlag=持ち越し中は出さない、
+     minDone/minAffinity=中盤・親しくなってからの目安、
+     weekday=実曜日（ctx.weekday が無い検証環境では制限しない）。 */
+  if (s.minDone != null && doneCount(state) < s.minDone) return false;
+  if (s.minAffinity != null && (state.affinity || 0) < s.minAffinity) return false;
+  if (s.weekday != null && ctx.weekday != null && ctx.weekday !== s.weekday)
+    return false;
+  for (var nd = 0; nd < (s.notDone || []).length; nd++)
+    if (state.done[s.notDone[nd]]) return false;
+  for (var ns = 0; ns < (s.notSameVisitAs || []).length; ns++) {
+    var nsv = state.doneVisit[s.notSameVisitAs[ns]];
+    if (nsv != null && nsv === state.visitCount) return false;
+  }
+  if ((s.condAny || []).length &&
+      !s.condAny.some(function (c) { return flagOn(state, c, ctx); }))
+    return false;
+  for (var bf = 0; bf < (s.blockIfFlag || []).length; bf++)
+    if (flagOn(state, s.blockIfFlag[bf], ctx)) return false;
+  for (var av = 0; av < (s.afterVisits || []).length; av++) {
+    var a = s.afterVisits[av];
+    if (!state.done[a.id]) return false;
+    var avv = state.doneVisit[a.id];
+    if (avv != null && state.visitCount - avv < (a.gap || 1)) return false;
+  }
+  for (var ad = 0; ad < (s.afterDays || []).length; ad++) {
+    var d = s.afterDays[ad];
+    if (d.ifFlag && !flagOn(state, d.ifFlag, ctx)) continue;
+    if (!state.done[d.id]) return false;
+    var dd = (state.doneDate || {})[d.id];
+    var today = ctx.today || state.lastVisitDate;
+    if (dd && today) {
+      if (daysBetween(dd, today) < (d.days || 1)) return false;
+    } else {
+      var dvv = state.doneVisit[d.id];
+      if (dvv != null && state.visitCount - dvv < 1) return false;
+    }
+  }
   /* v256: 後日談は同日再生しない (R08等) */
   if (s.afterVisit) {
     if (!state.done[s.afterVisit.id]) return false;
@@ -44456,14 +46197,72 @@ function greetingSceneId(state, ctx) {
 }
 
 /* ---------- T4: 場面再生 ---------- */
+/* v258: バリアント行の条件評価。cond=全フラグ、condAny=どれか、
+   condCount={flags,min,max}=一致数（五問の一致数など）、
+   breakdown=相談コーデの内訳フラグ（ctx.breakdown）。 */
+function lineGroupOk(g, state, ctx) {
+  if (!(g.cond || []).every(function (c) { return flagOn(state, c, ctx); }))
+    return false;
+  if ((g.condAny || []).length &&
+      !g.condAny.some(function (c) { return flagOn(state, c, ctx); }))
+    return false;
+  if (g.condCount) {
+    var n = (g.condCount.flags || []).filter(function (c) {
+      return flagOn(state, c, ctx);
+    }).length;
+    if (g.condCount.min != null && n < g.condCount.min) return false;
+    if (g.condCount.max != null && n > g.condCount.max) return false;
+  }
+  if (g.breakdown && !(ctx && ctx.breakdown && ctx.breakdown[g.breakdown]))
+    return false;
+  if (g.minDone != null && doneCount(state) < g.minDone) return false;
+  if (g.maxDone != null && doneCount(state) > g.maxDone) return false;
+  if (g.minAffinity != null && (state.affinity || 0) < g.minAffinity)
+    return false;
+  if (g.minConsult != null && (state.consultCount || 0) < g.minConsult)
+    return false;
+  if (g.maxConsult != null && (state.consultCount || 0) > g.maxConsult)
+    return false;
+  return true;
+}
 function expandLines(scene, state, ctx) {
   var lines = (scene.lines || []).slice();
-  /* v256: 状態別回想 (ブローチ胸/襟/預ける/店)。該当する組だけを頭に足す。
-     状態を持たない既存セーブは共通本文のみ。 */
-  (scene.condLineGroups || []).forEach(function (g) {
-    var ok = (g.cond || []).every(function (c) { return flagOn(state, c, ctx); });
-    if (ok) lines = (g.lines || []).concat(lines);
+  /* v258: 毎回一つだけ出す第一声・帰り台詞のバリアント（G01/G08/G25/
+     E01/S01/S15）。条件を満たす候補から訪問回数で回す。once の
+     バリアント（G25⑦等）は一度出したら記録して二度出さない。 */
+  if ((scene.lineVariants || []).length) {
+    var cands = scene.lineVariants.filter(function (v, i) {
+      if (v.once && state.flags['variant_shown_' + scene.id + '_' + i])
+        return false;
+      return lineGroupOk(v, state, ctx);
+    });
+    if (cands.length) {
+      var pick = cands[((state.visitCount || 0) +
+        (state.shown[scene.id] || 0)) % cands.length];
+      if (pick.once)
+        state.flags['variant_shown_' + scene.id + '_' +
+          scene.lineVariants.indexOf(pick)] = true;
+      lines = (pick.lines || []).concat(lines);
+    }
+  }
+  /* v258: 回答で一行だけ差し替える（M09 の「見て」→「ほら、駅の向こうの」） */
+  (scene.lineReplace || []).forEach(function (r) {
+    if (!lineGroupOk(r, state, ctx)) return;
+    lines = lines.map(function (l) { return l.split(r.from).join(r.to); });
   });
+  /* v256: 状態別回想 (ブローチ胸/襟/預ける/店)。該当する組だけを足す。
+     at:'end' は末尾、それ以外は頭。状態を持たない既存セーブは
+     共通本文のみ。どれも該当せず condLineDefault があればそれを出す
+     （FIN手帳本文が全て欠ける場合の『続きは次の頁。』等）。 */
+  var groupHit = false;
+  (scene.condLineGroups || []).forEach(function (g) {
+    if (!lineGroupOk(g, state, ctx)) return;
+    groupHit = true;
+    lines = g.at === 'end' ? lines.concat(g.lines || [])
+      : (g.lines || []).concat(lines);
+  });
+  if (!groupHit && (scene.condLineDefault || []).length)
+    lines = lines.concat(scene.condLineDefault);
   (scene.condLines || []).forEach(function (cl) {
     var ok = (cl.cond || []).every(function (c) { return flagOn(state, c, ctx); });
     if (ok) lines.splice(Math.min(cl.after + 1, lines.length), 0, cl.line);
@@ -44541,12 +46340,34 @@ function createPlayback(scenes, state, ctx, startId, startArt) {
     }
     return next[next.length - 1];
   }
+  /* v258: 過去の回答で選択肢が変わる場面（M12 の二択、M04 の
+     店・友達／独学、D05 の小倉／煎餅／お茶、11 の色の二択など）。
+     optsCond のうち条件を満たす最初の組、無ければ通常 opts。
+     condSkipOpts のフラグが立っていれば選択肢を出さず next へ
+     （D11 投函時は店内ごっこの選択肢を飛ばす）。 */
+  function effectiveOpts(scene) {
+    if ((scene.condSkipOpts || []).some(function (c) {
+      return flagOn(state, c, ctx);
+    })) return [];
+    var groups = scene.optsCond || [];
+    for (var i = 0; i < groups.length; i++)
+      if (lineGroupOk(groups[i], state, ctx)) return groups[i].opts || [];
+    return scene.opts || [];
+  }
   function enterScene(id) {
     var scene = byId[id];
     if (!scene) throw new Error('場面が無い: ' + id);
+    /* v258: 既に消化済みの once 追い場面は飛ばして合流先へ
+       （M03→M04 連鎖で、旧版で M04 を単独消化済みのセーブ対策） */
+    var guard = 0;
+    while (scene.once && state.done[scene.id] && scene.next && guard++ < 10) {
+      scene = byId[resolveNext(scene.next)];
+      if (!scene) throw new Error('場面が無い: ' + id);
+    }
+    id = scene.id;
     art = resolveArt(scene, art);
     state.shown[id] = (state.shown[id] || 0) + 1;
-    stack.push({ scene: scene, closingPlayed: false });
+    stack.push({ scene: scene, closingPlayed: false, opts: effectiveOpts(scene) });
     var headLines = expandLines(scene, state, ctx);
     /* v251 開示入口 variant: 深める/糸/出来事の once 場面では、
        態度の寄りに応じた入口の言い回し（AT-E-*）を頭に付ける。
@@ -44568,15 +46389,21 @@ function createPlayback(scenes, state, ctx, startId, startArt) {
       }
     }
     var seg = makeSegment(scene, 'head', headLines, scene);
-    if ((scene.opts || []).length) {
-      seg.opts = scene.opts.map(function (o) { return { t: o.t, kind: o.kind || null }; });
+    var effOpts = stack[stack.length - 1].opts;
+    if (effOpts.length) {
+      seg.opts = effOpts.map(function (o) { return { t: o.t, kind: o.kind || null }; });
     }
     segment = seg;
   }
   function completeScene(frame, isRoot) {
     var s = frame.scene;
     if (s.once || isRoot) { /* 追い場面単体は done に入れない（§4.1 推奨） */
-      if (!state.done[s.id]) { state.done[s.id] = true; state.doneVisit[s.id] = state.visitCount; }
+      if (!state.done[s.id]) {
+        state.done[s.id] = true; state.doneVisit[s.id] = state.visitCount;
+        /* v258: 別日条件（afterDays）用に消化日も残す */
+        if (!state.doneDate) state.doneDate = {};
+        state.doneDate[s.id] = (ctx && ctx.today) || state.lastVisitDate || null;
+      }
     }
     (FLAG_ON_DONE[s.id] || []).forEach(function (f) { state.flags[f] = true; });
     (s.setf || []).forEach(function (f) { state.flags[f] = true; });
@@ -44615,7 +46442,8 @@ function createPlayback(scenes, state, ctx, startId, startArt) {
       closeCurrent(); return segment;
     },
     choose: function (i) {
-      var frame = stack[stack.length - 1], s = frame.scene, o = (s.opts || [])[i];
+      var frame = stack[stack.length - 1], s = frame.scene,
+        o = (frame.opts || s.opts || [])[i];
       if (!o) throw new Error('選択肢が無い: ' + s.id + '[' + i + ']');
       /* 効果（§4.5/§4.6/§5.4/§5.5） */
       if (o.kind !== 'reason' && o.d) /* 理由選択では好感度を動かさない（§8.1-6 推奨）。上限100 */
@@ -44642,7 +46470,16 @@ var TP_BAND_IDS = { low: ['TP-1-01','TP-1-02','TP-1-03','TP-1-04'],
   mid: ['TP-1-05','TP-1-06','TP-1-07','TP-1-08'],
   high: ['TP-1-09','TP-1-10','TP-1-11','TP-1-12'],
   top: ['TP-1-13','TP-1-14','TP-1-15','TP-1-16','TP-1-17'] };
-function memoTextOf(scene) {
+function memoTextOf(scene, state, ctx) {
+  /* v258: 回答で手帳文が変わるメモ（Z06/Z08/Z10）。該当が無ければ
+     従来どおり note の手帳文。 */
+  if (state && (scene.memoVariants || []).length) {
+    for (var i = 0; i < scene.memoVariants.length; i++) {
+      var v = scene.memoVariants[i];
+      if (lineGroupOk(v, state, ctx || {})) return v.text;
+    }
+    return null;
+  }
   var m = (scene.note || '').match(/手帳文「([^」]+)」/);
   return m ? m[1] : null;
 }
@@ -44685,6 +46522,14 @@ function classifyTypeReason(text) {
 function notebookTextFromTemplate(byId, result, reasonText) {
   var t = byId[result === 'hit' ? 'N1-3-7-hit' : 'N1-3-7-miss'];
   if (!t || !t.lines || !t.lines.length) return null;
+  /* v258: S18/S19 手帳文は確かめた事実で選ぶ（理由文の語で判定。
+     該当が無ければ汎用行）。 */
+  if (reasonText && (t.notebookVariants || []).length) {
+    for (var i = 0; i < t.notebookVariants.length; i++) {
+      var v = t.notebookVariants[i];
+      if (v.match && new RegExp(v.match).test(reasonText)) return v.text;
+    }
+  }
   var text = t.lines.join('');
   if (text.charAt(0) === '「' && text.charAt(text.length - 1) === '」')
     text = text.slice(1, -1);
@@ -44703,13 +46548,39 @@ function startConsult(scenes, templates, routes, state, opts) {
   var score = opts.score == null ? 50 : opts.score;
   var rng = opts.rng || Math.random;
   var art = opts.startArt || DEFAULT_ART.consult;
+  /* v258: S02〜S04 診断文はコーデ内訳で選ぶ。UI から items と
+     属性解決（catalog/s2attr/neutral）が渡れば集計し、渡らなければ
+     内訳不足の汎用文に落ちる。判定は近似（レポート明記）。 */
+  var breakdown = opts.breakdown || null;
+  if (!breakdown && opts.outfitItems && opts.outfitItems.length) {
+    var g = consultAggregate(opts.outfitItems, {
+      catalog: opts.catalog, s2attr: opts.s2attr, neutral: opts.neutral });
+    if (g) {
+      var prices = opts.outfitItems.map(function (x) {
+        return (x && typeof x.price === 'number') ? x.price : 0;
+      }).filter(function (x) { return x > 0; });
+      var minPrice = prices.length ? Math.min.apply(null, prices) : 0;
+      breakdown = {
+        color_compete: g.strongFams >= 3,
+        big_pattern: g.pat2 >= 2,
+        formal_rough: g.formal90 >= 1 && g.comfy >= 1,
+        shoes_isolated: g.strongFams === 1 && g.strongFamCount === 1,
+        loose_waist: g.hasVolume && g.styleMax >= 2,
+        same_tone: g.neutralRatio >= 0.8 && g.strongFams <= 1,
+        echo_color: g.strongFams === 1 && g.strongFamCount === 2,
+        strong_pattern_quiet: g.pat2 === 1 && g.neutralRatio >= 0.6,
+        cheap_link: minPrice > 0 && minPrice <= 5000 && g.total >= 30000
+      };
+    }
+  }
   function segOf(id) {
     var s = byId[id]; art = resolveArt(s, art);
-    var arts = lineArts(s.lines || [], s, art);
+    var rawLines = expandLines(s, state, { breakdown: breakdown });
+    var arts = lineArts(rawLines, s, art);
     if (arts.length) art = arts[arts.length - 1];
     state.shown[id] = (state.shown[id] || 0) + 1;
     return { sceneId: id, phase: 'consult',
-      lines: (s.lines || []).map(function (text, i) { return { text: text, art: arts[i] }; }), opts: null };
+      lines: rawLines.map(function (text, i) { return { text: text, art: arts[i] }; }), opts: null };
   }
   var band = templateBand(score);
   var intentId = 'N1-3-3-' + band;
@@ -44787,12 +46658,15 @@ function startConsult(scenes, templates, routes, state, opts) {
       } else {
         state.flags.notebook_miss_recorded = true;
         var memo = scenes.filter(function (s) {
-          return isNotebookMemo(s) && !state.done[s.id] && memoTextOf(s);
+          return isNotebookMemo(s) && !state.done[s.id] &&
+            memoTextOf(s, state, {});
         })[0];
         if (memo) { /* 手帳メモ場面（TP-2-01〜08）を書く瞬間として再生し、その手帳文を記録 */
           out.push(segOf(memo.id));
           state.done[memo.id] = true; state.doneVisit[memo.id] = state.visitCount;
-          notebookText = memoTextOf(memo); notebookSource = 'memo';
+          if (!state.doneDate) state.doneDate = {};
+          state.doneDate[memo.id] = state.lastVisitDate || null;
+          notebookText = memoTextOf(memo, state, {}); notebookSource = 'memo';
           addNotebook(state, notebookText, 'miss');
         } else {
           notebookText = notebookTextFromTemplate(byId, result, o.t);
@@ -44965,7 +46839,8 @@ var api = { ART_KEYS: ART_KEYS, POSE_DEFAULT: POSE_DEFAULT, DEFAULT_ART: DEFAULT
   FLAG_ON_DONE: FLAG_ON_DONE, DELAYED: DELAYED, ENDGAME: ENDGAME, WARM_GREETING_DONE: WARM_GREETING_DONE,
   seasonFlags: seasonFlags, flagOn: flagOn, eligible: eligible, trapAllowed: trapAllowed,
   pickTalkScene: pickTalkScene, INTRO_ORDER: INTRO_ORDER, greetingSceneId: greetingSceneId,
-  expandLines: expandLines, createPlayback: createPlayback, startConsult: startConsult,
+  expandLines: expandLines, lineGroupOk: lineGroupOk,
+  createPlayback: createPlayback, startConsult: startConsult,
   templateBand: templateBand, tpBand: tpBand, TP_BAND_IDS: TP_BAND_IDS, memoTextOf: memoTextOf,
   CONSULT_TYPE_IDS: CONSULT_TYPE_IDS, READ_PHRASE: READ_PHRASE,
   reasonTypeForOutfit: reasonTypeForOutfit, classifyTypeReason: classifyTypeReason,
@@ -45684,7 +47559,8 @@ function roomStartVisit(countVisit) {
   if (!E) { roomShowMenu(); return; }
   if (countVisit) roomState.visitCount = (roomState.visitCount || 0) + 1;
   roomCtx = { season: E.seasonFlags(new Date()), trapThisVisit: false,
-    wearingCoat: undefined, afterglow: false, turn: false };
+    wearingCoat: undefined, afterglow: false, turn: false,
+    today: roomToday(), weekday: new Date().getDay() };
   roomVisit = { affinityAtStart: roomState.affinity || 0, topics: 0, acted: false };
   roomSyncPlayerName();
   roomSave();
@@ -46287,7 +48163,7 @@ function roomConsultDone() {
 function roomConsultShown(items) {
   if (!roomEnabled()) return;
   if (!roomState) roomState = roomLoad();
-  let overall = null, wearingCoat = undefined, prices = [], consultAxis = null;
+  let overall = null, wearingCoat = undefined, prices = [], consultAxis = null, outfitItems = [];
   try {
     const it = items || (typeof closetItems === 'function' ? closetItems() : null);
     if (it) {
@@ -46305,6 +48181,7 @@ function roomConsultShown(items) {
       const tops = it[0];
       const name = tops && (tops.name || tops.title || '');
       if (name) wearingCoat = /コート/.test(name);
+      outfitItems = it.slice();
       prices = it.map((x) => (x && typeof x.price === 'number') ? x.price : 0)
         .filter((x) => x > 0);
     }
@@ -46317,7 +48194,7 @@ function roomConsultShown(items) {
     } catch (e) {}
   }
   roomPendingReturn = { overall: overall, wearingCoat: wearingCoat, prices: prices,
-    consultAxis: consultAxis };
+    consultAxis: consultAxis, outfitItems: outfitItems };
   const bar = roomEl('roomReturnBar');
   if (bar) bar.hidden = false;
 }
@@ -46343,7 +48220,8 @@ function roomReturnToMenu() {
   if (!roomVisit) roomVisit = { affinityAtStart: roomState.affinity || 0, topics: 0, acted: false };
   if (!roomCtx) {
     const E = roomE();
-    roomCtx = { season: E ? E.seasonFlags(new Date()) : {}, trapThisVisit: false };
+    roomCtx = { season: E ? E.seasonFlags(new Date()) : {}, trapThisVisit: false,
+      today: roomToday(), weekday: new Date().getDay() };
   }
   roomShowMenu('他には何か用？');
 }
@@ -46360,7 +48238,8 @@ function roomReturnNext() {
   if (!roomState) roomState = roomLoad();
   if (!roomVisit) roomVisit = { affinityAtStart: roomState.affinity || 0, topics: 0, acted: true };
   const E = roomE();
-  if (!roomCtx) roomCtx = { season: E.seasonFlags(new Date()), trapThisVisit: false };
+  if (!roomCtx) roomCtx = { season: E.seasonFlags(new Date()), trapThisVisit: false,
+    today: roomToday(), weekday: new Date().getDay() };
   roomCtx.wearingCoat = pend.wearingCoat;
   roomSyncPlayerName();
   // 相談由来の軸記録の合流（axisConsultEvidence が空のままにならない経路）
@@ -46371,7 +48250,10 @@ function roomReturnNext() {
   roomRenderTierMotif();
   const consult = E.startConsult(roomScenes(), roomTemplates(), roomRoutes(),
     roomState, { score: pend.overall, rng: Math.random, startArt: roomArtKey,
-      outfit: { prices: pend.prices || [] } });
+      outfit: { prices: pend.prices || [] }, outfitItems: pend.outfitItems || [],
+      catalog: typeof catalog !== 'undefined' ? catalog : null,
+      s2attr: typeof s2attr === 'function' ? s2attr : null,
+      neutral: typeof S2_NEUTRAL !== 'undefined' ? S2_NEUTRAL : null });
   const home = roomEl('roomHome');
   if (home) {
     home.dataset.consultMain = consult.mainId || '';
