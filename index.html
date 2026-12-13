@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v264"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v265"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -13508,7 +13508,7 @@ function itemTypeName(item,slot){
  const fb=['トップス','ボトムス','シューズ','バッグ','アクセサリー'];
  return fb[slot!=null?slot:4]||'アイテム';
 }
-function itemShortRef(item,slot){ return (item?item.brand:'')+'の'+itemTypeName(item,slot); }
+function itemShortRef(item,slot){ const b=String((item&&item.brand)||'').trim(); const t=itemTypeName(item,slot); /* v265 採点台詞: 長いブランドは会話では省き服種だけ言う（カード名は不変） */ return (b&&b.length<=18&&b.split(/\s+/).length<=3)?b+'の'+t:'この'+t; }
 // Display name for item CARDS / catalog list / detail title (2026-11-24):
 // review text already used cleaned names, but cards and the 図鑑 showed the
 // raw keyword-stuffed product names (e.g. coca's 「ハット メンズ バケット
@@ -14217,7 +14217,7 @@ const SMITTEN_MAX_CLOSE=['ねえ、お願い。……これからも、私をド
 const FLUTTER_OPEN=['すごく良いわよ、これ。……参ったわ、文句が浮かばないの。','……あら。困ったわね、私、文句が見つからないの。','ちょっと、どうしたの今日。……良い意味でよ？　良い意味で言ってるの。','認めるわよ、参ったわ。今日のあんた、冴えすぎじゃない。','待って、今の、もう一回見せて。……確認よ、確認。仕事の確認。','……ドキドキ、してるかも。いえ、仕事として言ってるのよ？　仕事として。','あらら。今日のあんた、ちょっと反則じゃない？','……服の話をしてたはずなのに。この一式に見入ってしまうのよ。','今日のあんたは知らない顔してるじゃない。','あら。……キミから、目が離せないのよ。服の話よ？　……たぶん。','……もっとあんたのこと、知りたくなってきたじゃない。仕事が、手につかないの。','知らなかったあんたの顔、もっと見たくなってるのよ、私。','ねえ。……あんたを見てると、先輩の顔が保てないの。ドキドキ、バレてる？'];
 const FLUTTER_CLOSE=['合格よ。……合格、以上の何かよ、これ。','次も期待しちゃうじゃない。……期待してるわよ、本当はね。','ふふ。今日は私、機嫌がいいわよ。あんたのおかげでね。','認めたくないけど、認めるわ。……好きよ、この感じ。','プロとしては冷静でいたいんだけどね。……無理だったわ、今日は。','この調子で来て。私、楽しみにしちゃうから。','合格よ。……キミが、ちょっと気に——ううん、仕事の話よ？　仕事の。','次も来て。……あんたのセンス、もっと見たいの。……見せて、ね？','ふふ。あんたって、油断ならない人ね。……良い意味で、ドキドキしたわよ。','今日のことは内緒ね。……私があんたにドキッとしたことも、内緒。','認めるわ。服も、あんたも。……今日はここまで。続きは次回ね。'];
 const APPROVE_OPEN=['成立してるわよ。ちゃんと一式の顔をしてるじゃない。','悪くないわよ。あと一歩で、もっと良くなるわ。','まとまってるじゃない。悪くないわよ。','うん、今日のあんたはちゃんとしてるわね。','文句は少ないわよ。及第点、あげるわ。','悪くないのよ。決め手が一つあれば、化けたのにね。','成立してるわよ。一式として筋が通ってるじゃない。','悪くないわ。筋は通ってるのよ。','信頼できる組み方ね、今日のあんたは。','まとまりは本物よ。あとは華の足し方だけね。','及第点はあげるわよ。文句が少ないもの。','基礎が効いてるわよ。ちゃんと組めてるじゃない。'];
-const BORED_OPEN_RICH=['悪くないわよ。でも、お金はかかってるのに印象が残らないの。','上品ね。でも、休日の顔なのよ。表紙の顔じゃないわ。','上質な品は揃ってるわよ。でも、見せ場が欲しいわね。','お金は使ってるのよ。なのに、音がしないの。','お金はかかってるのよ。でも、印象が薄いの。','品は良いわよ。良すぎて、事件が起きないの。'];
+const BORED_OPEN_RICH=['悪くないわよ。でも、お金はかかってるのに印象が残らないの。','上品ね。普段着としてはいいけど、印象に残る一品が欲しいわ。','上質な品は揃ってるわよ。でも、見せ場が欲しいわね。','一品ずつ見れば上質よ。でも、合わせると何を見せたいのか分かりにくいわ。','お金はかかってるのよ。でも、印象が薄いの。','品は良いわよ。良すぎて、事件が起きないの。'];
 const BORED_OPEN=['悪くないわよ。でも、事件は何も起きてないわね。','平和ね。平和すぎて、途中で時計を見ちゃったわよ。','安心しすぎて、眠くなったわよ。……退屈とは言ってないわよ。','無難ね。もう少しアクセントが欲しいわ。','破綻はないわよ。……見せ場もないけどね。','悪くないのよ。ただ、記憶に残らないタイプね。','悪くないわよ。拍手の出番がないだけでね。','平和ね。……他に言葉が浮かばないのよ。','破綻なし、事件なし。今日はそれだけね。','普通ね。普通って、こういうことなのよ。'];
 const EXASP_OPEN=['うるさいわよ、これ。全員が主役を張ってるの。','個性が渋滞してるわよ。一人ずつは悪くないのに。','騒がしいのよ。服同士が譲り合ってないじゃない。','気持ちが先行しすぎね。服が追いついてないわよ。','一品ずつは個性的よ。集まると、ただうるさいの。'];
 const SCOLD_OPEN=['ダメね、これは。はっきり言うわよ、合ってないの。','何これ。組み合わせ、考えたとは思えないわよ。','これは通せないわよ。冷静に見て、変でしょ。','品物は悪くないのよ。合わせ方が雑なの。','褒める場所を探したけど、時間がかかったわよ。','通せないわね。理由を言うから、聞きなさい。'];
@@ -14241,10 +14241,10 @@ const RAGE3_CLOSE=['伝説級に却下よ。まず深呼吸して、全部組み
 // reach smitten; at 85+ these pools take precedence over the standard
 // praise/flutter pools (and over the band pools, which stop at 84).
 const DAILY_PRAISE_OPEN=['ランウェイの服じゃないわよ。でもね、こういう普段着が、いちばん好きだったりするの。','派手さはないわよ。でも、毎日着たくなる顔してるじゃない。','これ、日常の勝ち組ね。騒がないのに、ちゃんと素敵なのよ。','普段着の理想形って、こういうのよ。力んでないのに、決まってる。','毎日の服ってね、結局こういうのが一番頼りになるのよ。好きよ、これ。','特別な日の服じゃないわ。でも、毎日に寄り添う強さがあるのよ。','地味？　違うわよ。日常をちゃんと格好よくするって、一番難しいの。'];
-const DAILY_PRAISE_POINT=['推しは__HERO__ね。毎日の相方にちょうどいい顔してるのよ。','__FACT__。普段着の完成度って、こういう地味な上手さなの。','__HERO__を中心に、無理のない普段着が組めてるのよ。好印象よ。','決め手は__FACT__。毎日使うものほど、こういう確かさが効くのよ。','__HERO__の選び方、生活のセンスが出てるわね。好きよ、こういうの。','__FACT__。派手な事件はないけど、毎日の満足度は高いはずよ。'];
+const DAILY_PRAISE_POINT=['__HERO__が好きね。あたしなら、普段着にも取り入れるわ。','__FACT__。普段着の完成度って、こういう地味な上手さなの。','__HERO__を中心に、無理のない普段着が組めてるのよ。好印象よ。','決め手は__FACT__。毎日使うものほど、こういう確かさが効くのよ。','__HERO__の選び方、生活のセンスが出てるわね。好きよ、こういうの。','__FACT__。派手な事件はないけど、毎日の満足度は高いはずよ。'];
 const DAILY_PRAISE_CLOSE=['この普段着、長く付き合えるわよ。大事に着なさい。','合格よ。……いえ、日常着としては、かなり上位の合格ね。','明日の朝も、迷わず手に取る一式よ。そういうのが強いの。','特別じゃない日の味方。そういう服が一番好きだったりするのよ。','毎日見ても飽きないって、才能よ。この調子でいらっしゃい。','普段着でここまで決める人、信用できるわ。次も期待してるわよ。'];
 const DAILY_FLUTTER_OPEN=['待って。……普段着に、ドキドキさせられてる私がいるのよ。','毎日の服で、こんなに目が離せなくなるなんて。……反則よ。','あら。……この普段着、ちょっと好きすぎるかも。仕事の話よ？','日常の服でこの破壊力。……キミ、普段からこんな感じなの？','ふふ。……毎朝これで現れたら、私、困るわよ。良い意味でね。','待って、今のもう一回。……普段着の確認よ、確認。……たぶん。'];
-const DAILY_FLUTTER_POINT=['推しは__HERO__ね。毎日の相方にしたら、ちょっと自慢したくなる顔よ。','__FACT__。普段着でここまでやる人、なかなかいないわよ。','__HERO__の選び方。……一緒に暮らす服を選ぶセンスって、こういうのよね。','決め手は__FACT__。日常の積み重ねが、一番その人を表すのよ。','__HERO__、毎日見たいわ。……服の話よ。服の。……たぶん。','__FACT__。地味な上手さに、ドキッとしたわよ。'];
+const DAILY_FLUTTER_POINT=['__HERO__、いいね。こういう一品があると、いつもの服で出かけるのも楽しみになる。','__FACT__。普段着でここまでやる人、なかなかいないわよ。','__HERO__の選び方。……一緒に暮らす服を選ぶセンスって、こういうのよね。','決め手は__FACT__。日常の積み重ねが、一番その人を表すのよ。','__HERO__、毎日見たいわ。……服の話よ。服の。……たぶん。','__FACT__。地味な上手さに、ドキッとしたわよ。'];
 const DAILY_FLUTTER_CLOSE=['ふふ。……あんたの日常、ちょっと覗いてみたくなったじゃない。','次も素敵な普段着を見せて。……楽しみにしてるね。','毎日のあんた、素敵なのね。……服の話から逸れたわね。でも本当よ。','認めるわ。普段着のあんたに、ちょっとドキドキしたかも。……仕事の話よ？','この調子でいらっしゃい。あんたの日常のファンになりそうよ、私。','ふふ。今日は帰すけど、明日もその普段着で来て。見たいの。'];
 // --- Mid-range BAND pools (2026-11-24 20:26): five score bands with
 // unmistakably different voices. Each band has a signature word that appears
@@ -14273,7 +14273,7 @@ const BAND_POOLS={
 }},
 2:{std:{
  open:['悪くないのよ。でも、物足りない。あと一歩が遠いの。','うん、成立はしてる。でも物足りないのよ、決め手が。','物足りないわね。嫌いじゃないのに、好きにもなれない。','物足りないのよ、本当に。惜しさの正体、言ってあげるわ。','届かないわけじゃないの。でも、物足りない。この差が悔しいのよ。','中途半端って言葉が浮かぶわね。物足りないのよ、あと少し。'],
- push:['良い点はこれ。__FACT__。でも、__MINUS__。この差が物足りなさの正体よ。','__FACT__。それが良い点ね。でも、__MINUS__。惜しいのよ。','中心は__HERO__ね。悪くないのよ。ただ、__MINUS__。あと一歩ね。','__MINUS__。そこが、ずっと引っかかってるの。__FACT__。それだけじゃ、届かないわ。','救いはこれ。__FACT__。でも主役の__HERO__が、まだ本領を出してない顔なのよ。','__FACT__。良い材料はあるの。組み上げが、あと一歩なのよ。'],
+ push:['良い点はこれ。__FACT__。でも、__MINUS__。この差が物足りなさの正体よ。','__FACT__。それが良い点ね。でも、__MINUS__。惜しいのよ。','中心は__HERO__ね。悪くないのよ。ただ、__MINUS__。あと一歩ね。','__MINUS__。そこが、ずっと引っかかってるの。__FACT__。それだけじゃ、届かないわ。','__FACT__。でも、__HERO__の良さが、今の合わせ方だと伝わらないわ。','__FACT__。良い材料はあるの。組み上げが、あと一歩なのよ。'],
 },
  sharp:{
  open:['物足りない、どころじゃないわ。喧嘩の仲裁から疲れたのよ。','成立してないのよ。物足りない以前の問題ね。','うーん、物足りない。足りないのは、全体をまとめる工夫かしら。','物足りないわね。惜しい場所を探す方が大変なくらいよ。','物足りないわね。主張だけは一人前なのにね。','物足りないわね。喧嘩の中途半端さほど、見てて疲れるものはないのよ。'],
@@ -14317,7 +14317,7 @@ const BORED_BAND={
 },
 4:{open:['認めるわ、普段着としては上位よ。事件はないけどね。','認めるわ。無難なのに、ちゃんと決まってるじゃない。','認める。平和なのに、品があるのよ、これ。','認めるわよ。退屈なはずなのに、悪くないのが不思議ね。','認めるわ。普段着の上位って、こういう静かさよ。','認める。決まってるのに、騒がないのよ、これ。','認めるわよ。無難の皮をかぶった実力派ね。','認める。平和なのに、品の良さが滲むのよ。'],
 },
-5:{open:['上出来な普段着よ、これ。事件はないけど、完成度は本物ね。','上出来。無難の到達点って、こういう顔なのよ。','上出来よ。平和なのに、この品の良さは事件ものよ。','上出来な一式ね。普段着の格が違うわ。','上出来よ。静かなのに、完成度が追いついてるわ。','上出来な普段着ね。騒がない強さってやつよ。','上出来。これ、普段着の優等生って顔ね。','上出来よ。平和と品が両立してるの、珍しいわ。'],
+5:{open:['上出来な普段着よ、これ。事件はないけど、完成度は本物ね。','上出来。派手じゃないけど、一式としてちゃんとまとまってるわ。','上出来よ。平和なのに、この品の良さは事件ものよ。','上出来な一式ね。普段着の格が違うわ。','上出来よ。静かなのに、完成度が追いついてるわ。','上出来な普段着ね。騒がない強さってやつよ。','上出来。これ、普段着の優等生って顔ね。','上出来よ。平和と品が両立してるの、珍しいわ。'],
 }
 };
 // Quiet-victory variant (v24 S3): PLAIN outfits at 95+ keep the bored
@@ -14346,14 +14346,14 @@ const BORED_QUIET95_CLOSE=['普段着としては文句なし。そのまま着�
 // only at 90+ (flutter: an occasional slip, smitten: about half the
 // address lines, MAX: predominant, daily praise: never).
 const CLOSET_OPEN_LOW=['相談ね。……ふーん、じゃあ正直に言うわよ。隠し事なしでね。','相談ね。……いいわ、見せて。コーデって、その人が出るのよ。','わざわざ持ってきたのね。……うん、正直に診るわよ。覚悟して聞きなさい。','相談ね。……ふーん、じゃあ正直に言うわよ。','相談に来たからには、本音で言うわよ。……まず見せて。'];
-const CLOSET_OPEN_MID=['相談ね。……うん、一緒に見ていきましょう。見せて。','相談ね。……あら、見る目が育ってきたじゃない。','持ってきたのね。……いいわ、プロの目で診てあげる。','一式、持ってきたのね。……ふふ、相談相手に私を選ぶセンスは認めるわ。'];
+const CLOSET_OPEN_MID=['相談ね。……うん、一緒に見ていきましょう。見せて。','相談ね。……あら、見る目が育ってきたじゃない。','持ってきたのね。……いいわ、プロの目で診てあげる。','一式、持ってきたのね。……ふふ、相談相手にあたしを選ぶセンスは認めるわ。'];
 const CLOSET_OPEN_HIGH=['どこで見つけたの、こんな一式。……教えた覚え、ないんだけど。','持ってきたの？　……ふーん、見ない間に上手くなったじゃない。','相談のつもりで来たの？　……この出来なら、太鼓判を押しに来たようなものね。','見せに来たのね。……うん、あんたの成長、ちゃんと出てるわよ。'];
 const CLOSET_OPEN_BORED=['平和な相談ね。まず見せて。','相談ね。……うん、破綻のない一式を持ってきたわね。','普段着、見せに来たのね。……ふーん、正直に言うわよ。'];
-const CLOSET_OPEN_FLUTTER=['相談のつもりで来たの？　……ごめん、今、仕事の顔が保ててないかも。','……わざわざ、見せに来たの？　……うん、見てる。ドキドキしながら、見てる。','持ってきたのね。……待って、心臓の準備がまだなの。','見せに来たの？　……キミのセンス、今日は一段違うみたい。','相談ね。……ふふ、プロの顔で聞くつもりだったのに。無理そう。'];
-const CLOSET_OPEN_SMITTEN=['……わざわざ、見せに来たの？　……うん、見てる。ちゃんと見てるよ。','キミが持ってきたの、これ。……すごい。ほんとにすごい。','相談、のつもりだった？　……ごめん、もう仕事の顔できないや。','……見せに来たの？　……うん。キミのセンス、今日は目が離せない。','わざわざ、私に見せに来たの？　……ドキドキする。どうしてくれるの。'];
-const CLOSET_OPEN_MAX=['……見せに来たの？　……うん。見てる。ずっと見てる。','キミが持ってきたの。……すごい。言葉、出ないや。','相談、もういいの。……キミの隣、空いてる？','……わざわざ、私のために持ってきたの？　……うん、察して。言わない。'];
+const CLOSET_OPEN_FLUTTER=['相談ね。……待って、先にこの合わせをよく見せて。','……わざわざ、見せに来たの？　……うん、見てる。ドキドキしながら、見てる。','持ってきたのね。……待って、心臓の準備がまだなの。','持ってきたの？　いいね。まずこの一品から見せて。','相談ね。……ふふ、プロの顔で聞くつもりだったのに。無理そう。'];
+const CLOSET_OPEN_SMITTEN=['……わざわざ、見せに来たの？　……うん、見てる。ちゃんと見てるよ。','持ってきたの、これ。……すごい。ほんとにすごい。','相談ね。……待って、先にこの合わせをよく見せて。','……見せに来たの？　……うん。あんたのセンス、今日は目が離せない。','わざわざ、あたしに見せに来たの？　……ドキドキする。どうしてくれるの。'];
+const CLOSET_OPEN_MAX=['……見せに来たの？　……うん。見てる。ずっと見てる。','あんたが持ってきたの。……すごい。言葉、出ないや。','相談、もういいの。……あんたの隣、空いてる？','……わざわざ、あたしのために持ってきたの？　……うん、察して。言わない。'];
 const CLOSET_OPEN_DAILY_PRAISE=['普段着、見せに来たのね。……うん、こういうの、好きだよ。','相談ね。……普段着でこの完成度、出せる人なかなかいないわよ。','見せに来たのね。……ランウェイじゃないけど、毎日の顔してる。良い顔。'];
-const CLOSET_OPEN_DAILY_FLUTTER=['普段着を、わざわざ見せに来たの？　……ドキドキしてる、私。','相談のつもりが、困ったな。……キミの普段着、目が離せないの。','相談のつもりで来たのに、普段着でこんなにドキドキさせるなんて。……反則だよ。'];
+const CLOSET_OPEN_DAILY_FLUTTER=['普段着を、わざわざ見せに来たの？　……ドキドキしてる、あたし。','相談のつもりが、困ったな。……あんたの普段着、目が離せないの。','相談のつもりで来たのに、普段着でこんなにドキドキさせるなんて。……反則だよ。'];
 const CLOSET_RAGE_OPEN_MILD=['見せに来たのは、これ？　……まず、そこよ、そこ。理由、言うわよ。','わざわざ持ってきたのね。……その一点だけは、見逃せないわ。','相談に来たからには正直に言うわよ。……そこ、ダメ。理由はこれ。'];
 const CLOSET_RAGE_OPEN_HOT=['わざわざ持ってきてこれ？　……ふざけないで。理由から言うわよ。','自信満々で持ってきたの？　……信じられない。まず理由、聞きなさい。','相談？　……これは説教の案件ね。理由、一個ずつ言うわよ。'];
 // v142: the gacha-doorway openings. The same consultation entered
@@ -14367,11 +14367,11 @@ const GACHA_OPEN_LOW=['引いたばかりのコーデね。……ふーん、じ
 const GACHA_OPEN_MID=['引いたばかりのコーデね。……うん、一緒に見ていきましょう。','引いたばかりの一式ね。……あら、なかなかの手応えじゃない。','引いたばかりのコーデね。……ふふ、診せてもらうわよ。'];
 const GACHA_OPEN_HIGH=['引いたばかりのコーデね。……どこで見つけたの、こんな一式。……教えた覚え、ないんだけど。','引いたばかりで、これ？　……ふーん、今日のあんた、持ってるじゃない。','引いたばかりのコーデね。……この出来なら、太鼓判を押しに来たようなものね。'];
 const GACHA_OPEN_BORED=['引いたばかりのコーデね。……うん、破綻のない一式だわ。','普段着、引いたばかりのコーデね。……ふーん、正直に言うわよ。','引いたばかりの一式ね。……平和な引きだったわね。'];
-const GACHA_OPEN_FLUTTER=['引いたばかりのコーデね。……ごめん、今、仕事の顔が保ててないかも。','……引いたばかり、よね？　……うん、見てる。ドキドキしながら、見てる。','引いたばかりのコーデね。……ふふ、プロの顔で聞くつもりだったのに。無理そう。'];
-const GACHA_OPEN_SMITTEN=['……引いたばかり、よね。……うん、見てる。ちゃんと見てるよ。','キミが引いたの、これ。……すごい。ほんとにすごい。','引いたばかりのコーデね。……ごめん、もう仕事の顔できないや。'];
-const GACHA_OPEN_MAX=['……引いたばかり、よね？　……うん。見てる。ずっと見てる。','キミが引いたの。……すごい。言葉、出ないや。','引いたばかりを、そのまま私に渡すなんて。……うん、察して。言わない。'];
+const GACHA_OPEN_FLUTTER=['今引いた一式ね。……待って、先にこの合わせをよく見せて。','……引いたばかり、よね？　……うん、見てる。ドキドキしながら、見てる。','引いたばかりのコーデね。……ふふ、プロの顔で聞くつもりだったのに。無理そう。'];
+const GACHA_OPEN_SMITTEN=['……引いたばかり、よね。……うん、見てる。ちゃんと見てるよ。','今引いた一式ね。いいね。まずこの一品から見せて。','今引いた一式ね。……待って、先にこの合わせをよく見せて。'];
+const GACHA_OPEN_MAX=['……引いたばかり、よね？　……うん。見てる。ずっと見てる。','あんたが引いたの。……すごい。言葉、出ないや。','引いたばかりを、そのままあたしに渡すなんて。……うん、察して。言わない。'];
 const GACHA_OPEN_DAILY_PRAISE=['普段着、引いたばかりのコーデね。……うん、こういうの、好きだよ。','引いたばかりのコーデね。……普段着でこの完成度、なかなか引けないわよ。','引いたばかりの一式ね。……ランウェイじゃないけど、毎日の顔してる。良い顔。'];
-const GACHA_OPEN_DAILY_FLUTTER=['普段着、引いたばかりのコーデね。……ドキドキしてる、私。','引いたばかりのはずなのに、困ったな。……キミの普段着、目が離せないの。'];
+const GACHA_OPEN_DAILY_FLUTTER=['普段着、引いたばかりのコーデね。……ドキドキしてる、あたし。','引いたばかりのはずなのに、困ったな。……あんたの普段着、目が離せないの。'];
 const GACHA_RAGE_OPEN_MILD=['引いたのは、これ？　……まず、そこよ、そこ。理由、言うわよ。','引いたばかりの一式ね。……その一点だけは、見逃せないわ。','診てほしいって言うからには正直に言うわよ。……そこ、ダメ。理由はこれ。'];
 const GACHA_RAGE_OPEN_HOT=['引いて、これ？　……ふざけないで。理由から言うわよ。','引いたばかりの一式で、これ？　……信じられない。まず理由、聞きなさい。','これは説教の案件ね。理由、一個ずつ言うわよ。'];
 const GACHA_COACH_NONE=['直すところ、ない。……そのまま、世に出して。','アドバイス？　……ないよ。引いた瞬間から完成してた。'];
@@ -14769,13 +14769,13 @@ function outfitReview(items,score,mode){
   if(plusKind&&PERSONA_PLUS_V[plusKind])for(const p of PERSONA_PLUS_V[plusKind])cands.push(p);
   if(r.bestPair)cands.push(r.bestPair+'の合わせ方が上手い');
   if(colorDesc)cands.push(colorDesc+'が全体を締めてる');
-  if(bonusBrand)cands.push(bonusBrand.value+'で揃えた安心感がある');
+  if(bonusBrand)cands.push((bonusBrand.value.length<=18&&bonusBrand.value.split(/\s+/).length<=3?bonusBrand.value+'で揃えた安心感がある':'同じブランドで揃えた統一感がある'));
   if(bonusStyle)cands.push('テイストの揃い方が気持ちいい');
   return cands;
  };
  const priceAngle=score.tier==='cheap'?'この値段でこの仕上がり、計算が上手すぎる':score.tier==='mid'?'値段と見た目がちゃんと釣り合ってる':'高いだけのことはある。値段に負けてない';
  const minusPhrase=minusKind&&PERSONA_MINUS_V[minusKind]?pick(PERSONA_MINUS_V[minusKind],2):null;
- const worstLine=()=>r.worstPair?pick(['特に'+r.worstPair+'。ここ、完全に他人行儀なのよ。','特に'+r.worstPair+'、まだ初対面同士の顔してるわよ。','特に'+r.worstPair+'。ここが一番の喧嘩どころよ。','特に'+r.worstPair+'。ここだけ別の現場なのよ。','特に'+r.worstPair+'。足並みが一番揃ってないのは、ここよ。'],2):null;
+ const worstLine=()=>r.worstPair?pick(['特に'+r.worstPair+'。ここ、完全に他人行儀なのよ。','とくに'+r.worstPair+'。それぞれは悪くないけど、合わせるとちぐはぐに見えるわ。','特に'+r.worstPair+'。ここが一番の喧嘩どころよ。','特に'+r.worstPair+'。ここだけ別の現場なのよ。','特に'+r.worstPair+'。足並みが一番揃ってないのは、ここよ。'],2):null;
  // template fillers for the DAILY / BAND point lines
  const factStr=(()=>{const c=factCandidates();return c.length?pick(c,2):'全体のバランスは取れてる';})();
  // Weakest-axis wording gate (v24 S2): 「全体の方向がそろってない」 is an
@@ -18577,6 +18577,8 @@ function soundStatus() {
  * v259 いのり改稿12を組み込み（build/inori-revision12-v259.py）。
  *   冒頭01〜05差し替え、P03〜P06追加、中盤・終幕の精密化。
  * v259 いのりF0状態別第一声24本を追加（build/inori-f0-v259.py）。
+ * v265 いのり新本編『来月の水曜』第4稿 RW-01〜06 を追加
+ *   （build/raigetsu-v265.py）。第1話が導入、第2〜6話は固定訪問。
  */
 const ROOM_RENEWAL_SCENES = [
  {
@@ -45387,7 +45389,875 @@ const ROOM_RENEWAL_SCENES = [
   "pose": "P6",
   "face": "turn-normal",
   "note": "いのり F0 状態別第一声（2026-12-13納品）。旧turn_lines14件は振り分けのみで再録しない"
- }
+ },
+{
+ "id": "RW-01",
+ "series": "RW",
+ "ep": 1,
+ "title": "その襟",
+ "kind": "greeting",
+ "lines": [
+  "（夕方。見習いが店に入る。ミレイはラックの値札を外していて、手を止めない。）",
+  "何か用？"
+ ],
+ "opts": [
+  {
+   "t": "ツアーの応募コーデを見てほしいです",
+   "lines": [
+    "応募用ね。あたしが見るって、受付で言われた？"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-01-1"
+  },
+  {
+   "t": "受付の方に、ここで見てもらえると聞きました",
+   "lines": [
+    "受付ね。あたしが見るって言ったんだ。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-01-1"
+  }
+ ],
+ "once": true,
+ "face": "p9-hanger-garment",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]"
+},
+{
+ "id": "RW-01-1",
+ "series": "RW",
+ "ep": 1,
+ "title": "その襟",
+ "kind": "daily",
+ "lines": [
+  "また、あたしに聞かずに引き受けたんだ。応募の紙、そこ。十五分だけね。",
+  "（見習いが鏡をのぞき、襟を内側に折る。）",
+  "その襟、折らないで。",
+  "縫い目、首に当たってるでしょ。手、離してみて。",
+  "（ミレイがラックを回り、折り目を指先で起こす。）",
+  "裏、ちょっと小さいでしょ。だから指を離すと縫い目が隠れる。",
+  "（見習いが手を離す。襟が元の位置に戻る。）",
+  "いい仕事。折ったままだと、それが見えない。",
+  "（ミレイが正面に回る。）",
+  "でも、その色は悪くない。顔より先にこっちを見てほしかった？"
+ ],
+ "opts": [
+  {
+   "t": "むしろ、目立たないか心配で",
+   "lines": [
+    "逆か。色は外してないけど、あんたのことは外したね。一歩下がって。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "person": -1
+   },
+   "next": "RW-01-2"
+  },
+  {
+   "t": "祖母が好きだった色です",
+   "lines": [
+    "そう。じゃあ色は替えない。鏡の前、右に寄って。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "person": 1
+   },
+   "next": "RW-01-2"
+  },
+  {
+   "t": "鏡で見たら、思ったより好きだったんです",
+   "lines": [
+    "じゃあ、色はそのまま。直すとこ、一つずつでいい。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-01-2"
+  }
+ ],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-01-2",
+ "series": "RW",
+ "ep": 1,
+ "title": "その襟",
+ "kind": "daily",
+ "lines": [
+  "（ミレイが応募用紙を押し戻す。）",
+  "応募用として見るなら、上着はこれでいい。で、ほかの場所で同じ上着がなかったら、何を選ぶの？"
+ ],
+ "opts": [
+  {
+   "t": "もう一度、見てもらえますか？",
+   "lines": [
+    "あたしが横にいないときの話してるんだけど。……水曜なら。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-01-3"
+  },
+  {
+   "t": "次は、上着なしで組んでみます",
+   "lines": [
+    "そうして。見せに来るなら、水曜はいる。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-01-3"
+  }
+ ],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-01-3",
+ "series": "RW",
+ "ep": 1,
+ "title": "その襟",
+ "kind": "daily",
+ "lines": [
+  "（ミレイが外しかけの値札に戻る。）",
+  "月末までね。ここ、閉めるから。",
+  "（予約表の次のページは白い。）",
+  "一日には金沢に帰る。地元の仕立て屋に、前から声をかけてもらってて。",
+  "あたしも、そろそろ人の店で働いてみるの、悪くないかもね。",
+  "（まだ営業日の残っている予約表を、ミレイは表紙から閉じる。見習いがドアノブに手をかける。）",
+  "次も同じ上着で。前を開けたらどう見えるか、まだ見てない。"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "e10-far-gaze",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-02",
+ "series": "RW",
+ "ep": 2,
+ "title": "赤い糸",
+ "kind": "greeting",
+ "lines": [
+  "（ミレイはレジの引き出しを整理している。向かいの椅子には布包みが載っている。）",
+  "来たんだ。鏡、空いてるよ。",
+  "……前、開けてきたの。外からずっと？　店の中でいいのに。",
+  "（ミレイが暖房を一目盛り上げる。）",
+  "似た上着が見つかっても、色だけで決めない。あの椅子に座って、腕伸ばしてみて。布包みは床でいい。",
+  "（上着を着たまま腕を伸ばす。袖は立っていたときより短くなる。ミレイも隣で同じように腕を伸ばす。）",
+  "（ミレイの袖口に、ひと針だけ赤い糸が見えた。）",
+  "引っかからないでしょ。……あんた、人の袖見てるけど。何？"
+ ],
+ "opts": [
+  {
+   "t": "赤い糸、そこだけ見えるのが好きです",
+   "lines": [
+    "見せてない。……立ってるときはね。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-02-1"
+  },
+  {
+   "t": "赤にしたの、理由があるんですか？",
+   "lines": [
+    "黒い糸が切れてただけ。……買い直してからも直してないけど。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-02-1"
+  },
+  {
+   "t": "動いたときだけ見えるんですね",
+   "lines": [
+    "そう。立って鏡見てても、あたしのほうからは見えない。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-02-1"
+  }
+ ],
+ "once": true,
+ "face": "p8-backroom-documents",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]"
+},
+{
+ "id": "RW-02-1",
+ "series": "RW",
+ "ep": 2,
+ "title": "赤い糸",
+ "kind": "daily",
+ "lines": [
+  "（ミレイが袖を引いて隠す。少し待って、もう一度、さっきと同じように腕を伸ばす。）",
+  "鏡じゃなくて、そっちから見て。……さっきと、どっちがいい？"
+ ],
+ "opts": [
+  {
+   "t": "赤が見えるほうです",
+   "lines": [
+    "そっちからは、そう見えるんだ。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-02-2",
+   "setf": [
+    "rw_red_thread_seen"
+   ]
+  },
+  {
+   "t": "さっきも直さなくてよかったと思います",
+   "lines": [
+    "……想定してた返事、どっちでもないね。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-02-2"
+  },
+  {
+   "t": "自分の服にも、こういうの欲しいです",
+   "lines": [
+    "何色にするかまでは聞かないで。そこは自分で決めて。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-02-2"
+  }
+ ],
+ "once": true,
+ "face": "avert",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-02-2",
+ "series": "RW",
+ "ep": 2,
+ "title": "赤い糸",
+ "kind": "daily",
+ "lines": [
+  "（椅子の下で物音。ミレイが引き出しを閉める手を止める。）",
+  "火曜。そこ、閉めるよ。……お前じゃない。",
+  "（猫が出てくるまで手を止めたまま待つ。赤い糸が見えている。）",
+  "（ドアベルのあと、机に巻いた型紙が三本置かれる。仕立て屋の声。「これだけ置かせて。台を広げるたび、床の型紙を巻いてんの。」）",
+  "横の箱に入れといて。火曜に踏まれても文句なしね。",
+  "（帰り際、見習いが予約表を取り違える。白紙の下に、月末の内覧予定。）",
+  "手前の、まだ書いてあるほう。そっちは来月ね。",
+  "（ミレイは次の借り手の名が印刷された紙を裏返す。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-03",
+ "series": "RW",
+ "ep": 3,
+ "title": "まだ営業中",
+ "kind": "greeting",
+ "lines": [
+  "（見習いは普段着の上着を持って待っている。ミレイは画面外の客の袖にまち針を留めている。ドアベル。約束より早い。）",
+  "（大家の声。「奥だけ。あと看板、ネジの位置だけ見せて。」）",
+  "お客さんが帰ってからって言いましたよね。",
+  "（大家の声。「向こうも今日しか来られないんだ。来月の話だから、気にしなくていいよ。」）",
+  "今日の話をしてます。今、試着中です。",
+  "（メジャーが床を走る。客が伏せていた腕を引く。）",
+  "（客の声。「次の予約、取らないほうがいいですか？」）",
+  "（ミレイはまち針を一本抜く。）",
+  "お仕事に戻る前ですよね。今月中なら、前と同じ曜日で押さえときますね。"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "sharp",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "next": "RW-03-1"
+},
+{
+ "id": "RW-03-1",
+ "series": "RW",
+ "ep": 3,
+ "title": "まだ営業中",
+ "kind": "daily",
+ "lines": [
+  "（客と大家たちが帰る。ミレイが見習いの上着を手に取る。見習いがラックを元の位置に戻す。机の端には、仕立て屋が置いていった型紙。）",
+  "何。型紙、さっきから見てるけど。"
+ ],
+ "opts": [
+  {
+   "t": "奥を隣に貸して、手前で続けられませんか",
+   "lines": [
+    "話はした。四月に。大家は、片方がやめたら誰が払うんだって。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-03-2"
+  },
+  {
+   "t": "隣の仕立て屋さんに相談したらどうですか",
+   "lines": [
+    "もうした。四月に。大家は家賃の責任を二人に分けたくないんだって。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-03-2"
+  }
+ ],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-03-2",
+ "series": "RW",
+ "ep": 3,
+ "title": "まだ営業中",
+ "kind": "daily",
+ "lines": [
+  "今の大家のことなら、いい。毎月、同じ日に家賃が入るほうが安心なのは分かってる。",
+  "だからって、残したいって言えば残せたみたいに、あんたまで言わないで。",
+  "（沈黙。見習いは反論しかけて、ラックのキャスターから手を離す。）"
+ ],
+ "opts": [
+  {
+   "t": "知らなかったです。すみません",
+   "lines": [
+    "うん。知らなかったね。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-03-3"
+  },
+  {
+   "t": "勝手に、残せるって言いました",
+   "lines": [
+    "……そういうこと、もう簡単に言わないで。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-03-3"
+  },
+  {
+   "t": "本当は、金沢に帰りたくないんですよね？",
+   "lines": [
+    "……あたしの気持ちまで、もう決めたの？　こっちの事情も知らないで、勝手なこと言わないで。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-03-3"
+  }
+ ],
+ "once": true,
+ "face": "angry",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-03-3",
+ "series": "RW",
+ "ep": 3,
+ "title": "まだ営業中",
+ "kind": "daily",
+ "lines": [
+  "今日はもう、ここまでにして。",
+  "（袖の直しを途中にしたまま、見習いは店を出る。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "avert",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true,
+ "setf": [
+  "rw03_expelled"
+ ]
+},
+{
+ "id": "RW-04",
+ "series": "RW",
+ "ep": 4,
+ "title": "二つ",
+ "kind": "greeting",
+ "lines": [
+  "（見習いが、直していない袖のまま戻る。ミレイはドアを見て、手元の作業を続ける。）",
+  "……その上着、どうしたの。"
+ ],
+ "opts": [
+  {
+   "t": "前の袖、続きをお願いできますか。普段着のほうです",
+   "lines": [
+    "分かった。置かないで、そのまま着てて。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-04-1"
+  },
+  {
+   "t": "この前はすみませんでした。今日はこの服を見てほしくて",
+   "lines": [
+    "うん。……その袖、まだ直してなかったね。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-04-1"
+  }
+ ],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]"
+},
+{
+ "id": "RW-04-1",
+ "series": "RW",
+ "ep": 4,
+ "title": "二つ",
+ "kind": "daily",
+ "lines": [
+  "（ミレイは見習いの上着を見る。応募用に持ってきた上着ではない。）",
+  "あたしも、あんな言い方はしなくてよかった。",
+  "（ミレイは針山を引き寄せる。）",
+  "座って。その袖、立つと平気なふりするから。",
+  "（扉を開ける音。ミレイが画面外へ生地の箱を渡す。戻って、店の奥を見る。仕立て屋の声。「助かった。店閉めないと裁断台も出せないんだ、今。」）",
+  "（袖が直り、見習いが帰り支度をする。机の端に湯呑みが二つ。）",
+  "もう帰るの？",
+  "（見習いが鞄を手に取ったまま、振り返る。）",
+  "……お茶、二人分いれたんだけど。",
+  "（見習いが座り直す。明るい雑音だけのラジオを、ミレイが二度叩いて消す。電話が鳴り、画面の名前を見て取る。）",
+  "うん。一日。駅まで来なくていいって。あたしが寄るから。",
+  "……あの茶碗、まだあるの？　捨てたと思ってた。",
+  "（ミレイの声が、さっきまでと少し違う。電話を切っても、しばらく画面を伏せない。）",
+  "母。欠けた茶碗、まだ取ってあるんだって。あたしが向こうを出た年から。",
+  "さっき聞こえた？　金沢に帰れば、あたしも嬉しいことはあるよ。"
+ ],
+ "opts": [
+  {
+   "t": "もう少し、いてもいいですか",
+   "lines": [
+    "うん。……冷める前に飲んで。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-04-2"
+  },
+  {
+   "t": "火曜の分じゃなかったんですね",
+   "lines": [
+    "火曜のは皿。あんたのはそっち。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-04-2"
+  }
+ ],
+ "once": true,
+ "face": "cup-normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-04-2",
+ "series": "RW",
+ "ep": 4,
+ "title": "二つ",
+ "kind": "daily",
+ "lines": [
+  "（帰りのドアが静かに閉まる。ミレイは、飲み終わった湯呑みをすぐには片づけない。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "E9",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-05",
+ "series": "RW",
+ "ep": 5,
+ "title": "ここで、もう一度",
+ "kind": "greeting",
+ "lines": [
+  "（ミレイが、鍵の返却日を記した封筒を裏返す。）",
+  "前に、まだ何かできるって言ったでしょ。あれ、もう一回聞かせて。",
+  "（すぐには返事がない。）",
+  "あたしからしてる。聞かせて。"
+ ],
+ "opts": [
+  {
+   "t": "奥を仕立て屋さんに使ってもらう案です",
+   "lines": [
+    "なら家賃の話をする前に、手前だけで何ができるか、一度やってみたい。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-05-1"
+  },
+  {
+   "t": "相談を続けたいか、先に聞いてもいいですか",
+   "lines": [
+    "続けたい。金沢に帰りたくないからじゃない。ここで、まだ会いたい人がいるから。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "person": 1
+   },
+   "next": "RW-05-1"
+  }
+ ],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]"
+},
+{
+ "id": "RW-05-1",
+ "series": "RW",
+ "ep": 5,
+ "title": "ここで、もう一度",
+ "kind": "daily",
+ "lines": [
+  "（ミレイが例の客の予約票をめくる。奥で裁断台を広げ、手前に鏡と椅子だけを置いて、いつもの客を迎える。）",
+  "（仕立て屋の声。「台、これ以上寄せると布が落ちるよ。」）",
+  "（見習いが元通り鏡を奥へ動かそうとする。ミレイが止める。）",
+  "奥は使わないって決めたでしょ。椅子はここ。鏡、どっちに向ける？"
+ ],
+ "opts": [
+  {
+   "t": "お客さんが座った正面に",
+   "lines": [
+    "うん。立ったときは、顔より袖から見よう。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-05-2"
+  },
+  {
+   "t": "腕を伸ばしても台に当たらないほうに",
+   "lines": [
+    "じゃあ窓側。……前よりこっちのほうが見やすいかも。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-05-2"
+  }
+ ],
+ "once": true,
+ "face": "p7-holding-garment",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-05-2",
+ "series": "RW",
+ "ep": 5,
+ "title": "ここで、もう一度",
+ "kind": "daily",
+ "lines": [
+  "（客の声。「座ると袖口が上がるんですね。前は立ったまま決めちゃったから。」）",
+  "電車で、吊り革つかむときは？",
+  "（画面外から布の音。ミレイが袖口を確認する。）",
+  "（客の声。「これならいい。新しいの買って出るより、こっちが落ち着きます。」）",
+  "（客が帰る。奥では、裁断の音が止まっていない。ミレイが椅子を一脚、鏡の正面に戻す。）",
+  "（仕立て屋の声。「こっち、仕事止めずに済んだよ。」）",
+  "うん。こっちも、いつも通りできた。",
+  "（ミレイがレジの下から、しまっていた料金の札を取り出す。）",
+  "直しはあんたの屋号で。相談はあたしの名前で、いくらか最初に出す。売らない日は無料、はやめる。",
+  "（仕立て屋の声。「それなら、一室分は私が払う。機械を置く場所、他で探してもなかったから。空く曜日は一緒に決めよう。」）",
+  "（ミレイが見習いに、大家宛ての封筒を持たせようとして手を引く。）",
+  "あたしが行く。……台と椅子の位置、動かさないで。聞かれたら、紙よりこっち見せる。",
+  "（大家からの返事は、まだ来ていない。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-06",
+ "series": "RW",
+ "ep": 6,
+ "title": "来月の水曜",
+ "kind": "greeting",
+ "lines": [
+  "（表の看板を外す。空いたフックにはまだ何もない。奥の棚と服のラックが運び出される。窓際に椅子が二脚残る。）",
+  "来た。隣が一室分払うなら、来月の一日から貸すって。道具を置く場所と、相談に使う時間も書いた。",
+  "あたしは水曜の夕方と、土曜の午前。少ないでしょ。……初めて、自分で休む日まで決めた。",
+  "金沢には、今朝断りの電話をした。母には『もうちょっとこっちにいる』って。",
+  "茶碗は捨てないで、とは言っといた。帰る日は、あたしが決めていいし。"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "next": "RW-06-1"
+},
+{
+ "id": "RW-06-1",
+ "series": "RW",
+ "ep": 6,
+ "title": "来月の水曜",
+ "kind": "daily",
+ "lines": [
+  "（ミレイが新しい小さな札に『服の相談　水・土　予約制』と書く。見習いが奥の椅子も運ぼうとする。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true,
+ "next": [
+  "RW-06-2R",
+  "RW-06-2"
+ ]
+},
+{
+ "id": "RW-06-2R",
+ "series": "RW",
+ "ep": 6,
+ "title": "来月の水曜",
+ "kind": "daily",
+ "lines": [
+  "（新しい札には、赤い糸が結ばれている。）",
+  "黒もあったけど、こっちにした。"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "shy",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true,
+ "next": "RW-06-3",
+ "cond": [
+  "rw_red_thread_seen"
+ ]
+},
+{
+ "id": "RW-06-2",
+ "series": "RW",
+ "ep": 6,
+ "title": "来月の水曜",
+ "kind": "daily",
+ "lines": [
+  "（ミレイは新しい札を掛ける。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "normal",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true,
+ "next": "RW-06-3"
+},
+{
+ "id": "RW-06-3",
+ "series": "RW",
+ "ep": 6,
+ "title": "来月の水曜",
+ "kind": "daily",
+ "lines": [
+  "そっちは置いといて。座る人がいる。",
+  "（見習いが椅子を置く。ミレイは札の裏からペンを取るが、予約表に名前を書かずに顔を上げる。）",
+  "キミ、来月の水曜は空いてる？",
+  "（ミレイが見習いの上着に一度目を落として、顔を上げ直す。）",
+  "服は持ってこなくていいよ。"
+ ],
+ "opts": [
+  {
+   "t": "じゃあ、行きます",
+   "lines": [
+    "うん。お茶、何がいいかくらいは聞いとく。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "att": {
+    "approach": 1
+   },
+   "next": "RW-06-4"
+  },
+  {
+   "t": "水曜は無理です。土曜なら",
+   "lines": [
+    "土曜ね。じゃあ、朝は無理しなくていい。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-06-4"
+  },
+  {
+   "t": "まだ、わからないです",
+   "lines": [
+    "そっか。決まったら教えて。あたしはいるから。"
+   ],
+   "d": 0,
+   "axis": {
+    "adventure": 0,
+    "show": 0,
+    "intuition": 0
+   },
+   "next": "RW-06-4"
+  }
+ ],
+ "once": true,
+ "face": "E14",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true
+},
+{
+ "id": "RW-06-4",
+ "series": "RW",
+ "ep": 6,
+ "title": "来月の水曜",
+ "kind": "daily",
+ "lines": [
+  "（ドアベル。ミレイはすぐには椅子をしまわない。）"
+ ],
+ "opts": [],
+ "once": true,
+ "face": "E9",
+ "note": " [v265 いのり新本編『来月の水曜』第4稿]",
+ "followup": true,
+ "setf": [
+  "fin_done",
+  "rw_done"
+ ]
+}
 ];
 const ROOM_RENEWAL_TEMPLATES = [
  {
@@ -47554,6 +48424,12 @@ function eligible(s, state, ctx) {
     if (zv != null && state.visitCount <= zv) return false;
   }
   if (s.id === 'TP-2-11') return false; /* §8.1-5 推奨: NB-S01 本採用、TP-2-11 は外す */
+  /* v265 新本編『来月の水曜』と旧本編を重ねない: 旧・赤い糸（IN-10）、
+     旧・店の決断（IN-11）、旧FIN（NB-S01）は新本編に入った後は出さない。
+     終幕の「キミ」は第6話の一度だけになる。 */
+  if (state.done['RW-01'] &&
+      (s.id === 'IN-10' || s.id === 'IN-11' || s.id === 'NB-S01'))
+    return false;
   /* CB-S05: 差し込める実記録（直近の外し）が無い場合は場面自体を立てない（データ note） */
   if (s.id === 'CB-S05' && !lastMissOf(state)) return false;
   if (s.id === 'TP-2-09' && !state.lastConsult) return false;
@@ -47601,7 +48477,10 @@ function pickTalkScene(scenes, state, ctx, rng) {
   }
   return null;
 }
-var INTRO_ORDER = ['N1-1-1', 'N1-1-2', 'N1-1-3', 'N1-1-4'];
+/* v265 新本編『来月の水曜』: 第1話が導入（旧第01章の固定本編は
+   重ねない）。第2〜6話は greetingSceneId の固定訪問で順に出す。 */
+var INTRO_ORDER = ['RW-01'];
+var RAIGETSU_ORDER = ['RW-02', 'RW-03', 'RW-04', 'RW-05', 'RW-06'];
 /* v251 態度 variant 出迎え（データ側 AT-G-* と対応） */
 var ATT_GREETINGS = {
   'approach+': ['AT-G-AP1', 'AT-G-AP2', 'AT-G-AP3'],
@@ -47612,6 +48491,20 @@ var ATT_GREETINGS = {
 function greetingSceneId(state, ctx) {
   ctx = ctx || {};
   if (!state.introDone) return null;
+  /* v265 新本編『来月の水曜』第2〜6話: 一回に一話ずつ順に出す。
+     本編の間は通常出迎え・引きの続き・旧本編の専用応答を挟まない
+     （保留中のものは消さず、本編の後に回す）。各話の後はメニューで
+     日常・相談・手帳がそのまま使える（第3話の退店だけは表示側で
+     メニューを出さずに閉じる）。 */
+  if (state.done['RW-01'] && !state.done['RW-06']) {
+    for (var ri = 0; ri < RAIGETSU_ORDER.length; ri++) {
+      if (state.done[RAIGETSU_ORDER[ri]]) continue;
+      var rPrev = ri === 0 ? 'RW-01' : RAIGETSU_ORDER[ri - 1];
+      var rPv = state.doneVisit[rPrev];
+      if (rPv == null || state.visitCount > rPv) return RAIGETSU_ORDER[ri];
+      break;
+    }
+  }
   /* v252 引きの締め（HK-C01〜04）の続きは次回の出迎えで必ず出す。
      置きっぱなしにしない（設計書 §4.4）。一度出したら消す。 */
   if (state.pendingGreeting) {
@@ -47629,14 +48522,15 @@ function greetingSceneId(state, ctx) {
   if (state.flags.praise_landmine_done && !state.done['N1-2-5'] &&
       state.doneVisit['N1-1-4'] != null && state.visitCount > state.doneVisit['N1-1-4'])
     return 'N1-2-5'; /* 仲直りは地雷の後の回の冒頭 */
-  /* v259 改稿12: 固定6訪問の後半 P03→P04→P05→P06。05の次の来店から
-     一回に一つずつ順に出す。既存セーブでも初対面はやり直さず、
-     次の来店から順に（遡って一括では出さない）。終幕後は出さない。 */
-  if (state.done['N1-2-5'] && !state.flags.fin_done) {
+  /* v259 改稿12: 固定訪問 P03→P04→P05→P06。一回に一つずつ順に出す。
+     v265: 新本編の後は日常として残す（第6話の次の来店から）。
+     旧導入経由のセーブでは従来どおり仲直り（05）の次から。 */
+  if (state.done['RW-06'] || state.done['N1-2-5']) {
     var fixed = ['IN-P03', 'IN-P04', 'IN-P05', 'IN-P06'];
     for (var fi = 0; fi < fixed.length; fi++) {
       if (state.done[fixed[fi]]) continue;
-      var prevId = fi === 0 ? 'N1-2-5' : fixed[fi - 1];
+      var prevId = fi === 0
+        ? (state.done['RW-06'] ? 'RW-06' : 'N1-2-5') : fixed[fi - 1];
       var pv = state.doneVisit[prevId];
       if (pv == null || state.visitCount > pv) return fixed[fi];
       break;
@@ -48495,7 +49389,8 @@ var api = { ART_KEYS: ART_KEYS, POSE_DEFAULT: POSE_DEFAULT, DEFAULT_ART: DEFAULT
   resolveArt: resolveArt, lineArts: lineArts, expandStageLines: expandStageLines, freshState: freshState, doneCount: doneCount,
   FLAG_ON_DONE: FLAG_ON_DONE, DELAYED: DELAYED, ENDGAME: ENDGAME, WARM_GREETING_DONE: WARM_GREETING_DONE,
   seasonFlags: seasonFlags, flagOn: flagOn, eligible: eligible, trapAllowed: trapAllowed,
-  pickTalkScene: pickTalkScene, INTRO_ORDER: INTRO_ORDER, greetingSceneId: greetingSceneId,
+  pickTalkScene: pickTalkScene, INTRO_ORDER: INTRO_ORDER, RAIGETSU_ORDER: RAIGETSU_ORDER,
+  greetingSceneId: greetingSceneId,
   expandLines: expandLines, lineGroupOk: lineGroupOk,
   createPlayback: createPlayback, startConsult: startConsult,
   templateBand: templateBand, tpBand: tpBand, TP_BAND_IDS: TP_BAND_IDS, memoTextOf: memoTextOf,
@@ -49278,6 +50173,8 @@ function roomShowMenu(line) {
   roomSave();
 }
 function roomStartVisit(countVisit) {
+  const hint = roomEl('roomOffHint');
+  if (hint) hint.hidden = true;
   const E = roomE();
   if (!E) { roomShowMenu(); return; }
   if (countVisit) roomState.visitCount = (roomState.visitCount || 0) + 1;
@@ -49320,6 +50217,15 @@ function roomStartVisit(countVisit) {
   // 挨拶の後・メニュー表示前：日付跨ぎでティアが上がっていれば
   // tierup、それ以外は greeting スロットの言い当てを試す。
   const afterGreeting = () => {
+    /* v265 新本編第3話「まだ営業中」: 退店で閉じ、汎用メニューを
+       即表示しない。謝罪・和解は次回訪問の第4話で出す。 */
+    if (roomState.flags && roomState.flags.rw03_expelled) {
+      delete roomState.flags.rw03_expelled;
+      roomState.lastEndMood = 'cold';
+      roomSave();
+      roomPowerOff();
+      return;
+    }
     if (roomTier(roomState.affinity || 0) > tierAtGreeting) roomTierUpPending = true;
     if (roomTierUpPending) {
       roomTierUpPending = false;
