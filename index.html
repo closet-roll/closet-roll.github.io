@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v256"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v257"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -44475,9 +44475,9 @@ function expandLines(scene, state, ctx) {
     var miss = lastMissOf(state);
     if (miss && lines.length > 1) {
       lines[1] = miss.readPhrase
-        ? '……前回はこう外したわね。……『' + miss.reasonText + '』を、『' +
+        ? '前回はこう外したわね。『' + miss.reasonText + '』を、『' +
           miss.readPhrase + '』と読んで'
-        : '……前回はこう外したわね。……『' + miss.reasonText +
+        : '前回はこう外したわね。『' + miss.reasonText +
           '』だったのに、服だけ見て読んだつもりでいた';
     }
   }
@@ -45642,19 +45642,19 @@ function roomAfterTalk() {
 function roomMenuLine() {
   const E = roomE();
   const lean = E && E.attitudeLean ? E.attitudeLean(roomState) : null;
-  if (!lean) return '……どうするの';
+  if (!lean) return 'どうするの';
   const v = roomState.visitCount || 0;
   const lines = {
-    'approach+': ['……どうするの。……聞く前に、まず座りなさい',
-      '（手帳を、少し遠くに置く）……どうするの'],
-    'approach-': ['……どうするの。……言いたいことがあるなら、言いなさいよ',
-      '（椅子は、寄せたまま）……どうするの'],
-    'person+': ['……どうするの。……羊羹、半分残ってるけど',
-      '……どうするの。……今日の小鉢の話でも、する？'],
-    'person-': ['……どうするの。……生地、まだ畳んでないから',
-      '……どうするの。……服の話なら、付き合うわよ']
+    'approach+': ['どうするの。聞く前に、まず座りなさい',
+      '（手帳を、少し遠くに置く）どうするの'],
+    'approach-': ['どうするの。言いたいことがあるなら、言いなさいよ',
+      '（椅子は、寄せたまま）どうするの'],
+    'person+': ['どうするの。羊羹、半分残ってるけど',
+      'どうするの。今日の小鉢の話でも、する？'],
+    'person-': ['どうするの。生地、まだ畳んでないから',
+      'どうするの。服の話なら、付き合うわよ']
   }[lean.axis + (lean.pole > 0 ? '+' : '-')];
-  return lines ? lines[v % lines.length] : '……どうするの';
+  return lines ? lines[v % lines.length] : 'どうするの';
 }
 function roomShowMenu(line) {
   const E = roomE();
@@ -45726,7 +45726,7 @@ function roomStartChat() {
   const E = roomE();
   roomVisit.acted = true;
   const s = E.pickTalkScene(roomScenes(), roomState, roomCtx, Math.random);
-  if (!s) { roomShowMenu('……今日は、もう話すことはないわ'); return; }
+  if (!s) { roomShowMenu('今日は、もう話すことはないわ'); return; }
   roomVisit.topics++;
   const tierBefore = roomTier(roomState.affinity || 0);
   roomPlayScene(s.id, () => {
@@ -45892,11 +45892,11 @@ function roomNotebookPageCount() {
 // まだ聞いていない話は内容を伏せて存在だけ見せる。数字は出さず、
 // 埋まり具合は罫線の塗りと空欄の行で見せる。1ページ収納。
 const ROOM_NOTEBOOK_OVERVIEW_KINDS = [
-  { kind: 'single', label: '一つずつ見えたこと', blank: '……まだ空欄' },
-  { kind: 'combo', label: '組み合わせのこと', blank: '……まだ空欄' },
-  { kind: 'type', label: '全体で見えたこと', blank: '……まだ伏せておく' },
-  { kind: 'change', label: '変わってきたこと', blank: '……これから書く' },
-  { kind: 'conflict', label: '食い違ったこと', blank: '……まだ見てない' }
+  { kind: 'single', label: '一つずつ見えたこと', blank: 'まだ空欄' },
+  { kind: 'combo', label: '組み合わせのこと', blank: 'まだ空欄' },
+  { kind: 'type', label: '全体で見えたこと', blank: 'まだ伏せておく' },
+  { kind: 'change', label: '変わってきたこと', blank: 'これから書く' },
+  { kind: 'conflict', label: '食い違ったこと', blank: 'まだ見てない' }
 ];
 function roomNotebookOverviewPage() {
   const wrap = document.createElement('div');
@@ -45923,7 +45923,7 @@ function roomNotebookOverviewPage() {
     if (done < total) {
       const blank = document.createElement('span');
       blank.className = 'roomNotebookOverviewBlank';
-      blank.textContent = done === 0 ? g.blank : '……続きは空欄';
+      blank.textContent = done === 0 ? g.blank : '続きは空欄';
       row.append(blank);
     }
     wrap.append(row);
@@ -45954,7 +45954,7 @@ function roomNotebookOverviewPage() {
   }
   const foot = document.createElement('p');
   foot.className = 'roomNotebookOverviewFoot';
-  foot.textContent = '……空いてるところは、まだ空けておく。埋めるのは、あんたの通い方次第よ';
+  foot.textContent = '空いてるところは、まだ空けておく。埋めるのは、あんたの通い方次第よ';
   wrap.append(foot);
   return wrap;
 }
@@ -46345,7 +46345,7 @@ function roomReturnToMenu() {
     const E = roomE();
     roomCtx = { season: E ? E.seasonFlags(new Date()) : {}, trapThisVisit: false };
   }
-  roomShowMenu('……他には何か用？');
+  roomShowMenu('他には何か用？');
 }
 function roomReturnNext() {
   const pend = roomPendingReturn;
@@ -46396,7 +46396,7 @@ function roomReturnNext() {
       // それ以外は consult スロットの言い当てを試す。
       const slot = roomTier(roomState.affinity || 0) > tierBefore
         ? 'tierup' : 'consult';
-      roomTryReadback(slot, () => roomShowMenu('……他には何か用？'));
+      roomTryReadback(slot, () => roomShowMenu('他には何か用？'));
     });
   });
 }
