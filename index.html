@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v250"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v251"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -18301,6 +18301,9 @@ function soundStatus() {
  * 元: 変換データ18ファイル（305場面 = 通常281 + template24、followup57）
  * E11→e11-unexpected 統一 5件適用済み。手で編集しないこと。
  * 2026-12-13 切れ味改稿36単位を統合（出迎え6場面追加、締め5、差し替え20、相談4、罠1）。
+ * 2026-12-13 v251 態度2軸（踏み込む⇄引く／服で語る⇄人として語る）タグ付け＋
+ *   出し分け台本26本（出迎え10・締め8・開示入口8）を追加。タグ基準は
+ *   design/v251-attitude-axes-2026-12-13.md。
  * 統合先: work/room-renewal-data.js（旧 room-data.js は撤去）。 */
 const ROOM_RENEWAL_SCENES = [
  {
@@ -18329,6 +18332,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -18343,6 +18349,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -18422,6 +18431,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    },
    {
@@ -18439,6 +18452,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "E2"
+    },
+    "att": {
+     "approach": -1,
+     "person": -1
     }
    }
   ],
@@ -18488,6 +18505,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -18587,6 +18607,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -18602,6 +18625,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -18617,6 +18643,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -18679,6 +18708,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -18693,6 +18725,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -18710,6 +18745,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -18785,6 +18823,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -18885,6 +18926,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -18902,6 +18946,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -18961,6 +19008,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "avert"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -18979,6 +19029,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    },
    {
@@ -18996,6 +19050,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "E9"
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -19033,6 +19090,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -19050,6 +19110,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -19067,6 +19130,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "E9"
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -19103,6 +19169,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -19121,6 +19190,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e11-unexpected"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -19137,6 +19209,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "E9"
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -19174,6 +19249,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    },
    {
@@ -19191,6 +19270,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e12-hesitant"
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -19209,6 +19291,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e11-unexpected"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    }
   ],
@@ -19241,6 +19327,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    },
    {
@@ -19258,6 +19348,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "E2"
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -19276,6 +19369,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e11-unexpected"
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -19634,6 +19730,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -19647,6 +19746,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -19683,6 +19785,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -19696,6 +19801,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -19709,6 +19817,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -19781,6 +19892,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -19841,6 +19955,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    },
    {
@@ -19869,6 +19987,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -20022,6 +20143,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -20084,6 +20208,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -20157,6 +20284,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -20174,6 +20304,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -20188,6 +20321,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -20268,6 +20404,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -20363,6 +20502,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -20415,6 +20557,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -20529,6 +20674,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -20550,6 +20698,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -20563,6 +20714,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -20594,6 +20748,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -20608,6 +20765,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -20687,6 +20847,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -20715,6 +20878,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -20727,6 +20893,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -20746,6 +20915,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -20775,6 +20947,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -20794,6 +20969,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -20844,6 +21022,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -20900,6 +21081,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -21041,6 +21225,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    },
    {
@@ -21054,6 +21242,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    }
   ],
@@ -21081,6 +21273,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -21101,6 +21296,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -21141,6 +21339,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -21204,6 +21405,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -21258,6 +21462,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -21302,6 +21509,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -21342,6 +21552,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -21394,6 +21607,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -21407,6 +21623,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -21435,6 +21654,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1,
+     "person": -1
     }
    },
    {
@@ -21453,6 +21676,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    }
   ]
@@ -21484,6 +21711,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -21513,6 +21743,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -21562,6 +21795,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    }
   ]
@@ -21595,6 +21832,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -21629,6 +21869,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e11-unexpected"
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    }
   ],
@@ -21666,6 +21910,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -21747,6 +21994,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -21761,6 +22011,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ]
@@ -21794,6 +22047,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -21829,6 +22085,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -21865,6 +22124,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -21882,6 +22144,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22003,6 +22268,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -22021,6 +22289,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "E2"
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    },
    {
@@ -22039,6 +22311,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e12-hesitant"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    }
   ],
@@ -22068,6 +22344,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22081,6 +22360,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -22127,6 +22409,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22144,6 +22429,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22162,6 +22450,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e11-unexpected"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    }
   ],
@@ -22266,6 +22558,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -22286,6 +22581,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22348,6 +22646,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -22365,6 +22666,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -22380,6 +22684,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -22425,6 +22732,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -22438,6 +22748,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22452,6 +22765,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -22497,6 +22813,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 1
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -22575,6 +22894,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 1
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -22674,6 +22996,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -22744,6 +23069,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -22799,7 +23127,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "DP-S07-B"
+    "next": "DP-S07-B",
+    "att": {
+     "person": 1
+    }
    },
    {
     "t": "黙って見ている",
@@ -22905,6 +23236,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -22922,6 +23256,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -23010,6 +23347,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -23067,6 +23407,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -23103,6 +23446,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -23153,7 +23499,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "CB-S03-B"
+    "next": "CB-S03-B",
+    "att": {
+     "approach": 1
+    }
    }
   ],
   "once": true
@@ -23205,6 +23554,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ]
@@ -23254,6 +23606,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -23642,7 +23997,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "WN-S02-B"
+    "next": "WN-S02-B",
+    "att": {
+     "approach": 1
+    }
    }
   ],
   "once": true
@@ -23677,6 +24035,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -23752,7 +24113,10 @@ const ROOM_RENEWAL_SCENES = [
      "show": 0,
      "intuition": 0
     },
-    "next": "WN-S03-B"
+    "next": "WN-S03-B",
+    "att": {
+     "person": 1
+    }
    },
    {
     "t": "これは、捨てていいんですか",
@@ -23829,6 +24193,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": -1,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -23904,6 +24271,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -24014,6 +24384,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -24031,6 +24404,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -24060,6 +24436,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -24098,6 +24477,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -24189,6 +24571,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -24246,6 +24631,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": -1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -24278,6 +24666,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -24306,6 +24697,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -24324,6 +24718,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -24369,6 +24766,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -24383,6 +24783,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    }
   ],
@@ -24413,6 +24817,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -24475,6 +24882,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -24501,6 +24911,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -24543,6 +24956,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -24670,6 +25086,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -24699,6 +25118,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -24764,6 +25186,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -24807,6 +25232,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -24856,6 +25284,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -24934,6 +25365,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -25057,6 +25491,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -25088,6 +25525,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -25124,6 +25564,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -25144,6 +25587,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 1,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -25163,6 +25609,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ]
@@ -25315,6 +25764,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -25358,6 +25810,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -25404,6 +25859,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 1,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -25450,6 +25908,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -25493,6 +25954,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": -1
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -25505,6 +25969,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": -1
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -25517,6 +25984,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 1
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -25546,6 +26016,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -25559,6 +26032,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -25610,6 +26086,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -25932,6 +26411,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -26076,6 +26558,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": -1
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -26266,6 +26751,10 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    }
   ]
@@ -26324,6 +26813,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -26452,6 +26944,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -26515,6 +27010,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -26581,6 +27079,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "3": "E9"
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -26675,6 +27176,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -26715,6 +27219,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ]
@@ -26768,6 +27275,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 1,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    },
    {
@@ -26882,6 +27392,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": -1
     }
    }
   ],
@@ -27417,6 +27930,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -27517,6 +28033,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -27617,6 +28136,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    }
   ],
@@ -27687,6 +28209,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": -1
     }
    },
    {
@@ -27707,6 +28232,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -29356,6 +29884,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "approach": 1
     }
    },
    {
@@ -29864,6 +30395,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
     }
    },
    {
@@ -29977,6 +30512,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "shy"
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -30073,6 +30611,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "e10-far-gaze"
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -30107,6 +30648,10 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "approach": 1,
+     "person": -1
     }
    }
   ],
@@ -30269,6 +30814,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "sharp"
+    },
+    "att": {
+     "person": 1
     }
    },
    {
@@ -30286,6 +30834,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "akire"
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -30386,6 +30937,9 @@ const ROOM_RENEWAL_SCENES = [
     },
     "lineFace": {
      "0": "avert"
+    },
+    "att": {
+     "person": 1
     }
    }
   ],
@@ -30424,6 +30978,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -30458,6 +31015,9 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
@@ -30491,11 +31051,499 @@ const ROOM_RENEWAL_SCENES = [
      "adventure": 0,
      "show": 0,
      "intuition": 0
+    },
+    "att": {
+     "approach": 1
     }
    }
   ],
   "note": "[ポーズ：正面][表情：真顔→服に惚れた顔]。真顔→sharp（地雷・冷たい温度）のためP3。服に惚れた顔→cloth-horeruは「一度喜んで」の地の文に合わせて2行目に置き、3行目[表情：少しだけ微笑]→E9。",
   "once": true
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "逃げ場、使ったことありますか",
+    "d": -1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……使わないわよ。……あんた相手に、逃げる理由がないだけ",
+     "……理由がない、って言ったの。……深い意味はないから"
+    ]
+   },
+   {
+    "t": "じゃあ、今日は遠慮します",
+    "d": 1,
+    "att": {
+     "approach": -1
+    },
+    "lines": [
+     "……ふうん。……遠慮するあんた、珍しいわね",
+     "……珍しいものは、長く見ていたくなる。……座りなさい"
+    ]
+   },
+   {
+    "t": "椅子、いつもの場所ですね",
+    "d": 1,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……あんたの椅子よ。……店の椅子、だけど",
+     "……いつもの場所に置いておくと、片付けが楽なの。……それだけ"
+    ]
+   }
+  ],
+  "id": "AT-G-AP1",
+  "kind": "greeting",
+  "face": "sharp",
+  "title": "出迎え（踏み込み寄り）遠慮がない顔",
+  "lines": [
+   "……来た。……今日も、遠慮がない顔してる",
+   "聞く前に、まず座りなさい。……逃げ場は作っておくから。……あたしの分もね"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "聞かない日って、決めたんですか",
+    "d": -1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……決めたの。……あんたが聞くから、決めなきゃいけなくなるのよ",
+     "……聞かれたくない日があるの。……あんたにだけ、じゃないから"
+    ]
+   },
+   {
+    "t": "分かりました。服の話だけ",
+    "d": 1,
+    "att": {
+     "approach": -1,
+     "person": -1
+    },
+    "lines": [
+     "……素直ね。……素直な日は、少しだけ信用できる",
+     "……さ、見せなさい。……今日のあんたを"
+    ]
+   },
+   {
+    "t": "聞かない代わりに、見てます",
+    "d": -1,
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……見るのも、聞くのと大差ないわよ",
+     "……まあ、いいわ。……見られるのは、慣れてる。……あんたに、じゃないけど"
+    ]
+   }
+  ],
+  "id": "AT-G-AP2",
+  "kind": "greeting",
+  "face": "akire",
+  "title": "出迎え（踏み込み寄り）先に釘",
+  "lines": [
+   "……来た。……先に言っておく。今日は、私のことは聞かない日",
+   "……服の話なら、いくらでも。……ほら、早く出しなさい"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "何て書いたんですか",
+    "d": -1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……書いてない。……今のは、言い間違い",
+     "……あんたのことを書くほど、暇じゃないの。……今日は、ね"
+    ]
+   },
+   {
+    "t": "書かれても、構いません",
+    "d": 1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……構わない、ね。……そういう子は、書かれる側の気持ちが分かってない",
+     "……まあ、悪いことは書かない。……たぶん"
+    ]
+   },
+   {
+    "t": "じゃあ、今日も書かれるようにします",
+    "d": 0,
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……意気込みは買うわ。……書くかどうかは、私が決める",
+     "……さ、座って。……今日は何を見せるの"
+    ]
+   }
+  ],
+  "id": "AT-G-AP3",
+  "kind": "greeting",
+  "face": "E9",
+  "title": "出迎え（踏み込み寄り）手帳を閉じる",
+  "lines": [
+   "（手帳を閉じて、引き出しにしまう）",
+   "……来たの。……今日の分は、もう書いた。……あんたの分も、少し"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "じゃあ聞きます。今日、疲れてませんか",
+    "d": 1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……疲れてない。……疲れて見えるなら、あんたの目が疲れてるのよ",
+     "……心配は、受け取っておく。……ありがとう、とは言わないけど"
+    ]
+   },
+   {
+    "t": "顔に出てましたか",
+    "d": 0,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……出てる。……あんたは、服より顔のほうが正直",
+     "……正直な顔は、嫌いじゃない。……座りなさい"
+    ]
+   },
+   {
+    "t": "やっぱり、今日は服だけ見てください",
+    "d": 0,
+    "att": {
+     "approach": -1,
+     "person": -1
+    },
+    "lines": [
+     "……ふうん。……引くのも、あんたらしいわね",
+     "……いいわ。服は嘘をつかない。……あんたの代わりに、聞いてあげる"
+    ]
+   }
+  ],
+  "id": "AT-G-WD1",
+  "kind": "greeting",
+  "face": "E9",
+  "title": "出迎え（引き寄り）言いなさいよ",
+  "lines": [
+   "……来た。……今日も、聞きたいことは顔に出てる",
+   "……言いなさいよ、たまには。……聞く前に諦める癖、あんたの悪いところ"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "近いほうが、いいんですか",
+    "d": 0,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……話しやすい、って言ったの。……近いのがいい、とは言ってない",
+     "……まあ、悪くはない。……今日は、ね"
+    ]
+   },
+   {
+    "t": "ありがとうございます",
+    "d": 1,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……礼を言うほどのことじゃない。……椅子は、座るためのものよ",
+     "……でも、言える子は嫌いじゃない。……ほら、早く"
+    ]
+   },
+   {
+    "t": "いつもの距離で大丈夫です",
+    "d": 0,
+    "att": {
+     "approach": -1
+    },
+    "lines": [
+     "……そう。……あんたがそう言うなら",
+     "（椅子を、元の場所に戻す）",
+     "……戻したからって、機嫌が悪いわけじゃない。……たぶん"
+    ]
+   }
+  ],
+  "id": "AT-G-WD2",
+  "kind": "greeting",
+  "face": "smile",
+  "title": "出迎え（引き寄り）椅子を寄せる",
+  "lines": [
+   "（いつもの椅子を、少しだけ寄せる）",
+   "……来た。……座りなさい。……今日は、近いほうが話しやすい日"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "いただきます",
+    "d": 1,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……素直ね。……半分は半分よ。それ以上は、明日の私の分",
+     "……明日の私に手を出したら、どうなるか分かってるでしょう"
+    ]
+   },
+   {
+    "t": "一人で食べきれない日もあるんですね",
+    "d": -1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……あるわよ。……私だって、人間だもの",
+     "……人間扱いしたの、今の。……忘れなさい"
+    ]
+   },
+   {
+    "t": "遠慮しておきます",
+    "d": 0,
+    "att": {
+     "approach": -1
+    },
+    "lines": [
+     "……遠慮、ね。……あんたの遠慮は、時々もったいない",
+     "……じゃあ、明日の私が食べる。……あんたの分まで、ね"
+    ]
+   }
+  ],
+  "id": "AT-G-WD3",
+  "kind": "greeting",
+  "face": "normal",
+  "title": "出迎え（引き寄り）羊羹半分",
+  "lines": [
+   "……来た。……羊羹、半分残ってる",
+   "……あんたの分、ってわけじゃない。……一人で食べきれなかっただけ"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "私も外れの日でした",
+    "d": 1,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……ふうん。……外れ同士、今日は無理しない日にしましょう",
+     "……無理しない、って言ったの。……甘やかす、とは言ってない"
+    ]
+   },
+   {
+    "t": "当たりの日は、教えてください",
+    "d": 0,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……教えたら、あんたが来る理由が増えるでしょう",
+     "……まあ、増えても困らない。……今日は、困らない"
+    ]
+   },
+   {
+    "t": "服の話をしましょう",
+    "d": 0,
+    "att": {
+     "person": -1
+    },
+    "lines": [
+     "……服、ね。……あんたがそう言う日は、珍しい",
+     "……いいわ。今日は服から。……小鉢の話は、また今度"
+    ]
+   }
+  ],
+  "id": "AT-G-PS1",
+  "kind": "greeting",
+  "face": "E14",
+  "title": "出迎え（人として語る寄り）生活の第一声",
+  "lines": [
+   "……来た。……今日、定食屋の小鉢は外れだった",
+   "……外れの日は、仕事も外れる気がする。……あんたは、どうだったの"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "何ですか。聞きたいです",
+    "d": -1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……聞きたい、ね。……答えが怖いのは、私のほうなのに",
+     "……また今度。……今度があるかは、あんた次第"
+    ]
+   },
+   {
+    "t": "なんでもない、で大丈夫です",
+    "d": 1,
+    "att": {
+     "approach": -1,
+     "person": 1
+    },
+    "lines": [
+     "……大丈夫、って言えるのね。……あんたは、そういうところが",
+     "……なんでもない。……ほら、早く出しなさい"
+    ]
+   },
+   {
+    "t": "私の番なら、聞いてください",
+    "d": 1,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……あんたの番、ね。……じゃあ、聞く。……今日、ちゃんと寝たの",
+     "……寝てない顔してる。……服より先に、顔を整えなさい"
+    ]
+   }
+  ],
+  "id": "AT-G-PS2",
+  "kind": "greeting",
+  "face": "rest-normal",
+  "title": "出迎え（人として語る寄り）問いを投げて撤回",
+  "lines": [
+   "……来た。……ねえ、あんたはさ",
+   "……やっぱり、なんでもない。……座りなさい。……今日は何を見せるの"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "今日は服じゃない話もしたいです",
+    "d": 1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……へえ。……あんたがそう言う日が来るとはね",
+     "……じゃあ、聞いてあげる。……短く、ね。……長くなったら、服に戻すから"
+    ]
+   },
+   {
+    "t": "服の話が、一番楽しいです",
+    "d": 0,
+    "att": {
+     "person": -1
+    },
+    "lines": [
+     "……楽しい、ね。……私もよ。……服の話は、楽しい",
+     "……楽しいだけじゃ、足りない日もあるけど。……今日は、足りてる"
+    ]
+   },
+   {
+    "t": "裏切らないようにします",
+    "d": 1,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……約束は、軽くするものじゃないわよ",
+     "……でも、言ったことは覚えておく。……手帳に、書いておくから"
+    ]
+   }
+  ],
+  "id": "AT-G-CL1",
+  "kind": "greeting",
+  "face": "sharp",
+  "title": "出迎え（服で語る寄り）少し拗ねる",
+  "lines": [
+   "……来た。……今日も、服の話から入る顔してる",
+   "……いいわ。服は裏切らない。……あんたも、服の話なら裏切らないものね"
+  ]
+ },
+ {
+  "series": "AT",
+  "ep": 1,
+  "opts": [
+   {
+    "t": "触ってもいいですか",
+    "d": 1,
+    "att": {
+     "person": -1
+    },
+    "lines": [
+     "……いいわよ。……手、きれいにしてからね",
+     "……どう。……あんたの顔が、もう答えを言ってる"
+    ]
+   },
+   {
+    "t": "私の反応、そんなに正直ですか",
+    "d": 0,
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……正直。……服の前では、ね",
+     "……人の前でも正直になれたら、もっと楽なのに。……あんたも、私も"
+    ]
+   },
+   {
+    "t": "生地より、ミレイさんの顔が正直です",
+    "d": -1,
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……私の顔は、仕事中よ。……正直なのは、服が好きだから",
+     "……好きなものを見てる顔を、からかわないで"
+    ]
+   }
+  ],
+  "id": "AT-G-CL2",
+  "kind": "greeting",
+  "face": "smile",
+  "title": "出迎え（服で語る寄り）生地が弾む",
+  "lines": [
+   "……来た。……ちょうどいいところ。新しい生地、見て",
+   "……あんたに見せると、反応が正直で助かるの。……服の話なら、ね"
+  ]
  }
 ];
 const ROOM_RENEWAL_TEMPLATES = [
@@ -30973,6 +32021,215 @@ const ROOM_RENEWAL_TEMPLATES = [
   ],
   "note": "差分指定は台本に無い",
   "opts": []
+ },
+ {
+  "id": "AT-C-AP1",
+  "kind": "hook",
+  "attGate": {
+   "axis": "approach",
+   "pole": 1
+  },
+  "title": "締め（踏み込み寄り）彼女が打ち切る",
+  "lines": [
+   "……今日はここまで。……これ以上聞かれたら、私が困る",
+   "……困る、って言ったの。……忘れなさい。……また来なさい。……聞きすぎない程度に"
+  ]
+ },
+ {
+  "id": "AT-C-AP2",
+  "kind": "hook",
+  "attGate": {
+   "axis": "approach",
+   "pole": 1
+  },
+  "title": "締め（踏み込み寄り）逃げ場",
+  "lines": [
+   "……帰りなさい。……逃げ場は、今日の分は使い切った",
+   "……次に来る時は、聞きたいことを一つに絞ってきなさい。……一つなら、答えるかも"
+  ]
+ },
+ {
+  "id": "AT-C-WD1",
+  "kind": "hook",
+  "attGate": {
+   "axis": "approach",
+   "pole": -1
+  },
+  "title": "締め（引き寄り）言いかけ",
+  "lines": [
+   "……帰るの。……あのね、今日は",
+   "……やっぱり、なんでもない。……また来なさい。……今度は、聞いてもいいから"
+  ]
+ },
+ {
+  "id": "AT-C-WD2",
+  "kind": "hook",
+  "attGate": {
+   "axis": "approach",
+   "pole": -1
+  },
+  "title": "締め（引き寄り）椅子はそのまま",
+  "lines": [
+   "……今日はここまで。……椅子は、そのままにしておく",
+   "……次に来た時、座る場所を探さなくていいように。……片付けが面倒なだけよ"
+  ]
+ },
+ {
+  "id": "AT-C-PS1",
+  "kind": "hook",
+  "attGate": {
+   "axis": "person",
+   "pole": 1
+  },
+  "title": "締め（人として語る寄り）約束",
+  "lines": [
+   "……帰りなさい。……明日、定食屋の小鉢が当たりだったら、教える",
+   "……教える、って言ったの。……約束じゃないから。……期待しすぎないで"
+  ]
+ },
+ {
+  "id": "AT-C-PS2",
+  "kind": "hook",
+  "attGate": {
+   "axis": "person",
+   "pole": 1
+  },
+  "title": "締め（人として語る寄り）猫の餌",
+  "lines": [
+   "……今日はここまで。……裏の猫、今日は来なかった",
+   "……あんたが来る日は、よく来るのに。……偶然よ。……また来なさい"
+  ]
+ },
+ {
+  "id": "AT-C-CL1",
+  "kind": "hook",
+  "attGate": {
+   "axis": "person",
+   "pole": -1
+  },
+  "title": "締め（服で語る寄り）生地を畳む",
+  "lines": [
+   "（生地を、きれいに畳む）",
+   "……今日はここまで。……この生地の続きは、次に来た時に",
+   "……服の話は、途中で終わらせない主義なの。……あんたも、でしょう"
+  ]
+ },
+ {
+  "id": "AT-C-CL2",
+  "kind": "hook",
+  "attGate": {
+   "axis": "person",
+   "pole": -1
+  },
+  "title": "締め（服で語る寄り）少し拗ねて閉じる",
+  "lines": [
+   "……帰りなさい。……今日も、服の話で終わったわね",
+   "……まあ、いいわ。……服の話ができる相手は、貴重だもの。……また来なさい"
+  ]
+ },
+ {
+  "id": "AT-E-AP1",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "approach",
+   "pole": 1
+  },
+  "title": "開示入口（踏み込み寄り）先に釘",
+  "lines": [
+   "……先に言っておく。今日の話は、聞き流す程度にしなさい",
+   "……深く聞いたら、私が後悔する。……あんたも、たぶん"
+  ]
+ },
+ {
+  "id": "AT-E-AP2",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "approach",
+   "pole": 1
+  },
+  "title": "開示入口（踏み込み寄り）手帳を閉じる",
+  "lines": [
+   "（手帳を閉じて、脇に置く）",
+   "……今日は、書かないで話す。……覚えておくのは、あんたの仕事"
+  ]
+ },
+ {
+  "id": "AT-E-WD1",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "approach",
+   "pole": -1
+  },
+  "title": "開示入口（引き寄り）言いかけて止める",
+  "lines": [
+   "……ねえ、あんたはさ",
+   "……やっぱりいい。……今日は、私の話を聞きなさい。……聞くだけで、いいから"
+  ]
+ },
+ {
+  "id": "AT-E-WD2",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "approach",
+   "pole": -1
+  },
+  "title": "開示入口（引き寄り）自分から漏らす",
+  "lines": [
+   "……聞かれてないけど、言うわね。……今日は、そういう気分なの",
+   "……気分で言う話は、二度と言わない。……よく聞いてなさい"
+  ]
+ },
+ {
+  "id": "AT-E-PS1",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "person",
+   "pole": 1
+  },
+  "title": "開示入口（人として語る寄り）生活から入る",
+  "lines": [
+   "……今日、帰り道で考えてたの。……昔のこと、少し",
+   "……服の話じゃない日も、あるのよ。……あんた相手なら、ね"
+  ]
+ },
+ {
+  "id": "AT-E-PS2",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "person",
+   "pole": 1
+  },
+  "title": "開示入口（人として語る寄り）漏れ+言い訳",
+  "lines": [
+   "……あんたに話すと、整理がつくの。……話し相手として、便利なだけ",
+   "……便利、って言ったの。……それ以上は、聞かないで"
+  ]
+ },
+ {
+  "id": "AT-E-CL1",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "person",
+   "pole": -1
+  },
+  "title": "開示入口（服で語る寄り）服から入る",
+  "lines": [
+   "……この服の話から始めるわね。……私の話は、いつも服からなの",
+   "……服の話のついでに聞くくらいが、あんたにはちょうどいい"
+  ]
+ },
+ {
+  "id": "AT-E-CL2",
+  "kind": "attitude-entrance",
+  "attGate": {
+   "axis": "person",
+   "pole": -1
+  },
+  "title": "開示入口（服で語る寄り）少し拗ねる",
+  "lines": [
+   "……服の話のついでよ。……私の話が聞きたいなら、そう言いなさい",
+   "……言わないなら、ついでで十分。……ほら、聞いてなさい"
+  ]
  }
 ];
 /* 相談の表明文→外れ(-M)/当たり(-H)/別表明(-A) の振り分け */
@@ -31145,6 +32402,9 @@ function freshState() {
     axisPoleCounts: {}, axisFlips: [], consultCount: 0, choiceCount: 0,
     axisPrevSigns: { adventure: 0, show: 0, intuition: 0 }, axisPrevType: null,
     readbackFired: {}, readbackDay: '', prevVisitDate: null,
+    /* v251 態度2軸（踏み込む⇄引く approach／人として語る⇄服で語る person）。
+       傾向3軸とは別に、彼女への態度の積算。軸名・数値は画面に出さない。 */
+    attitude: { approach: 0, person: 0 }, attitudeLog: [], attitudeSeeded: false,
     lastTrapVisit: -99, introDone: false, migrated: false, playerName: null,
     lastConsult: null, lastMissConsult: null, lastEndMood: null, doneVisit: {},
     hookUse: {}, lastHookId: null };
@@ -31191,8 +32451,18 @@ function trimNotebook(state) {
    version 2 の axes は選択肢タグ由来のみ（相談軸は落ちていた）ため、
    axesWords が無ければ axes の複製を種にする。保存形式は追加のみで
    破壊的変更はしない。 */
-function normalizeState(state, raw) {
+function normalizeState(state, raw, scenes) {
   if (!state || typeof state !== 'object') return state;
+  /* v251 態度2軸: 無い旧セーブは保存記録から遡及計算する（初期化しない） */
+  if (!state.attitude || typeof state.attitude !== 'object' ||
+      Array.isArray(state.attitude))
+    state.attitude = attitudeZero();
+  ATT_AXES.forEach(function (k) {
+    if (typeof state.attitude[k] !== 'number') state.attitude[k] = 0;
+  });
+  if (!Array.isArray(state.attitudeLog)) state.attitudeLog = [];
+  if (!state.attitudeSeeded && scenes && scenes.length)
+    seedAttitude(state, scenes);
   if (!state.axes || typeof state.axes !== 'object') state.axes = axisZero();
   var seedWords = raw && !raw.axesWords && raw.axes;
   if (!state.axesWords || typeof state.axesWords !== 'object' ||
@@ -31223,6 +32493,83 @@ function normalizeState(state, raw) {
   if (typeof state.choiceCount !== 'number') state.choiceCount = 0;
   clampAffinity(state);
   trimNotebook(state);
+  return state;
+}
+/* ---------- v251 態度2軸（選択の積算が態度に滲む仕組み） ----------
+ * 設計書 design/mirei-alter-ego-structure-2026-12-13.md §4.1。
+ * approach: 踏み込む(+)/引く(-)、person: 人として語る(+)/服で語る(-)。
+ * 選択肢タグ o.att = {approach:±1, person:±1} を積算するだけ。
+ * 罰・バッドエンドは作らず、寄りで出迎え・締め・開示入口の
+ * 言い回しと小物の様子が変わる（見える顔の違い）。 */
+var ATT_AXES = ['approach', 'person'];
+var ATT_WEAK = 3, ATT_STRONG = 7;
+function attitudeZero() { return { approach: 0, person: 0 }; }
+function attitudeStage(v) {
+  var a = Math.abs(v || 0);
+  return a >= ATT_STRONG ? 2 : a >= ATT_WEAK ? 1 : 0;
+}
+/* 寄りの強い軸を返す（同点は approach 優先）。無ければ null */
+function attitudeLean(state) {
+  var att = (state && state.attitude) || attitudeZero();
+  var best = null;
+  ATT_AXES.forEach(function (k) {
+    var v = att[k] || 0;
+    if (attitudeStage(v) === 0) return;
+    if (!best || Math.abs(v) > Math.abs(best.value))
+      best = { axis: k, pole: v > 0 ? 1 : -1, value: v, stage: attitudeStage(v) };
+  });
+  return best;
+}
+function recordAttitude(state, sceneId, att) {
+  if (!state || !att) return;
+  if (!state.attitude || typeof state.attitude !== 'object')
+    state.attitude = attitudeZero();
+  var rec = {};
+  ATT_AXES.forEach(function (k) {
+    if (typeof att[k] === 'number' && att[k] !== 0) {
+      state.attitude[k] = (state.attitude[k] || 0) + att[k];
+      rec[k] = att[k];
+    }
+  });
+  if (!Object.keys(rec).length) return;
+  if (!Array.isArray(state.attitudeLog)) state.attitudeLog = [];
+  state.attitudeLog.push({ scene: sceneId, att: rec });
+  while (state.attitudeLog.length > 60) state.attitudeLog.shift();
+  state.attitudeSeeded = true;
+}
+/* 既存プレイヤーの遡及計算（初期化しない）:
+ * 保存記録に残る axisEvidence（場面＋傾向軸の符号）から、その場面で
+ * 傾向タグが一致する選択肢を特定し、その選択肢の態度タグを積む。
+ * 罠を踏んだ記録（*_trap_chosen フラグ）は踏み込みとして +2 ずつ。
+ * 特定できない分は数えない（過大評価しない）。1回だけ実行し、
+ * attitudeSeeded で二重計算を防ぐ。 */
+function seedAttitude(state, scenes) {
+  if (!state || state.attitudeSeeded) return state;
+  if (!state.attitude || typeof state.attitude !== 'object')
+    state.attitude = attitudeZero();
+  var byId = {};
+  (scenes || []).forEach(function (s) { byId[s.id] = s; });
+  (state.axisEvidence || []).forEach(function (e) {
+    if (!e || !e.scene || !byId[e.scene]) return;
+    var axisName = (e.axis && typeof e.axis === 'object') ? null : e.axis;
+    var v = axisName ? e.v : null;
+    var cands = (byId[e.scene].opts || []).filter(function (o) {
+      return o.att && o.axis && axisName &&
+        typeof o.axis[axisName] === 'number' && o.axis[axisName] !== 0 &&
+        ((v > 0 && o.axis[axisName] > 0) || (v < 0 && o.axis[axisName] < 0));
+    });
+    if (cands.length === 1) {
+      var att = cands[0].att;
+      ATT_AXES.forEach(function (k) {
+        if (typeof att[k] === 'number') state.attitude[k] += att[k];
+      });
+    }
+  });
+  Object.keys(state.flags || {}).forEach(function (f) {
+    if (/_trap_chosen$/.test(f) && state.flags[f])
+      state.attitude.approach += 2;
+  });
+  state.attitudeSeeded = true;
   return state;
 }
 function axisStage(v) {
@@ -31729,6 +33076,13 @@ function pickTalkScene(scenes, state, ctx, rng) {
   return null;
 }
 var INTRO_ORDER = ['N1-1-1', 'N1-1-2', 'N1-1-3', 'N1-1-4'];
+/* v251 態度 variant 出迎え（データ側 AT-G-* と対応） */
+var ATT_GREETINGS = {
+  'approach+': ['AT-G-AP1', 'AT-G-AP2', 'AT-G-AP3'],
+  'approach-': ['AT-G-WD1', 'AT-G-WD2', 'AT-G-WD3'],
+  'person+': ['AT-G-PS1', 'AT-G-PS2'],
+  'person-': ['AT-G-CL1', 'AT-G-CL2']
+};
 function greetingSceneId(state, ctx) {
   ctx = ctx || {};
   if (!state.introDone) return null;
@@ -31738,6 +33092,15 @@ function greetingSceneId(state, ctx) {
   if (state.lastEndMood === 'cold') return 'N1-2-4-cold';
   if (ctx.afterglow) return 'N1-2-4';
   if (ctx.turn) return 'N1-2-3';
+  /* v251 態度2軸の寄りが弱段階（|値|>=3）以上なら、2回に1回は
+     寄りに応じた出迎え variant（AT-G-*）を出す。どの寄りでも
+     彼女は魅力的で、見える顔が違うだけ（罰なし）。 */
+  var lean = attitudeLean(state);
+  if (lean && (state.visitCount || 0) % 2 === 0) {
+    var variants = ATT_GREETINGS[lean.axis + (lean.pole > 0 ? '+' : '-')] || [];
+    if (variants.length)
+      return variants[Math.floor((state.visitCount || 0) / 2) % variants.length];
+  }
   /* 通常枠は出迎え6場面（N1-2-6〜11、切れ味改稿2026-12-13）と
      従来の第一声を訪問回数で回す。後段は warm を先頭に含める。 */
   var pool = doneCount(state) >= WARM_GREETING_DONE
@@ -31821,7 +33184,27 @@ function createPlayback(scenes, state, ctx, startId, startArt) {
     art = resolveArt(scene, art);
     state.shown[id] = (state.shown[id] || 0) + 1;
     stack.push({ scene: scene, closingPlayed: false });
-    var seg = makeSegment(scene, 'head', expandLines(scene, state, ctx), scene);
+    var headLines = expandLines(scene, state, ctx);
+    /* v251 開示入口 variant: 深める/糸/出来事の once 場面では、
+       態度の寄りに応じた入口の言い回し（AT-E-*）を頭に付ける。
+       1訪問に1回まで（ctx.attEntranceShown）。 */
+    if (scene.once && ctx && !ctx.attEntranceShown &&
+        ['deepening', 'thread', 'event'].indexOf(scene.kind) >= 0) {
+      var lean = attitudeLean(state);
+      if (lean) {
+        var cands = scenes.filter(function (s) {
+          return s.kind === 'attitude-entrance' && s.attGate &&
+            s.attGate.axis === lean.axis && s.attGate.pole === lean.pole;
+        });
+        if (cands.length) {
+          var ent = cands[(state.visitCount || 0) % cands.length];
+          ctx.attEntranceShown = true;
+          state.shown[ent.id] = (state.shown[ent.id] || 0) + 1;
+          headLines = (ent.lines || []).concat(headLines);
+        }
+      }
+    }
+    var seg = makeSegment(scene, 'head', headLines, scene);
     if ((scene.opts || []).length) {
       seg.opts = scene.opts.map(function (o) { return { t: o.t, kind: o.kind || null }; });
     }
@@ -31874,6 +33257,7 @@ function createPlayback(scenes, state, ctx, startId, startArt) {
       if (o.kind !== 'reason' && o.d) /* 理由選択では好感度を動かさない（§8.1-6 推奨）。上限100 */
         state.affinity = Math.min(AFFINITY_MAX, (state.affinity || 0) + o.d);
       if (o.kind !== 'reason') recordAxis(state, s.id, o.axis, o);
+      if (o.att) recordAttitude(state, s.id, o.att); /* v251 態度2軸 */
       (o.setf || []).forEach(function (f) { state.flags[f] = true; });
       if (o.kind === 'reason' && /安かっ|安くて/.test(o.t)) state.flags.reason_cheapest = true;
       if (o.notebook) addNotebook(state, o.notebook, 'record');
@@ -32002,6 +33386,7 @@ function startConsult(scenes, templates, routes, state, opts) {
         if (!destId) throw new Error('相談ルートが無い: ' + mainId + ' / ' + o.t);
         result = /-H$/.test(destId) ? 'hit' : /-M$/.test(destId) ? 'miss' : 'alt';
       }
+      if (o.att) recordAttitude(state, optSource.id, o.att); /* v251 */
       var reactionId = result === 'hit' ? 'N1-3-6'
         : 'N1-3-5-type' + ((state.consultCount % 3) + 1); /* 反応3型の使い回し */
       state.consultCount++;
@@ -32056,8 +33441,14 @@ function startConsult(scenes, templates, routes, state, opts) {
    type5 話題の持ち越し: その訪問で話題を話した後（ctx.topics>0）または消化が進んだ後
    選び方は使用回数が最も少ない型（同数は直近外れなら type1 優先、他は
    type4→5→2→3→1 の順）。選んだ型は state.hookUse に記録する。 */
-function hookEligible(id, state, ctx) {
+function hookEligible(id, state, ctx, scene) {
   ctx = ctx || {};
+  /* v251 態度 variant 締め（AT-C-*）: 寄りが弱段階以上の時だけ */
+  if (scene && scene.attGate) {
+    var v = ((state && state.attitude) || {})[scene.attGate.axis] || 0;
+    return attitudeStage(v) >= 1 &&
+      (scene.attGate.pole > 0 ? v > 0 : v < 0);
+  }
   switch (id) {
     case 'N2-5-type1':
       return !!(state.lastConsult && state.lastConsult.result !== 'hit');
@@ -32070,7 +33461,10 @@ function hookEligible(id, state, ctx) {
 }
 function pickClosingHook(templates, state, ctx) {
   var hooks = templates.filter(function (s) { return s.kind === 'hook'; });
-  var cands = hooks.filter(function (s) { return hookEligible(s.id, state, ctx); });
+  var cands = hooks.filter(function (s) { return hookEligible(s.id, state, ctx, s); });
+  /* v251 態度 variant が適格なら、2回に1回はそちらを優先する */
+  var gated = cands.filter(function (s) { return !!s.attGate; });
+  if (gated.length && (state.visitCount || 0) % 2 === 0) cands = gated;
   if (!cands.length) return null;
   if (!state.hookUse) state.hookUse = {};
   var missFirst = state.lastConsult && state.lastConsult.result !== 'hit';
@@ -32129,9 +33523,14 @@ function migrateSave(old, scenes) {
     if (/gift|serial|tier/i.test(f)) return;
     st.flags[f] = old.flags[f];
   });
+  /* v251 態度2軸: あれば引き継ぎ、無ければ保存記録から遡及計算 */
+  if (old.attitude && typeof old.attitude === 'object')
+    st.attitude = Object.assign(attitudeZero(), old.attitude);
+  if (Array.isArray(old.attitudeLog)) st.attitudeLog = old.attitudeLog.slice(-60);
+  if (old.attitudeSeeded) st.attitudeSeeded = true;
   st.migrated = true;
   st.introDone = INTRO_ORDER.every(function (id) { return st.done[id]; });
-  return normalizeState(st, old);
+  return normalizeState(st, old, scenes);
 }
 
 var api = { ART_KEYS: ART_KEYS, POSE_DEFAULT: POSE_DEFAULT, DEFAULT_ART: DEFAULT_ART, artSrc: artSrc,
@@ -32158,7 +33557,11 @@ var api = { ART_KEYS: ART_KEYS, POSE_DEFAULT: POSE_DEFAULT, DEFAULT_ART: DEFAULT
   currentType: currentType, daysBetween: daysBetween,
   readbackEligible: readbackEligible, pickReadback: pickReadback,
   readbackArt: readbackArt, recordReadbackNotebook: recordReadbackNotebook,
-  applyReadback: applyReadback };
+  applyReadback: applyReadback,
+  ATT_AXES: ATT_AXES, ATT_WEAK: ATT_WEAK, ATT_STRONG: ATT_STRONG,
+  ATT_GREETINGS: ATT_GREETINGS, attitudeStage: attitudeStage,
+  attitudeLean: attitudeLean, recordAttitude: recordAttitude,
+  seedAttitude: seedAttitude };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 global.RoomRenewal = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -32369,7 +33772,8 @@ function roomLoad() {
       const s = JSON.parse(raw);
       if (s && s.version === 2) {
         // 新フィールド（readbackFired 等）が無い旧セーブも初期化して壊さない
-        return E.normalizeState(Object.assign(E.freshState(), s), s);
+        // v251: 態度2軸が無い旧セーブは保存記録から遡及計算する
+        return E.normalizeState(Object.assign(E.freshState(), s), s, roomAllScenes());
       }
       const st = E.migrateSave(s, roomScenes());
       if (s && typeof s.lastVisitDay === 'string') st.lastVisitDate = s.lastVisitDay;
@@ -32790,6 +34194,24 @@ function roomAfterTalk() {
   }
   roomTryReadback('closing', () => roomShowMenu());
 }
+// v251 態度2軸の寄りでメニューの一言と小物の様子が変わる（数値は出さない）
+function roomMenuLine() {
+  const E = roomE();
+  const lean = E && E.attitudeLean ? E.attitudeLean(roomState) : null;
+  if (!lean) return '……どうするの';
+  const v = roomState.visitCount || 0;
+  const lines = {
+    'approach+': ['……どうするの。……聞く前に、まず座りなさい',
+      '（手帳を、少し遠くに置く）……どうするの'],
+    'approach-': ['……どうするの。……言いたいことがあるなら、言いなさいよ',
+      '（椅子は、寄せたまま）……どうするの'],
+    'person+': ['……どうするの。……羊羹、半分残ってるけど',
+      '……どうするの。……今日の小鉢の話でも、する？'],
+    'person-': ['……どうするの。……生地、まだ畳んでないから',
+      '……どうするの。……服の話なら、付き合うわよ']
+  }[lean.axis + (lean.pole > 0 ? '+' : '-')];
+  return lines ? lines[v % lines.length] : '……どうするの';
+}
 function roomShowMenu(line) {
   const E = roomE();
   roomPlay = null;
@@ -32803,7 +34225,7 @@ function roomShowMenu(line) {
   if (menu) menu.hidden = false;
   if (menuWasHidden) roomPlayMenuOpenSE(); // メニュー表示：開く時だけ se-tap
   const el = roomEl('roomLines');
-  if (el) el.textContent = line || '……どうするの';
+  if (el) el.textContent = line || roomMenuLine();
   const hint = roomEl('roomOffHint');
   if (hint) hint.hidden = true;
   if (E) roomShowArt(E.DEFAULT_ART.menu);
