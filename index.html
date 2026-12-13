@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v251"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v252"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -4747,6 +4747,15 @@ body.revealGate #gearBtn{visibility:hidden;pointer-events:none}
 #roomNotebook .roomNotebookSerialRow{margin:0;font-size:14px;line-height:1.6;padding:2px 4px}
 #roomNotebook .roomNotebookFoot button{flex:1}
 #roomNotebook .roomNotebookPage{flex:none;font-size:13px;color:#8a6a3a;min-width:44px;text-align:center}
+/* v252 手帳の全体像ページ（空欄が見える記録）。数字は出さず罫線の塗りで見せる */
+#roomNotebook .roomNotebookOverview{flex:1 1 auto;display:flex;flex-direction:column;gap:8px;justify-content:space-evenly}
+#roomNotebook .roomNotebookOverviewRow{display:flex;align-items:center;gap:10px;padding:2px 4px}
+#roomNotebook .roomNotebookOverviewLabel{flex:none;width:138px;font-size:13px;font-weight:700;line-height:1.5}
+#roomNotebook .roomNotebookOverviewTrack{flex:1 1 auto;min-width:64px;height:10px;border:1px dashed rgba(120,90,40,.5);border-radius:999px;background:rgba(255,248,234,.6);overflow:hidden}
+#roomNotebook .roomNotebookOverviewFill{display:block;height:100%;background:repeating-linear-gradient(45deg,rgba(138,106,58,.55) 0 4px,rgba(138,106,58,.35) 4px 8px)}
+#roomNotebook .roomNotebookOverviewMarks{flex:1 1 auto;font-size:13px;letter-spacing:.18em;color:#8a6a3a}
+#roomNotebook .roomNotebookOverviewBlank{flex:none;font-size:11px;white-space:nowrap;color:rgba(74,58,38,.55);letter-spacing:.08em}
+#roomNotebook .roomNotebookOverviewFoot{margin:0;font-size:13px;line-height:1.7;color:rgba(74,58,38,.8)}
 /* quality-cycle-14/16 (ISSUE-029／036): 高さ740px以下の画面でのみ
    記録ページ・糸一覧ページの行高・行間・padding を圧縮する。
    閾値740pxは v237 と同じで、@844 では発火せず見た目は変わらない。 */
@@ -4766,6 +4775,10 @@ body.revealGate #gearBtn{visibility:hidden;pointer-events:none}
   #roomNotebook .roomNotebookSerial{gap:3px}
   #roomNotebook .roomNotebookSerial .roomNotebookLock{padding:2px 12px;line-height:1.4}
   #roomNotebook .roomNotebookSerial .roomNotebookSecTitle{padding-bottom:1px}
+  #roomNotebook .roomNotebookOverview{gap:4px}
+  #roomNotebook .roomNotebookOverviewRow{gap:6px;padding:1px 2px}
+  #roomNotebook .roomNotebookOverviewLabel{width:128px;font-size:12px}
+  #roomNotebook .roomNotebookOverviewFoot{font-size:12px;line-height:1.55}
 }
 
 /* 短画面では立ち絵を画面高に連動して少し縮め、顔が会話枠に切れないようにする。
@@ -18304,7 +18317,9 @@ function soundStatus() {
  * 2026-12-13 v251 態度2軸（踏み込む⇄引く／服で語る⇄人として語る）タグ付け＋
  *   出し分け台本26本（出迎え10・締め8・開示入口8）を追加。タグ基準は
  *   design/v251-attitude-axes-2026-12-13.md。
- * 統合先: work/room-renewal-data.js（旧 room-data.js は撤去）。 */
+ * 統合先: work/room-renewal-data.js（旧 room-data.js は撤去）。
+ * 2026-12-13 v252 診断形式4場面（DG-S01〜04）＋引きの締め4型と
+ *   次回出迎え4場面（HK-C01〜04／HK-G01〜04）を追加。 */
 const ROOM_RENEWAL_SCENES = [
  {
   "id": "N1-1-1",
@@ -31544,6 +31559,564 @@ const ROOM_RENEWAL_SCENES = [
    "……来た。……ちょうどいいところ。新しい生地、見て",
    "……あんたに見せると、反応が正直で助かるの。……服の話なら、ね"
   ]
+ } ,
+ {
+  "id": "DG-S01",
+  "series": "DG",
+  "title": "二択の連打 — 先に漏らす",
+  "kind": "topic",
+  "once": true,
+  "face": "normal",
+  "note": "v252 診断形式の多様化（二択連打）。彼女が先に漏らしてから測る。",
+  "lines": [
+   "……あたしはね、服を選ぶ時、値段は最後に見るの。……先に見ると、好きかどうかが分からなくなるから",
+   "……今のは、言わなくてよかったこと。……代わりに、あんたも答えなさい。短く、五つだけ",
+   "一つ目。柄と無地、手が伸びるのはどっち"
+  ],
+  "opts": [
+   {
+    "t": "柄",
+    "next": "DG-S01-B",
+    "d": 0,
+    "axis": {
+     "adventure": 1,
+     "show": 0,
+     "intuition": 1
+    },
+    "lines": [
+     "……ふうん。……二つ目。値段と手触り、先に確かめるのは"
+    ]
+   },
+   {
+    "t": "無地",
+    "next": "DG-S01-B",
+    "d": 0,
+    "axis": {
+     "adventure": -1,
+     "show": 0,
+     "intuition": 0
+    },
+    "lines": [
+     "……堅実ね。……二つ目。値段と手触り、先に確かめるのは"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S01-B",
+  "series": "DG",
+  "title": "二択の連打（二つ目）",
+  "kind": "topic",
+  "followup": true,
+  "face": "normal",
+  "lines": [],
+  "opts": [
+   {
+    "t": "値段",
+    "next": "DG-S01-C",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": -1
+    },
+    "lines": [
+     "……現実的。……三つ目。人に褒められる服と、自分が楽な服"
+    ]
+   },
+   {
+    "t": "手触り",
+    "next": "DG-S01-C",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": -1,
+     "intuition": 1
+    },
+    "lines": [
+     "……あたしと同じ、って言いたいところだけど。……三つ目。人に褒められる服と、自分が楽な服"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S01-C",
+  "series": "DG",
+  "title": "二択の連打（三つ目）",
+  "kind": "topic",
+  "followup": true,
+  "face": "normal",
+  "lines": [],
+  "opts": [
+   {
+    "t": "褒められる服",
+    "next": "DG-S01-D",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 1,
+     "intuition": 0
+    },
+    "lines": [
+     "……分かりやすい。……四つ目。新しい店と、いつもの店"
+    ]
+   },
+   {
+    "t": "自分が楽な服",
+    "next": "DG-S01-D",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": -1,
+     "intuition": 0
+    },
+    "lines": [
+     "……嘘じゃないといいけど。……四つ目。新しい店と、いつもの店"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S01-D",
+  "series": "DG",
+  "title": "二択の連打（四つ目）",
+  "kind": "topic",
+  "followup": true,
+  "face": "normal",
+  "lines": [],
+  "opts": [
+   {
+    "t": "新しい店",
+    "next": "DG-S01-E",
+    "d": 0,
+    "axis": {
+     "adventure": 1,
+     "show": 0,
+     "intuition": 0
+    },
+    "lines": [
+     "……落ち着かない子ね。……最後。服を選ぶのは、朝と前の晩、どっち"
+    ]
+   },
+   {
+    "t": "いつもの店",
+    "next": "DG-S01-E",
+    "d": 0,
+    "axis": {
+     "adventure": -1,
+     "show": 0,
+     "intuition": 0
+    },
+    "lines": [
+     "……定食屋は、あたしも同じ。……最後。服を選ぶのは、朝と前の晩、どっち"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S01-E",
+  "series": "DG",
+  "title": "二択の連打（最後）",
+  "kind": "topic",
+  "followup": true,
+  "face": "E9",
+  "lines": [],
+  "opts": [
+   {
+    "t": "朝、その日の気分で",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 1
+    },
+    "lines": [
+     "……五つ、聞いた",
+     "……あんたの答え方、思ったより素直ね。……手帳に書いておく。……書くかどうかは、あたしが決めるけど"
+    ]
+   },
+   {
+    "t": "前の晩に決めておく",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": -1
+    },
+    "lines": [
+     "……五つ、聞いた",
+     "……前の晩に決める子は、朝に裏切ることもあるのよ。……その裏切り方まで、見ておくから"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S02",
+  "series": "DG",
+  "title": "単語の連想 — 休日",
+  "kind": "topic",
+  "once": true,
+  "face": "rest-normal",
+  "note": "v252 診断形式の多様化（単語連想）。彼女が先に漏らしてから測る。",
+  "lines": [
+   "……休日、って言われて浮かぶのは、昼まで寝ることと、洗濯物。……あたしのは、聞かなかったことにして",
+   "……あんたは。休日、で最初に浮かぶもの。考えないで、最初に浮かんだやつ"
+  ],
+  "opts": [
+   {
+    "t": "新しい服を探しに行く",
+    "d": 0,
+    "axis": {
+     "adventure": 1,
+     "show": 1,
+     "intuition": 0
+    },
+    "att": {
+     "person": -1
+    },
+    "lines": [
+     "……服か。……休みの日まで服を探す子は、だいたい長続きするのよ。……あたしがそうだったから、言える"
+    ]
+   },
+   {
+    "t": "何もしないで寝る",
+    "d": 1,
+    "axis": {
+     "adventure": -1,
+     "show": -1,
+     "intuition": 0
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……正直ね。……何もしない、ができる子は、服も無理に盛らないの。……悪くない答え"
+    ]
+   },
+   {
+    "t": "誰かと出かける",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 1,
+     "intuition": 0
+    },
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……誰か、ね。……その誰かのために服を選ぶ日が来たら、相談しなさい。……外さないから"
+    ]
+   },
+   {
+    "t": "部屋を片付ける",
+    "d": 0,
+    "axis": {
+     "adventure": -1,
+     "show": 0,
+     "intuition": -1
+    },
+    "lines": [
+     "……片付け。……あたしの部屋は、見せられないわ。店だけ綺麗なの。……今のは、忘れて"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S03",
+  "series": "DG",
+  "title": "物の解釈 — 届いた生地",
+  "kind": "topic",
+  "once": true,
+  "face": "p7-holding-garment",
+  "note": "v252 診断形式の多様化（物の解釈）。彼女が先に漏らしてから測る。",
+  "lines": [
+   "……この生地、届いた時から何に仕立てるか決まらないの。……あたしにも、決まらない日はあるのよ",
+   "……あんたなら何にする。……正解はないから、思ったまま言いなさい"
+  ],
+  "opts": [
+   {
+    "t": "羽織るもの。軽くて、風を通すやつ",
+    "d": 1,
+    "axis": {
+     "adventure": 0,
+     "show": -1,
+     "intuition": 1
+    },
+    "lines": [
+     "……羽織るもの。……あたしは、重いコートの裏地を考えてた",
+     "……真逆ね。……でも、風を通す、って言い方は悪くない。……少し、考え直す"
+    ]
+   },
+   {
+    "t": "誰かに見せるための一着",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 1,
+     "intuition": 0
+    },
+    "att": {
+     "person": -1
+    },
+    "lines": [
+     "……見せるため、ね。……あんたは服を、誰かへの手紙だと思ってる節があるわ",
+     "……あたしは違う。……服は、着る人のものよ。……たぶん、ね"
+    ]
+   },
+   {
+    "t": "決めずに、しばらく置いておく",
+    "d": 1,
+    "axis": {
+     "adventure": -1,
+     "show": 0,
+     "intuition": -1
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……置いておく。……それが一番、あたしに近い答えかも",
+     "……決まらないものを決めないでいられるのは、贅沢なのよ。……あんた、意外と分かってる"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "DG-S04",
+  "series": "DG",
+  "title": "彼女の物を選ぶ — 定食屋の小鉢",
+  "kind": "topic",
+  "once": true,
+  "face": "cup-normal",
+  "note": "v252 診断形式の多様化（彼女のために選ぶ）。選んだ理由を彼女が読み違える。",
+  "lines": [
+   "……今日の定食屋、小鉢が二つから選べる日なの。……あたしは、だいたい同じ方を選ぶ。冒険は服で足りてるから",
+   "……あんたなら、どっちをあたしに選ぶ。……理由も一緒に言いなさい"
+  ],
+  "opts": [
+   {
+    "t": "いつもの方。外れないから",
+    "d": 0,
+    "axis": {
+     "adventure": -1,
+     "show": 0,
+     "intuition": -1
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……外れないから。……あたしのことを、よく見てるつもりね",
+     "……でもね、あんたがそう言うと、今日は違う方を選びたくなるの。……天邪鬼なのよ、あたしは"
+    ]
+   },
+   {
+    "t": "違う方。たまには当たりを引いてほしいから",
+    "d": 1,
+    "axis": {
+     "adventure": 1,
+     "show": 0,
+     "intuition": 1
+    },
+    "att": {
+     "approach": 1,
+     "person": 1
+    },
+    "lines": [
+     "……当たりを引いてほしい、ね。……小鉢の当たりくらいで、そんな顔しないで",
+     "……まあ、いいわ。今日は違う方にする。……外れたら、あんたのせいだから"
+    ]
+   },
+   {
+    "t": "両方。半分ずつ分けましょう",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 1,
+     "intuition": 0
+    },
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……両方。……あんたの答えは、いつも少し図々しいのよ",
+     "……半分ずつ、ね。……定食屋の人に、言ってみるだけ言ってみる。……期待はしないで"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HK-G01",
+  "series": "HK",
+  "title": "引きの続き — 言いかけ",
+  "kind": "greeting",
+  "face": "avert",
+  "lines": [
+   "……この前の続き、言いかけてやめたこと。……覚えてる？",
+   "……あたしは覚えてる。……でも、今日言うかどうかは、まだ決めてないの"
+  ],
+  "opts": [
+   {
+    "t": "覚えてます。聞かせてください",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……聞きたい、って顔に出てる。……じゃあ、今日の終わり頃に。……気が変わらなければ、ね"
+    ]
+   },
+   {
+    "t": "覚えてます。言いたくなったらでいいです",
+    "d": 1,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……そういうところが、ずるいのよ。……言いたくなってしまうでしょう"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HK-G02",
+  "series": "HK",
+  "title": "引きの続き — 打ち切り",
+  "kind": "greeting",
+  "face": "sharp",
+  "lines": [
+   "……この前、途中で帰したでしょう。……言い過ぎたのは、あたしの方",
+   "……謝るのは一度だけ。……ごめんなさい。……今日は、最後まで聞いてあげる。……たぶん"
+  ],
+  "opts": [
+   {
+    "t": "気にしてません",
+    "d": 1,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……気にしてない、って言える子は、だいたい気にしてるのよ。……でも、ありがとう。……今のは、聞かなかったことにして"
+    ]
+   },
+   {
+    "t": "じゃあ、今日は聞き倒します",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……調子に乗らない。……聞き倒す前に、座りなさい"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HK-G03",
+  "series": "HK",
+  "title": "引きの続き — 伏せた中身",
+  "kind": "greeting",
+  "face": "normal",
+  "lines": [
+   "……この前の引き出し、中身はまだ見せない。……でも、少しだけ整理したの",
+   "……見せられる日が来たら、最初にあんたに見せる。……約束じゃないけど"
+  ],
+  "opts": [
+   {
+    "t": "楽しみにしてます",
+    "d": 1,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……楽しみにされると、困るのよ。……中身は、たいしたものじゃないから"
+    ]
+   },
+   {
+    "t": "今、少しだけ見せてください",
+    "d": -1,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……少しだけ、が一番図々しいの。……だめ。今日は、服の話をしなさい"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "HK-G04",
+  "series": "HK",
+  "title": "引きの続き — 約束",
+  "kind": "greeting",
+  "face": "E9",
+  "lines": [
+   "……約束したでしょう。今日、教えるって。……定食屋の小鉢、今日は当たりだったの",
+   "……教えたから、これで終わり。……あんたの分は、やっぱりないけど"
+  ],
+  "opts": [
+   {
+    "t": "当たりでよかったです",
+    "d": 1,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "person": 1
+    },
+    "lines": [
+     "……よかった、って。……人の小鉢で喜ぶ子、初めて見た。……悪くないけど"
+    ]
+   },
+   {
+    "t": "一口だけ、まだ諦めてません",
+    "d": 0,
+    "axis": {
+     "adventure": 0,
+     "show": 0,
+     "intuition": 0
+    },
+    "att": {
+     "approach": 1
+    },
+    "lines": [
+     "……諦めなさい。……口を開けて待つのは、雛鳥だけよって、この前言ったでしょう"
+    ]
+   }
+  ]
  }
 ];
 const ROOM_RENEWAL_TEMPLATES = [
@@ -32230,6 +32803,46 @@ const ROOM_RENEWAL_TEMPLATES = [
    "……服の話のついでよ。……私の話が聞きたいなら、そう言いなさい",
    "……言わないなら、ついでで十分。……ほら、聞いてなさい"
   ]
+ } ,
+ {
+  "id": "HK-C01",
+  "kind": "hook",
+  "title": "締め（言いかけ）",
+  "followupGreeting": "HK-G01",
+  "lines": [
+   "……今日はここまで。……あのね、あんたのこと、最近少し",
+   "……やっぱり、なんでもない。……続きは、次に来た時に。……忘れてたら、怒るから"
+  ]
+ },
+ {
+  "id": "HK-C02",
+  "kind": "hook",
+  "title": "締め（彼女が打ち切る）",
+  "followupGreeting": "HK-G02",
+  "lines": [
+   "……今日は、もう終わり。……これ以上話すと、あたしが言い過ぎる",
+   "……帰りなさい。……言い過ぎた分は、次に来た時に謝るから。……来なさいよ"
+  ]
+ },
+ {
+  "id": "HK-C03",
+  "kind": "hook",
+  "title": "締め（伏せた中身）",
+  "followupGreeting": "HK-G03",
+  "lines": [
+   "（引き出しに、手をかけて、開けずに閉める）",
+   "……中身は、まだ見せない。……気になるなら、また来なさい。……気にならないなら、それでもいいけど"
+  ]
+ },
+ {
+  "id": "HK-C04",
+  "kind": "hook",
+  "title": "締め（約束）",
+  "followupGreeting": "HK-G04",
+  "lines": [
+   "……帰る前に、一つだけ。……明日、定食屋の小鉢が当たりだったら、次に来た時に教える",
+   "……約束よ。……あんたも、忘れずに来なさい"
+  ]
  }
 ];
 /* 相談の表明文→外れ(-M)/当たり(-H)/別表明(-A) の振り分け */
@@ -32407,7 +33020,7 @@ function freshState() {
     attitude: { approach: 0, person: 0 }, attitudeLog: [], attitudeSeeded: false,
     lastTrapVisit: -99, introDone: false, migrated: false, playerName: null,
     lastConsult: null, lastMissConsult: null, lastEndMood: null, doneVisit: {},
-    hookUse: {}, lastHookId: null };
+    hookUse: {}, lastHookId: null, pendingGreeting: null };
 }
 function doneCount(state) { return Object.keys(state.done).length; }
 
@@ -33021,10 +33634,34 @@ function lastMissOf(state) {
   var lc = state.lastConsult;
   return (lc && lc.result !== 'hit' && lc.reasonText) ? lc : null;
 }
+/* v252 開示の順序（場所→生活→弱さ。設計書 §4.5）。
+   重い開示（袖・店の存続・祖母・モデル時代・抱えているもの）は、
+   小さい生活の事実を3つ見てから開く。既に重い開示を1つでも
+   読んでいる既存プレイヤーと、進行が進んでいる（done 40以上）
+   プレイヤーは対象外＝進行を壊さない。 */
+var DISCLOSURE_LIFE = ['D4-S01', 'D4-S02', 'D4-S03', 'D4-S04', 'D4-S05',
+  'D4-S06', 'D4-S07', 'D4-S08', 'D4-S09', 'D4-S10',
+  'D2-S01', 'D2-S02', 'D2-S06', 'D2-S10', 'DP-S06', 'DP-S07',
+  'DG-S02', 'DG-S04'];
+var DISCLOSURE_WEAK = ['DP-S01', 'DP-S02', 'DP-S03', 'DP-S05', 'DP-S08',
+  'N3-2-3', 'N3-2-4', 'N3-2-5', 'N3-2-6',
+  'N3-3-2', 'N3-3-3', 'N3-3-4', 'N3-3-5', 'NB-S01'];
+function disclosureGateBlocked(s, state) {
+  if (!s || DISCLOSURE_WEAK.indexOf(s.id) < 0) return false;
+  if (state.done[s.id]) return false;
+  if (doneCount(state) >= 40) return false;
+  var weakDone = DISCLOSURE_WEAK.some(function (id) { return !!state.done[id]; });
+  if (weakDone) return false;
+  var lifeDone = DISCLOSURE_LIFE.filter(function (id) {
+    return !!state.done[id];
+  }).length;
+  return lifeDone < 3;
+}
 function eligible(s, state, ctx) {
   ctx = ctx || {};
   if (s.template) return false;
   if (s.once && state.done[s.id]) return false;
+  if (disclosureGateBlocked(s, state)) return false;
   if (s.followup) {
     var dl = DELAYED[s.id];
     if (!dl) return false; /* 追い場面は単独で立てない（§4.1） */
@@ -33058,6 +33695,11 @@ function pickTalkScene(scenes, state, ctx, rng) {
   function tier(pred) { return pool.filter(pred); }
   var tiers = [
     tier(function (s) { return !!DELAYED[s.id]; }),
+    /* v252 診断形式（DG-*）は話題枠の最後に埋もれさせず、
+       導入が済んで少し通った頃に形式違いとして出す */
+    tier(function (s) {
+      return s.id.indexOf('DG-') === 0 && s.once && doneCount(state) >= 6;
+    }),
     tier(function (s) { return s.kind === 'thread' && s.once; }),
     tier(function (s) { return (s.kind === 'deepening' || s.kind === 'callback') && s.once; }),
     tier(function (s) { return s.kind === 'seasonal'; }),
@@ -33086,6 +33728,13 @@ var ATT_GREETINGS = {
 function greetingSceneId(state, ctx) {
   ctx = ctx || {};
   if (!state.introDone) return null;
+  /* v252 引きの締め（HK-C01〜04）の続きは次回の出迎えで必ず出す。
+     置きっぱなしにしない（設計書 §4.4）。一度出したら消す。 */
+  if (state.pendingGreeting) {
+    var pending = state.pendingGreeting;
+    state.pendingGreeting = null;
+    return pending;
+  }
   if (state.flags.praise_landmine_done && !state.done['N1-2-5'] &&
       state.doneVisit['N1-1-4'] != null && state.visitCount > state.doneVisit['N1-1-4'])
     return 'N1-2-5'; /* 仲直りは地雷の後の回の冒頭 */
@@ -33456,6 +34105,10 @@ function hookEligible(id, state, ctx, scene) {
     case 'N2-5-type3': return !!state.flags.thread2_ep2_done;
     case 'N2-5-type4': return true;
     case 'N2-5-type5': return (ctx.topics || 0) > 0 || doneCount(state) >= 10;
+    /* v252 引きの締め4型（言いかけ／彼女が打ち切る／伏せた中身／約束）。
+       その訪問で何か話した後だけ出す（来てすぐ帰る回には置かない）。 */
+    case 'HK-C01': case 'HK-C02': case 'HK-C03': case 'HK-C04':
+      return (ctx.topics || 0) > 0 || doneCount(state) >= 10;
     default: return false;
   }
 }
@@ -33469,8 +34122,10 @@ function pickClosingHook(templates, state, ctx) {
   if (!state.hookUse) state.hookUse = {};
   var missFirst = state.lastConsult && state.lastConsult.result !== 'hit';
   var order = missFirst
-    ? ['N2-5-type1', 'N2-5-type4', 'N2-5-type5', 'N2-5-type2', 'N2-5-type3']
-    : ['N2-5-type4', 'N2-5-type5', 'N2-5-type2', 'N2-5-type3', 'N2-5-type1'];
+    ? ['N2-5-type1', 'HK-C01', 'HK-C03', 'N2-5-type4', 'HK-C04',
+       'N2-5-type5', 'HK-C02', 'N2-5-type2', 'N2-5-type3']
+    : ['HK-C01', 'N2-5-type4', 'HK-C04', 'HK-C03', 'N2-5-type5',
+       'HK-C02', 'N2-5-type2', 'N2-5-type3', 'N2-5-type1'];
   cands.sort(function (a, b) {
     var d = (state.hookUse[a.id] || 0) - (state.hookUse[b.id] || 0);
     return d !== 0 ? d : order.indexOf(a.id) - order.indexOf(b.id);
@@ -33478,6 +34133,8 @@ function pickClosingHook(templates, state, ctx) {
   var pick = cands[0];
   state.hookUse[pick.id] = (state.hookUse[pick.id] || 0) + 1;
   state.lastHookId = pick.id;
+  /* v252 引きを置いたら次回の出迎えで続きを保証する */
+  state.pendingGreeting = pick.followupGreeting || null;
   return pick;
 }
 
@@ -33510,7 +34167,8 @@ function migrateSave(old, scenes) {
   if (old.readbackFired && typeof old.readbackFired === 'object' &&
       !Array.isArray(old.readbackFired))
     st.readbackFired = Object.assign({}, old.readbackFired);
-  ['lastConsult', 'lastMissConsult', 'hookUse', 'lastHookId'].forEach(function (k) {
+  ['lastConsult', 'lastMissConsult', 'hookUse', 'lastHookId',
+   'pendingGreeting'].forEach(function (k) {
     if (old[k] != null) st[k] = old[k];
   });
   if (Array.isArray(old.notebook)) st.notebook = old.notebook.map(function (n) {
@@ -33561,7 +34219,9 @@ var api = { ART_KEYS: ART_KEYS, POSE_DEFAULT: POSE_DEFAULT, DEFAULT_ART: DEFAULT
   ATT_AXES: ATT_AXES, ATT_WEAK: ATT_WEAK, ATT_STRONG: ATT_STRONG,
   ATT_GREETINGS: ATT_GREETINGS, attitudeStage: attitudeStage,
   attitudeLean: attitudeLean, recordAttitude: recordAttitude,
-  seedAttitude: seedAttitude };
+  seedAttitude: seedAttitude,
+  DISCLOSURE_LIFE: DISCLOSURE_LIFE, DISCLOSURE_WEAK: DISCLOSURE_WEAK,
+  disclosureGateBlocked: disclosureGateBlocked };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 global.RoomRenewal = api;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -34428,12 +35088,83 @@ function roomNotebookThreadRows() {
 function roomNotebookThreadPageCount() {
   return Math.ceil(roomNotebookThreadRows().length / ROOM_NOTEBOOK_SERIAL_ROWS);
 }
-// 手帳の総ページ数＝記録ページ＋糸一覧ページ。記録0件の時は
-// 空状態の1ページ＋糸一覧ページ（空状態でも一覧へめくれる）。
+// 手帳の総ページ数＝全体像ページ＋記録ページ＋糸一覧ページ。
+// v252: 冒頭に「空欄が見える記録」の全体像ページを置く（設計書 §4.3）。
+// 記録0件の時は全体像＋空状態の1ページ＋糸一覧ページ。
 function roomNotebookPageCount() {
   const rec = roomNotebookRecordPageCount();
   const base = rec === 0 ? 1 : rec;
-  return base + roomNotebookThreadPageCount();
+  return 1 + base + roomNotebookThreadPageCount();
+}
+// v252 全体像ページ：言い当ての種類ごとに埋まった分と空欄を見せ、
+// まだ聞いていない話は内容を伏せて存在だけ見せる。数字は出さず、
+// 埋まり具合は罫線の塗りと空欄の行で見せる。1ページ収納。
+const ROOM_NOTEBOOK_OVERVIEW_KINDS = [
+  { kind: 'single', label: '一つずつ見えたこと', blank: '……まだ空欄' },
+  { kind: 'combo', label: '組み合わせのこと', blank: '……まだ空欄' },
+  { kind: 'type', label: '全体で見えたこと', blank: '……まだ伏せておく' },
+  { kind: 'change', label: '変わってきたこと', blank: '……これから書く' },
+  { kind: 'conflict', label: '食い違ったこと', blank: '……まだ見てない' }
+];
+function roomNotebookOverviewPage() {
+  const wrap = document.createElement('div');
+  wrap.className = 'roomNotebookOverview';
+  const fired = (roomState && roomState.readbackFired) || {};
+  const readbacks = (typeof ROOM_READBACK !== 'undefined') ? ROOM_READBACK : [];
+  const h1 = document.createElement('p');
+  h1.className = 'roomNotebookSecTitle'; h1.textContent = 'あんたのこと';
+  wrap.append(h1);
+  for (const g of ROOM_NOTEBOOK_OVERVIEW_KINDS) {
+    const total = readbacks.filter((r) => r.kind === g.kind).length;
+    const done = readbacks.filter((r) => r.kind === g.kind && fired[r.id]).length;
+    const row = document.createElement('div');
+    row.className = 'roomNotebookOverviewRow';
+    const lab = document.createElement('span');
+    lab.className = 'roomNotebookOverviewLabel'; lab.textContent = g.label;
+    const track = document.createElement('span');
+    track.className = 'roomNotebookOverviewTrack';
+    const fill = document.createElement('span');
+    fill.className = 'roomNotebookOverviewFill';
+    fill.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    track.append(fill);
+    row.append(lab, track);
+    if (done < total) {
+      const blank = document.createElement('span');
+      blank.className = 'roomNotebookOverviewBlank';
+      blank.textContent = done === 0 ? g.blank : '……続きは空欄';
+      row.append(blank);
+    }
+    wrap.append(row);
+  }
+  const h2 = document.createElement('p');
+  h2.className = 'roomNotebookSecTitle'; h2.textContent = 'まだ聞いていないこと';
+  wrap.append(h2);
+  const rows = roomNotebookThreadRows();
+  for (const key of ['t1', 't2', 'dp']) {
+    const group = rows.filter((r) => r.group === key);
+    if (!group.length) continue;
+    const row = document.createElement('div');
+    row.className = 'roomNotebookOverviewRow';
+    const lab = document.createElement('span');
+    lab.className = 'roomNotebookOverviewLabel';
+    lab.textContent = group[0].groupLabel;
+    const marks = document.createElement('span');
+    marks.className = 'roomNotebookOverviewMarks';
+    marks.textContent = group.map((r) => r.read ? '●' : '○').join('');
+    row.append(lab, marks);
+    if (group.some((r) => !r.read)) {
+      const blank = document.createElement('span');
+      blank.className = 'roomNotebookOverviewBlank';
+      blank.textContent = '？？？';
+      row.append(blank);
+    }
+    wrap.append(row);
+  }
+  const foot = document.createElement('p');
+  foot.className = 'roomNotebookOverviewFoot';
+  foot.textContent = '……空いてるところは、まだ空けておく。埋めるのは、あんたの通い方次第よ';
+  wrap.append(foot);
+  return wrap;
 }
 // kind の無い記録＝旧セーブの言い当て記録（v237 形式：rb／nb／d／date を持つ）。
 function roomNotebookIsLegacy(e) {
@@ -34498,7 +35229,12 @@ function roomNotebookNext() {
           sceneId: id, section: chains[c].section };
       }
       if (!blocked) {
-        blocked = { text: '次の話は前の話を読んでから開くわ。',
+        // v252 開示順ゲートで止まっている場合は理由を分ける
+        const gated = E.disclosureGateBlocked &&
+          E.disclosureGateBlocked(s, roomState);
+        blocked = { text: gated
+          ? 'まだ聞いていないことがあるわ。……順番よ。先に、日常の話をしなさい'
+          : '次の話は前の話を読んでから開くわ。',
           open: false, sceneId: null, section: chains[c].section };
       }
       break;
@@ -34613,9 +35349,13 @@ function roomNotebookRender() {
     body.classList.remove('roomNotebookCenter');
     const recTotal = roomNotebookRecordPageCount();
     const recBase = recTotal === 0 ? 1 : recTotal;
-    if (roomNotebookPage >= recBase) {
+    if (roomNotebookPage === 0) {
+      // v252 全体像ページ（空欄が見える記録）
       body.classList.add('roomNotebookSerialPage');
-      body.append(roomNotebookThreadPage(roomNotebookPage - recBase));
+      body.append(roomNotebookOverviewPage());
+    } else if (roomNotebookPage > recBase) {
+      body.classList.add('roomNotebookSerialPage');
+      body.append(roomNotebookThreadPage(roomNotebookPage - recBase - 1));
     } else if (!entries.length) {
       body.classList.add('roomNotebookCenter');
       const p = document.createElement('p');
@@ -34631,7 +35371,8 @@ function roomNotebookRender() {
       }
     } else {
       // 蓄積順（古いものから）。1記録は「種別ラベル＋本文」。
-      const start = roomNotebookPage * roomNotebookPageSize();
+      // v252 全体像ページが先頭にあるため記録は1ページ目から。
+      const start = (roomNotebookPage - 1) * roomNotebookPageSize();
       const slice = entries.slice(start, start + roomNotebookPageSize());
       for (const e of slice) {
         const info = roomNotebookEntryLabel(e);
