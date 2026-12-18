@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v361"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v362"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -358,6 +358,7 @@ details.rage3 .personaInitial{background:linear-gradient(rgba(255,106,61,.5),rgb
 
 /* --- Closet result differentiation: violet 相談室 label chip and
    accents, so a consultation result never reads as a gacha result. --- */
+.closetMark[hidden]{display:none!important} /* v362: single result must not show the closet heading */
 .closetMark{display:inline-block;margin:12px 0 0;padding:3px 12px;border:none;border-radius:var(--radius-chip);background:var(--grad-accent2);box-shadow:0 6px 16px rgba(120,92,255,.28);color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em}
 #result.fromCloset #scores{border-color:rgba(138,106,58,.65);border-top:3px solid rgba(138,106,58,.65)}
 #result.fromCloset #outcome{border-color:var(--accent2)}
@@ -24488,6 +24489,21 @@ function crToastHideForCeremony(){
  if(crToastTimer){clearTimeout(crToastTimer);crToastTimer=0;}
  if(hid&&!crToastRetryTimer)crToastRetryTimer=setTimeout(()=>{crToastRetryTimer=0;crToastDrain();},1000);
 }
+/* v362: a toast showing when the view changes is put back in the
+   queue instead of riding over the next screen's heading/sheet;
+   it drains again on return to the gacha view (showView). */
+function crToastHideForViewChange(){
+ let hid=false;
+ const box=typeof byId==='function'?byId('achToast'):null;
+ if(box&&box.classList&&box.classList.contains('show')){
+  const t=box.textContent;
+  if(t)crToastQueue.unshift(t);
+  box.classList.remove('show');
+  hid=true;
+ }
+ if(crToastTimer){clearTimeout(crToastTimer);crToastTimer=0;}
+ return hid;
+}
 function showToast(text){
  if(text==null)return;
  const t=String(text);if(!t)return;
@@ -25531,6 +25547,8 @@ function showView(name,opts){
  if(name!==navState.view)captureBookScroll(); /* ui-gacha-next (3) */
  if(name===navState.view&&navState.sub===null){applyView();return;}
  closeTransientDialogs(); // v175 (U1): the view actually changes - its dialogs end here
+ if(name!=='gacha'&&typeof crCancelPendingResultFx==='function')crCancelPendingResultFx(); /* v362 (P1) */
+ if(typeof crToastHideForViewChange==='function')crToastHideForViewChange(); /* v362 */
  if(name==='closet')closetEnter();
  else if(navState.view==='closet')closetLeave();
  // v63 (H 4): leaving the battle view mid-reveal forfeits the match
@@ -25548,7 +25566,7 @@ function showView(name,opts){
  // reveal or result. (Same-view re-applies skip this on
  // purpose: openPack calls showView mid-draw and restore()
  // settles its own result right after.)
- if(name==='gacha'&&prevView!=='gacha')goGachaHome();
+ if(name==='gacha'&&prevView!=='gacha'){goGachaHome();if(typeof crToastDrain==='function')setTimeout(()=>crToastDrain(),50);} /* v362: held toasts drain back home */
  if(!opts.fromPop)pushNav();
 }
 function closetEnter(){
@@ -57610,6 +57628,7 @@ function lineArts(lines, holder, startArt) {
    （動作）は台詞から外す。 */
 var STAGE_DROP = {
   '（見習いが入る。ミレイは窓の外を見ていて、振り向かない。）': true,
+  '（夕方。ミレイはラックの値札を外している。鏡の前で見習いが上着の襟を折る。）': true, /* v362: 絵と一致しない舞台指示を出さない */
   '（ここで幕。音量を上げて同意を代行しない。定型の別れは挟まない。）': true
 };
 function stageSeOf(text) {
@@ -64960,6 +64979,7 @@ function celebrate(theme){
 // timer can never close a peak it does not belong to.
 let peakToken=0;
 function showPeak(items,score,theme,kicker){
+  const vg=byId('viewGacha');if(vg&&vg.hidden)return; /* v362 (P1): never peak over another view */
   const maxTier=Math.max(...items.map(rank));
   const special=theme==='god'||theme==='supergod'||theme==='brand';
   if(!(maxTier>=3||score.overall===100||special))return; // v192: UR (4) peaks like SSR
@@ -65296,6 +65316,13 @@ let urTestArmed=false; // v196: ?urtest in the URL arms exactly one forced-UR si
 try{urTestArmed=new URLSearchParams(location.search).has('urtest');}catch(e){/* sliced harnesses have no location */}
 let peakArmed=false; // v29: set by openPack, consumed by finish() - restores, skips and closet judging never arm it
 let deferResultFx=false;let pendingResultFx=null; // v135: while the unified result's flips run, finish() stashes its celebration here; revealFlourish() releases it
+/* v362 (P1): leaving the gacha view retires the stashed celebration
+   and any peak already up - a delayed UR/SSR peak must never open
+   over the catalog/room and steal its taps. showView calls this. */
+function crCancelPendingResultFx(){
+  pendingResultFx=null;deferResultFx=false;peakToken++;
+  const po=byId('peakOverlay');if(po)po.hidden=true;
+}
 function resetPackStage(){
   // v140: while the landing crossfade runs, the stage is the
   // fading overlay - resealing now would snap the torn pack
@@ -66459,6 +66486,7 @@ function flipRevealCellLead(i){
   return lead+waitEst;
 }
 function revealFlourish(){
+  const vgF=byId('viewGacha');if(vgF&&vgF.hidden){pendingResultFx=null;deferResultFx=false;return;} /* v362 (P1): the finale belongs to the gacha view only */
   if(typeof unfreezeResultFit==='function')unfreezeResultFit(); // flip-shrink: every cover is off now - the flip window is over, so a resize that arrived frozen may apply once
   // The last flip is by construction the best card: the rarity
   // backdrop blooms behind the result at full strength (the moment
@@ -67813,6 +67841,14 @@ function rcFinishLiveResult(){
   const result=byId('result'),closet=byId('closetView');
   if(!result||result.hidden||(closet&&!closet.hidden))return false;
   if(document.querySelector('#grid .cardCover'))return false;
+  /* v362 (P1): the two choices wait until the finale has run and
+     any UR/SSR peak has been dismissed - they must not sit visible
+     but untappable under the peak. The retry tick re-checks. */
+  try{
+    if(typeof pendingResultFx!=='undefined'&&pendingResultFx)return false;
+    if(typeof revealState!=='undefined'&&revealState&&!revealState.flourishAt&&!revealState.settled)return false;
+    const po=byId('peakOverlay');if(po&&!po.hidden)return false;
+  }catch(e){}
   const existing=byId('rcLiveActions');
   if(document.body.classList.contains('rc-live-done')&&existing&&!existing.hidden)return true;
   rcLiveBegin();
