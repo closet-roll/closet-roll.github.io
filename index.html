@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v372"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v373"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -22305,7 +22305,11 @@ function renderShopSlot(item,shop){
     note.append(mkLink(l,'shopOtherLink',l.vendor+(l.affiliate?'（PR）':'')));
    });
   }
-  if(real[0].lastChecked)note.append(document.createTextNode('　'+real[0].lastChecked+'確認'));
+  /* v373 (defect-merge hand-port 5): only the checked date is
+     nowrap, so 「2026-12-18確認」 never splits mid-date; the rest
+     of the note still wraps between segments. */
+  if(real[0].lastChecked){const lc=document.createElement('span');
+   lc.style.whiteSpace='nowrap';lc.textContent='　'+real[0].lastChecked+'確認';note.append(lc);}
   card.append(note);
  }else{
   card.className='shopCard noshop';
@@ -25722,6 +25726,10 @@ function setGachaState(s){
 }
 function scrollAppTop(){if(typeof window!=='undefined'&&window.scrollTo)window.scrollTo(0,0);const m=byId('appMain');if(m)m.scrollTop=0;} // v135: the shell is fixed and #appMain owns the scroll - view changes reset the inner scroller, not the window
 function goGachaHome(){
+ /* v373 (defect-merge hand-port 2): a home return (gacha-tab
+    re-tap included) retires any stashed peak reservation too -
+    tab changes already did, this path did not. */
+ if(typeof crCancelPendingResultFx==='function')crCancelPendingResultFx();
  if(typeof crCloseSlotPicker==='function')crCloseSlotPicker(); /* entrance-final (4): ホーム復帰で部位選択も閉じる */
  if(typeof document!=='undefined'&&document.body){document.body.classList.remove('revealGate');document.body.classList.remove('ceremonyGate');} /* entrance-final (4): 逃げ道でゲートを残さない */
  if(typeof cancel==='function')cancel();
@@ -27045,6 +27053,10 @@ function applyView(){
 // (the odds dialog used to survive a tab switch into the catalog).
 function closeTransientDialogs(){
  for(const id of ['detail','oddsDialog','forfeitDialog','ptsDialog','peakOverlay','giftOverlay','restoreConfirm','wipeConfirm']){const d=byId(id);if(d)d.hidden=true;}
+ /* v373 (defect-merge hand-port 2): peak reservation only - the
+    browser-back path reaches here without showView's own cancel.
+    Toast re-display stays separate (spec decision, not ported). */
+ if(typeof crCancelPendingResultFx==='function')crCancelPendingResultFx();
 }
 function showView(name,opts){
  opts=opts||{};
@@ -28237,6 +28249,11 @@ let crSlotPickerOpen=false;
 function crCloseSlotPicker(){
  crSlotPickerOpen=false;
  const el=byId('crSlotPicker');if(el)el.hidden=true;
+ /* v373 (defect-merge hand-port 3): re-judge held toasts right
+    after the sheet closes instead of waiting out the retry timer.
+    crToastDrain still passes the ceremony hold, so a draw started
+    from the sheet's own buttons keeps the toast held. */
+ if(typeof crToastDrain==='function')setTimeout(()=>crToastDrain(),60);
 }
 function crOwnedInSlot(slot){
  try{return catalog[slot].filter(it=>state.found[itemKey(it)]>0).length;}catch(e){return 0;}
@@ -66494,7 +66511,13 @@ function celebrate(theme){
 // timer can never close a peak it does not belong to.
 let peakToken=0;
 function showPeak(items,score,theme,kicker){
-  const vg=byId('viewGacha');if(vg&&vg.hidden)return; /* v362 (P1): never peak over another view */
+  /* v362 (P1): never peak over another view. v373 (defect-merge
+     hand-port 1): the same guard for the result being gone, the
+     closet/room view being up, or the equip consultation being
+     open - a delayed peak must not open over any of them. */
+  try{const vg=byId('viewGacha'),rs=byId('result'),cv=byId('closetView');
+   if((vg&&vg.hidden)||(rs&&rs.hidden)||(cv&&!cv.hidden))return;
+   if(document.body&&document.body.classList&&document.body.classList.contains('rcEquipOn'))return;}catch(e){}
   const maxTier=Math.max(...items.map(rank));
   const special=theme==='god'||theme==='supergod'||theme==='brand';
   if(!(maxTier>=3||score.overall===100||special))return; // v192: UR (4) peaks like SSR
@@ -71705,6 +71728,8 @@ try{
 var BUSY_SEL='#drawKind1,#drawKind5,#pull,#flipAll,#homeDrawBtn,#consultBtn,'+
   '#closetJudge,#battleSubmit,#battleDraw,#roomReturnNext,'+
   '#gachaModeSeg button,#rcEquip .rcBack,'+
+  /* v373 (defect-merge hand-port 4 / ぽぽ L1): 結果2択と部位シート下段の「引く」も処理中表示の対象 */
+  '#rcLivePrimary,#rcLiveSecondary,.crSlotAny,.crSlotFive,'+
   '.rcSlot,.rcCand,.rcRoom,.rcAgain,.crSlotBtn'; /* onprep19 D3: 替える(男女切替)・戻るも処理中表示 */
 var busyState=new WeakMap(); /* el -> {since, minUntil} */
 function setBusy(el){
@@ -71723,6 +71748,7 @@ function sweepBusy(){
     var st=busyState.get(el);
     if(!st){ clearBusy(el); return; }
     var now=Date.now();
+    if(st.held)return;                                /* v373: 押している間は消さない(最低表示は離した後から) */
     if(now<st.minUntil)return;                        /* 最低表示時間(遷移中も保持) */
     if(el.disabled||el.getAttribute('aria-busy')==='true'){
       if(now-st.since>20000)clearBusy(el);            /* 保険: 20秒で必ず外す */
@@ -71803,7 +71829,19 @@ document.addEventListener('pointerdown',function(e){
       var dis=btn.disabled||btn.getAttribute('aria-disabled')==='true';
       var busy=btn.getAttribute('aria-busy')==='true';
       if(dis||busy){ deny(btn); return; }
-      if(btn.matches&&btn.matches(BUSY_SEL))setBusy(btn);
+      if(btn.matches&&btn.matches(BUSY_SEL)){
+        setBusy(btn);
+        /* v373 (defect-merge hand-port 4 / ぽぽ L1): 最低表示700msは
+           pointerdown ではなく離した後から数える。長押し中は sweep が
+           先に消してしまわないよう held で保持し、pointerup/cancel で
+           期限を離した時点+700msへ延ばす。遷移自体は遅らせない。 */
+        var heldSt=busyState.get(btn); if(heldSt)heldSt.held=true;
+        var extend=function(){ var st=busyState.get(btn);
+          if(st){ st.held=false;
+            st.minUntil=Math.max(st.minUntil,Date.now()+700); } };
+        btn.addEventListener('pointerup',extend,{once:true});
+        btn.addEventListener('pointercancel',extend,{once:true});
+      }
       /* CR-B01 補助: :active が外れる環境でも同じ沈み込みを見せる */
       btn.classList.add('crPressed');
       var off=function(){ btn.classList.remove('crPressed'); };
