@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v386"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v387"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/pack_boutique_men.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><link rel="preload" as="image" href="assets/packfr_m_r_00.webp"><link rel="preload" as="image" href="assets/packfr_m_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -22853,6 +22853,11 @@ function syncQuietClass(){if(typeof document!=='undefined'&&document.body)docume
 function eventLog(name,detail){window.dispatchEvent(new CustomEvent('closet:event',{detail:{name,...detail}}));}
 function productLink(item){const value=item.affiliateEnabled?item.affiliateUrl:item.publicLinkApproved?item.shopUrl||item.officialUrl:null;return /^https:\/\//.test(value||'')?value:null;}
 // --- Purchase slot (shops.js data layer): registered vendors first, else search links ---
+// v387: one purchasability judgement for the detail card, the
+// catalog mark and the 購入先あり filter. 在庫切れ / 販売終了 /
+// リンク切れ never count as buyable; 不明 (unconfirmed) is kept
+// distinct from sold out and stays buyable-side.
+function shopPurchasable(l){return !!l&&l.kind==='shop'&&l.stock!=='在庫切れ'&&l.stock!=='販売終了'&&l.stock!=='リンク切れ';}
 function detailShopLinks(item){
  let links=(typeof buildVendorLinks==='function')?buildVendorLinks(item):[];
  const legacy=productLink(item);
@@ -22860,7 +22865,11 @@ function detailShopLinks(item){
   const head={kind:'shop',vendor:item.affiliateEnabled?'購入先':'商品情報',label:item.affiliateEnabled?'購入先を見る':'商品情報を見る',href:legacy,affiliate:!!item.affiliateEnabled,match:'同一商品',price:null,currency:'JPY',stock:'不明',condition:'新品',lastChecked:null,asp:null,source:null};
   links=[head,...links.filter(l=>l.kind==='shop')];
  }
- return links;
+ // v387: buyable vendors first (stable), sold-out vendors after,
+ // search links last - a sold-out head entry must not take the
+ // main slot when a later vendor is actually selling.
+ const rank=l=>shopPurchasable(l)?0:(l.kind==='shop'?1:2);
+ return links.map((l,i)=>[rank(l),i,l]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
 }
 // v366 (図鑑詳細最終形, 智生採用2026-12-18): the purchase card.
 // Two states share one frame and one height so the layout never
@@ -22881,40 +22890,50 @@ function renderShopSlot(item,shop){
   a.onclick=()=>eventLog('vendor_click',{type:'vendor_click',itemId:item.id||item.source,vendor:l.vendor,matchType:l.match});
   return a;
  };
- if(real.length){
+ const buyable=real.filter(shopPurchasable);
+ if(buyable.length){
+  const main=buyable[0];
   card.className='shopCard buy';
   const head=document.createElement('div');head.className='shopCardHead';
-  if(real.some(l=>l.affiliate)){const pr=document.createElement('span');pr.className='prMark';pr.textContent='PR';head.append(pr);}
-  const vn=document.createElement('span');vn.className='shopVendor';vn.textContent=real[0].vendor;head.append(vn);
+  if(main.affiliate){const pr=document.createElement('span');pr.className='prMark';pr.textContent='PR';head.append(pr);}
+  const vn=document.createElement('span');vn.className='shopVendor';vn.textContent=main.vendor;head.append(vn);
   const meta=[];
-  if(real[0].stock&&real[0].stock!=='販売中')meta.push(real[0].stock);
-  if(real[0].condition==='中古')meta.push('中古');
+  if(main.stock&&main.stock!=='販売中')meta.push(main.stock);
+  if(main.condition==='中古')meta.push('中古');
   if(meta.length){const mt=document.createElement('span');mt.className='shopStockTag';mt.textContent=meta.join(' · ');head.append(mt);}
   const pr2=document.createElement('span');pr2.className='shopCardPrice';
-  const pv=real[0].price!=null?real[0].price:item.price;
+  const pv=main.price!=null?main.price:item.price;
   pr2.textContent=pv!=null?'¥'+Number(pv).toLocaleString('ja-JP'):'';
   head.append(pr2);card.append(head);
-  card.append(mkLink(real[0],'shopBuyBtn','購入先を見る ›'));
+  card.append(mkLink(main,'shopBuyBtn','購入先を見る ›'));
   const note=document.createElement('div');note.className='shopCardNote';
   note.append(document.createTextNode('外部サイトへ移動します'));
-  if(real.length>1){
+  const others=real.filter(l=>l!==main);
+  if(others.length){
    note.append(document.createTextNode('　他の購入先: '));
-   real.slice(1).forEach((l,i)=>{
+   others.forEach((l,i)=>{
     if(i)note.append(document.createTextNode(' / '));
-    note.append(mkLink(l,'shopOtherLink',l.vendor+(l.affiliate?'（PR）':'')));
+    const tag=shopPurchasable(l)?(l.affiliate?'（PR）':''):'（'+(l.stock||'在庫切れ')+'）';
+    note.append(mkLink(l,'shopOtherLink',l.vendor+tag));
    });
   }
   /* v373 (defect-merge hand-port 5): only the checked date is
      nowrap, so 「2026-12-18確認」 never splits mid-date; the rest
      of the note still wraps between segments. */
-  if(real[0].lastChecked){const lc=document.createElement('span');
-   lc.style.whiteSpace='nowrap';lc.textContent='　'+real[0].lastChecked+'確認';note.append(lc);}
+  if(main.lastChecked){const lc=document.createElement('span');
+   lc.style.whiteSpace='nowrap';lc.textContent='　'+main.lastChecked+'確認';note.append(lc);}
   card.append(note);
  }else{
+  // v387: registered but every vendor sold out - no purchase CTA,
+  // no PR; the same frame/height as the unregistered state, with
+  // a product-name search (non-affiliate) as the only way out.
   card.className='shopCard noshop';
-  const t=document.createElement('b');t.className='shopNoTitle';t.textContent='購入先は未登録です';card.append(t);
-  const s=document.createElement('span');s.className='shopNoSub';s.textContent='販売ページが見つかり次第、ここに表示されます';card.append(s);
-  const search=links.find(l=>!l.affiliate)||links[0];
+  const t=document.createElement('b');t.className='shopNoTitle';
+  t.textContent=real.length?'在庫切れです':'購入先は未登録です';card.append(t);
+  const s=document.createElement('span');s.className='shopNoSub';
+  s.textContent=real.length?'販売中の購入先が見つかり次第、ここに表示されます':'販売ページが見つかり次第、ここに表示されます';card.append(s);
+  let search=links.find(l=>l.kind==='search'&&!l.affiliate);
+  if(!search&&typeof shopSearchLinks==='function')search=shopSearchLinks(item).find(l=>!l.affiliate);
   if(search)card.append(mkLink(search,'shopSearchLink','商品名で検索する ›'));
  }
  shop.append(card);
@@ -25820,7 +25839,7 @@ function wireBookSearchMeta(){
 const crBookShopCache=new WeakMap(); /* v374: purchase-source judgement cache (shop data is static) */
 function bookHasShop(item){
  if(crBookShopCache.has(item))return crBookShopCache.get(item);
- let r=false;try{r=detailShopLinks(item).some(l=>l.kind==='shop');}catch(e){r=false;}
+ let r=false;try{r=detailShopLinks(item).some(shopPurchasable);}catch(e){r=false;}
  crBookShopCache.set(item,r);return r;
 }
 function bookData(){
@@ -25943,7 +25962,7 @@ function bookShopMarkEl(item){
  /* v376: the mark only means a purchase source exists; PR is
     claimed only when an affiliate (提携) link is among them,
     matching the detail card. */
- let aff=false;try{aff=detailShopLinks(item).some(l=>l.kind==='shop'&&l.affiliate);}catch(e){}
+ let aff=false;try{aff=detailShopLinks(item).some(l=>shopPurchasable(l)&&l.affiliate);}catch(e){}
  const label=aff?'購入先あり（PR）':'購入先あり';
  sp.setAttribute('aria-label',label);
  sp.title=label;
