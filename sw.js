@@ -23,7 +23,7 @@
 // こと（CHANGES-v83.md 参照）。更新し忘れると写真キャッシュが
 // 前版のまま残る。
 // ============================================================
-const SW_VERSION = 'v446';
+const SW_VERSION = 'v447';
 const HTML_CACHE = 'cr-html-' + SW_VERSION;
 const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
 // v249: 素材キャッシュは版ごとに消さない。従来は SW_VERSION を上げる
