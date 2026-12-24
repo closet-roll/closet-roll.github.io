@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v483"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v484"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -31129,16 +31129,27 @@ function initExtras(){
     タップ判定の外) の直後の click だけを無効にする。通常タップ
     (小さい移動) と1回/5回ボタンは現行どおり。 */
  {const pk=byId('pack');if(pk){
-   let pkDown=null,pkSuppressUntil=0;
-   pk.addEventListener('pointerdown',e=>{pkDown={x:e.clientX,y:e.clientY,id:e.pointerId,max:0};});
+   /* inori-v484 (1): 抑止は時間でなくポインタ系列で区別する。
+      ドラッグ由来の click は pointerup の直後・次の pointerdown
+      より前に1回だけ来る。新しい pointerdown が始まった時点で
+      それは独立したタップなので抑止を解き、その click は通す
+      (離して約100ms後の意図したタップが無反応になっていた)。
+      ドラッグの click 自体は従来どおり1回だけ無効化するので
+      誤開封防止は弱めていない。600msは click が来なかった場合の
+      保険の失効としてだけ残す。キーボード由来 click (detail=0)
+      はポインタ系列と無関係なので抑止しない。 */
+   let pkDown=null,pkSuppressUntil=0,pkSuppressClick=false;
+   pk.addEventListener('pointerdown',e=>{pkSuppressClick=false;pkSuppressUntil=0;
+     pkDown={x:e.clientX,y:e.clientY,id:e.pointerId,max:0};});
    pk.addEventListener('pointermove',e=>{if(pkDown&&e.pointerId===pkDown.id)
      pkDown.max=Math.max(pkDown.max,Math.hypot(e.clientX-pkDown.x,e.clientY-pkDown.y));});
    pk.addEventListener('pointerup',e=>{if(pkDown&&e.pointerId===pkDown.id&&
-     Math.max(pkDown.max,Math.hypot(e.clientX-pkDown.x,e.clientY-pkDown.y))>12)
-     pkSuppressUntil=performance.now()+600;pkDown=null;});
+     Math.max(pkDown.max,Math.hypot(e.clientX-pkDown.x,e.clientY-pkDown.y))>12){
+     pkSuppressClick=true;pkSuppressUntil=performance.now()+600;}pkDown=null;});
    pk.addEventListener('pointercancel',()=>{pkDown=null;});
-   pk.addEventListener('click',()=>{
-   if(performance.now()<pkSuppressUntil)return;
+   pk.addEventListener('click',e=>{
+   if(pkSuppressClick&&e.detail>0){pkSuppressClick=false;
+     if(performance.now()<pkSuppressUntil)return;}
    if(!pk.parentElement||pk.parentElement.id!=='packRow')return;
    if(typeof playSE==='function')playSE('se-tap');drawByKind();});}}
  setDrawKind('5');
@@ -74850,6 +74861,31 @@ function cancelFlipTame(cell){
   if(!cell||typeof cell.getAnimations!=='function')return;
   for(const a of cell.getAnimations())if(a.id==='crFlipTame')a.cancel();
 }
+/* inori-v484 (2): 札の表面が読める状態か。金額加算 (addOnce) は
+   着地予定時刻の壁時計タイマーで発火していたが、覆い除去と
+   回転は GSAP (rAF) 側で進むため、負荷下ではタイマーが先に
+   来て、札がまだ細線 (rotationY 約±90度)・覆い付きのまま
+   総額の計数が始まる標本があった (いのりv482要調査)。
+   読める状態 = 覆いが外れている かつ |rotationY|<=20度
+   (cos20度=0.94、写真・ブランド・価格が読める向き)。
+   rotationY は computed transform の matrix3d から取る
+   (m11=scale*cos, m31=-scale*sin)。2D transform・transform
+   なしは回転なしとして読める扱い。加算側は読めるまで
+   40ms間隔で待ち、台帳 (totalAdded) は実際に加算する瞬間に
+   だけ立てる。覆い滞留時は既存 cover-watchdog (着地+2.5秒)
+   がその札だけ表へ確定してから加算するので、待ちが結果到達
+   や2択を滞留させることはない。 */
+function crCardFaceReadable(cell){
+  if(!cell||cell.querySelector('.cardCover'))return false;
+  try{
+    const m=getComputedStyle(cell).transform;
+    if(!m||m==='none')return true;
+    const m3=m.match(/matrix3d\(([^)]+)\)/);
+    if(!m3)return true;
+    const v=m3[1].split(',').map(Number);
+    return Math.abs(Math.atan2(v[8],v[0])*180/Math.PI)<=20;
+  }catch(e){return true;}
+}
 function flipRevealCell(i){
   {const _fc=byId('grid');const _c=_fc&&_fc.children[i];if(_c)cancelFlipTame(_c);} /* gacha-tame-next G1-2: 溜めの浮きはめくり本体へ残さない */
   {const _fc=byId('grid');const _cell=_fc&&_fc.children[i];if(_cell&&_cell.dataset)_cell.dataset.crFlipAt=String(performance.now());} // sealed-card-guard cycle90: stamp the flip start so a stranded cover can be told from a flip still in flight
@@ -74880,7 +74916,10 @@ function flipRevealCell(i){
   let _crTop3Bump=null; /* top3: 金額加算は札ごとの閉包で式典へ渡す (複数SSRで取り違えない) */
   {const st=revealState,price=selected()[i].price||0;
    const readableAt=(typeof gentle==='function'&&gentle())?0:(sprung?landMs:390);
-   const addOnce=()=>{if(revealState!==st||!st||st.totalSettled)return;if(st.totalAdded&&st.totalAdded[i])return;if(st.totalAdded)st.totalAdded[i]=1;if(typeof crRevealLog==='function')crRevealLog('add',{idx:i});bumpResultTotal(price);};
+   let _crAddWaitLogged=false; /* inori-v484 (2): 表面が読めるまで加算を待つ (上記 crCardFaceReadable) */
+   const addOnce=()=>{if(revealState!==st||!st||st.totalSettled)return;if(st.totalAdded&&st.totalAdded[i])return;
+     if(!crCardFaceReadable(cell)){if(!_crAddWaitLogged){_crAddWaitLogged=true;if(typeof crRevealLog==='function')crRevealLog('add-wait-face',{idx:i});}setTimeout(addOnce,40);return;}
+     if(st.totalAdded)st.totalAdded[i]=1;if(typeof crRevealLog==='function')crRevealLog('add',{idx:i});bumpResultTotal(price);};
    if(crTop3Fx){_crTop3Bump=addOnce;setTimeout(addOnce,readableAt+CR_TOP3[tier].totalMs+2500);} /* top3: 金額は式典が解けてから (万一の保険タイマー付き、1札1加算) */
    else if(readableAt>0)setTimeout(addOnce,readableAt);else addOnce(); /* schedule() の cancel で金額が欠けないよう素のタイマー */}
   /* cover-paint-v454 (1): 覆い除去は spring の GSAP callback
