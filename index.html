@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v507"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v508"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -29358,7 +29358,14 @@ function bookItemEl(e,idx){ /* catalog-tap-v437: idx付き=表示中の頁 (eage
   if(!e.n){
    const d=document.createElement('button');d.className='bookItem unknown rk'+rank(e.item)+((typeof isMemorialItem==='function'&&isMemorialItem(e.item))?' memorial':'');d.type='button';
    const slotLabel=['トップス','ボトムス','シューズ','バッグ','小物'][e.slot]||'小物'; /* catalog-unowned-v452: 部位だけは公開情報 (詳細の部位シルエットと同じ扱い) */
-   d.setAttribute('aria-label','？？？ '+slotLabel+' '+yen(e.item.price)); /* catalog-marks-fix (3): 読み上げでもブランド/商品名を伏せる */
+   /* unowned-aria-v508: 未所持も所持と同条件で、購入先がある
+      (提携/直リンク) 時は読み上げに「購入先あり」を含める。
+      一覧の見た目 (金タグのみ・PR文字なし) と詳細PRは不変で、
+      ブランド/商品名は伏せたまま。在庫切れのみの未所持は
+      従来どおり無言 (灰タグは所持品だけの現行形に合わせる)。 */
+   {const st=bookShopState(e.item);
+    d.setAttribute('aria-label','？？？ '+slotLabel+' '+yen(e.item.price)
+     +((st==='pr'||st==='direct')?' 購入先あり':''));} /* catalog-marks-fix (3): 読み上げでもブランド/商品名を伏せる */
    // catalog-marks-fix (3): ？？？ card - photo as silhouette,
    // brand/name masked, price visible, rarity as on the masked
    // detail sheet (tier pill stays).
@@ -32565,7 +32572,14 @@ function crOpenSlotPicker(){
      対し候補268点) は、差がメモリアル品の抽選外であることを
      その場に書く。抽選プール自体は不変。 */
   var bookN=(typeof catalog!=='undefined'&&catalog[s])?catalog[s].length:n;
-  meta.textContent=n>0?('候補 '+n+'点 ・ '+(rest>0?'未所持あと'+rest+'点':'コンプリート済み')+
+  /* small-count-wording-v508: 図鑑件数と候補数が違う部位 (小物) が
+     候補内コンプリートの時は「抽選候補コンプリート」と範囲を
+     明示する (帯・内訳の「あと3点」と矛盾して読めない形)。
+     他部位・残ありの言い方は従来どおり。あと少し判定の閾値も
+     不変で、食い違いはこの注記 (図鑑271件・メモリアル3点は
+     抽選外) で説明が付く。 */
+  meta.textContent=n>0?('候補 '+n+'点 ・ '+(rest>0?'未所持あと'+rest+'点'
+   :(bookN!==n?'抽選候補コンプリート':'コンプリート済み'))+
    (bookN!==n?'（図鑑'+bookN+'件・メモリアル'+(bookN-n)+'点は抽選外）':'')):'候補がありません';
   b.append(lab,meta);
   if(n<=0){b.disabled=true;b.setAttribute('aria-disabled','true');}
@@ -78463,8 +78477,9 @@ if(typeof flipRevealCell==='function'){
    数え方は単発メタ (v501) と同じ抽選候補内 (メモリアル抽選外
    を除く) を正とする (fill-line-small-count-v505: 図鑑全体で
    数えると小物が引く前268→引いた後270と増えて見えた)。
-   図鑑内訳・判子は図鑑全体のまま (差は単発メタの注記で説明
-   済み)。rcCaptureNew は finish /
+   図鑑内訳・判子は図鑑全体のまま。候補内だけ完了した時は
+   「小物の抽選候補 コンプリート」と範囲を明示する
+   (small-count-wording-v508)。rcCaptureNew は finish /
    finishSingle が state.found を加算する前に呼ばれるので、
    取得後の残りは「所持済み＋今回新規」で数える。urtest
    (記録なしの検品引き) では実際には埋まらないため出さない。
@@ -78501,13 +78516,24 @@ function rcCaptureNew(){
       const owned=(typeof crOwnedInSlot==='function')?crOwnedInSlot(slot)
         :catalog[slot].filter(x=>(Number(state.found[itemKey(x)])||0)>0).length;
       const rest=Math.max(0,pool-owned-freshBySlot[slot]);
-      if(!best||rest<best.rest)best={slot:slot,rest:rest};
+      /* small-count-wording-v508: 図鑑全体の残りも併せて持ち、
+         小物が抽選候補内だけ完了した時 (図鑑全体ではメモリアル
+         分が残る) の言い分けに使う。帯・内訳・判子は図鑑全体
+         271件基準のまま不変。数え方・最少判定は v505 のまま。 */
+      const ownedAll=catalog[slot].filter(x=>(Number(state.found[itemKey(x)])||0)>0).length;
+      const restAll=Math.max(0,catalog[slot].length-ownedAll-freshBySlot[slot]);
+      if(!best||rest<best.rest)best={slot:slot,rest:rest,restAll:restAll};
     });
     if(!best)return;
     const n=rcNewIds.size;
+    /* small-count-wording-v508: 候補内だけコンプリートの時は
+       「小物の抽選候補 コンプリート」と範囲を明示し、帯・内訳の
+       「あと3点」と同時に見えても矛盾して読めない形にする。
+       図鑑全体まで完了した時と他部位は従来どおり。 */
     rcCollectionFillText='図鑑が'+n+'点埋まった ・ '+(best.rest>0
       ?labels[best.slot]+'あと'+best.rest+'点'
-      :labels[best.slot]+' コンプリート');
+      :(best.restAll>0?labels[best.slot]+'の抽選候補 コンプリート'
+        :labels[best.slot]+' コンプリート'));
   }catch(e){rcNewIds=new Set();rcCollectionFillText='';}
 }
 function rcPaintCollectionFill(show){
