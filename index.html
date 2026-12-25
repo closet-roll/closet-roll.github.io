@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v509"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v510"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -28724,20 +28724,84 @@ function crCloseBookSegs(focusToggle){
  }
  if(focusToggle&&t)try{t.focus({preventScroll:true});}catch(e){}
 }
+/* filter-sheet-outside-tap-v510: 暗幕なしシート/メニューの外側
+   タップを内訳シート (sheet-outside-tap-v509) と同型に揃える
+   共通配線。表示中は外側の pointer/touch/click を capture で
+   受け止め、背後の検索・条件・札へ一切渡さずに閉じる。押下
+   時点で preventDefault して検索フォーカス自体を起こさず、
+   離した時点で閉じ、後続 click も飲み込む (閉じた後の通常
+   操作は従来どおり)。カード/シート内で押し始めたドラッグの
+   離しは奪わない。canSwallow が false の相手 (下タブ・上に
+   重なった別シート等) は従来どおり素通しで閉じるだけにし、
+   重なったシートの操作を奪わない。幾何・見た目は変えない
+   (style不触)。 */
+function crModalSheetOpen(){
+ for(const id of ['detail','oddsDialog','ptsDialog','restoreConfirm','wipeConfirm','forfeitDialog','detailPhotoZoom','giftOverlay','peakOverlay','crSlotPicker','bookProgSheet']){
+  const e=byId(id);if(e&&!e.hidden)return true;
+ }
+ return !!document.querySelector('.rcSheetWrap');
+}
+function crSheetOutsideTap(cfg){
+ let arm=false,swallowUntil=0,swallowTarget=null;
+ const swallow=e=>{e.preventDefault();e.stopPropagation();};
+ const outside=e=>{
+  if(!cfg.isOpen())return false;
+  const t=e&&e.target;
+  if(!t||typeof t.closest!=='function')return false;
+  return !cfg.isInside(t);
+ };
+ const canSwallow=e=>!cfg.canSwallow||cfg.canSwallow(e.target);
+ for(const type of ['pointerdown','touchstart'])
+  document.addEventListener(type,e=>{
+   /* sheet-guard-fix-v510-addendum: guard は閉じる操作自身の
+      合成 click だけを飲むためのもの。閉じた後に新しく始まった
+      押下は独立操作なので、前 gesture 用 guard をここで解除し、
+      約240ms後の同座標・同 target の2打目を通す (いのりv509
+      受入巡回で確定した欠陥の同型修正)。 */
+   swallowUntil=0;swallowTarget=null;
+   if(!outside(e))return;
+   if(!canSwallow(e)){cfg.close();return;} /* 下タブ・重なったシートは素通しで閉じるだけ */
+   arm=true;swallow(e);
+  },{capture:true,passive:false});
+ for(const type of ['pointerup','touchend'])
+  document.addEventListener(type,e=>{
+   if(!arm)return;
+   if(!outside(e)){arm=false;return;} /* 内側で押し始めた/内側で離したドラッグは奪わない */
+   arm=false;swallow(e);
+   swallowUntil=Date.now()+800;swallowTarget=e.target;
+   cfg.close();
+  },{capture:true,passive:false});
+ for(const type of ['pointercancel','touchcancel'])
+  document.addEventListener(type,()=>{arm=false;},true);
+ document.addEventListener('click',e=>{
+  if(Date.now()<swallowUntil&&swallowTarget&&e.target===swallowTarget){swallow(e);return;}
+  if(!outside(e))return;
+  if(!canSwallow(e)){cfg.close();return;} /* clickだけ届く経路でも閉じる (素通し相手は止めない) */
+  swallow(e);cfg.close();
+ },true);
+}
 function wireBookFilterToggle(){
  const t=byId('bookFilterToggle'),segs=byId('bookSegs');if(!t||!segs)return;
  t.onclick=()=>{const open=segs.hidden||segs.classList.contains('crPatternOut');
   if(open)crOpenBookSegs();else crCloseBookSegs(true);
   if(typeof playSE==='function')playSE('se-tap');}; /* micro-animation #3 */
- /* 外タップで閉じる (タップ自体は止めない。タブ切替・カード選択はそのまま進む) */
+ /* filter-sheet-outside-tap-v510: 外側タップで閉じ、背後の
+    検索・条件・帯・札へタップを抜けさせない (内訳シートv509と
+    同型。従来は click で閉じるだけでタップが素通しし、検索
+    フォーカス・条件トグル・内訳シート開が同時に起きていた)。
+    シート内選択・適用・解除、トグル自身、Esc は現行どおり。
+    下タブは v509 と同じくタブ切替で畳む作法を残し素通し。
+    詳細・確率等の全面fixedシートが上にある間はそちらを優先
+    して本配線は止まる。閉じアニメーション中 (crPatternOut) も
+    外側タップは受け止める。 */
  if(!document._crSegsOutside){document._crSegsOutside=true;
-  document.addEventListener('click',e=>{
-   const sg=byId('bookSegs'),tg=byId('bookFilterToggle');
-   if(!sg||sg.hidden||sg.classList.contains('crPatternOut'))return;
-   const target=e&&e.target;
-   if(target&&target.closest&&(target.closest('#bookSegs')||target.closest('#bookFilterToggle')))return;
-   crCloseBookSegs(false);
-  },true);
+  crSheetOutsideTap({
+   isOpen:()=>{const sg=byId('bookSegs'),v=byId('viewCatalog');
+    return !!(sg&&!sg.hidden&&v&&!v.hidden&&!crModalSheetOpen());},
+   isInside:t=>!!t.closest('#bookSegs,#bookFilterToggle'),
+   canSwallow:t=>!t.closest('#tabBar,#bookPageMenu,#bookPagerInfo'),
+   close:()=>crCloseBookSegs(true),
+  });
  }
  /* home-ui-next 2026-12-14: 全解除は従来「開く＋軸ごとに既定へ
     戻す＋検索を消す」で最大6手。パネル先頭にリセット行を置き、
@@ -32937,14 +33001,22 @@ function crBookPagerSync(pages,reset){
  crBookWireSwipe(crBookById('bookPager')); /* ページャは遅延生成のため描画ごとに配線確認 */
  crBookFitBrands();
 }
-/* 札メニューの外タップ／Escで閉じる (図鑑表示中だけ効く) */
+/* 札メニューの外タップ／Escで閉じる (図鑑表示中だけ効く)
+   page-menu-outside-tap-v510: 絞り込みシートと同型に、外側
+   タップは背後の札・検索・条件へ抜けさせず閉じるだけにする
+   (従来は pointerdown で閉じるだけでタップが素通しし、カード
+   タップで詳細が同時に開いていた。v510精査で同型残件として
+   実測)。下タブ・絞り込みシート内・上に重なった全面fixed
+   シートへのタップは素通しで閉じるだけにし、そちらの操作を
+   奪わない。メニュー内ジャンプ・頁表示トグル・Esc は現行
+   どおり。閉じる時点は押下から離した時点へ (v509同型)。 */
 if(typeof document!=='undefined'&&document.addEventListener){
- document.addEventListener('pointerdown',e=>{
-  if(!crBookMenuOpen)return;
-  const t=e&&e.target;
-  if(t&&typeof t.closest==='function'&&t.closest('#bookPageMenu,#bookPagerInfo'))return;
-  crBookClosePageMenu();
- },true);
+ crSheetOutsideTap({
+  isOpen:()=>crBookMenuOpen,
+  isInside:t=>!!t.closest('#bookPageMenu,#bookPagerInfo'),
+  canSwallow:t=>!t.closest('#tabBar,#bookSegs,#bookFilterToggle,#bookProgSheet,#detail,#oddsDialog,#ptsDialog,#restoreConfirm,#wipeConfirm,#forfeitDialog,#detailPhotoZoom,#giftOverlay,#peakOverlay,#crSlotPicker'),
+  close:()=>crBookClosePageMenu(),
+ });
  document.addEventListener('keydown',e=>{if(e&&e.key==='Escape'&&crBookMenuOpen)crBookClosePageMenu();});
 }
 /* 左右スワイプ＝前後頁。縦動き・短タップでは発火しない。
@@ -33213,6 +33285,12 @@ if(typeof window!=='undefined'&&window.addEventListener){
   function swallow(e){e.preventDefault();e.stopPropagation();}
   ['pointerdown','touchstart'].forEach(function(type){
    document.addEventListener(type,function(e){
+    /* sheet-guard-fix-v510-addendum: guard は閉じる操作自身の
+       合成 click だけを飲むためのもの。閉じた後に新しく始まった
+       押下は独立操作なので、前 gesture 用 guard をここで解除し、
+       露出端で閉じた約240ms後の同座標・同 target の2打目を
+       通す (いのりv509受入巡回で確定した欠陥)。 */
+    swallowClickUntil=0;swallowTarget=null;
     if(!isOutside(e))return;
     outsideArm=true;swallow(e);
    },{capture:true,passive:false});
