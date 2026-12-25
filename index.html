@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v514"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v515"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -33333,8 +33333,16 @@ if(typeof window!=='undefined'&&window.addEventListener){
   return img;
  }
  var sheet=null,entryBtn=null;
- function closeSheet(focusEntry){
+ function closeSheet(focusEntry,eventAt){
   if(!sheet||sheet.hidden)return;
+  /* breakdown-guard-v515-addendum: 内訳は閉じアニメーションが
+     無く即 hidden になるため、共通配線 (絞り込み crPatternOut /
+     頁メニュー crMenuOut) のような「閉じ中」状態が残らず、
+     80ms grace の基準が無かった。閉じ開始時刻をここで残す
+     (event 時刻があればそれを正とし、handler 停滞で境界が
+     ずれないようにする。filter-guard-v513-addendum2 と同形)。 */
+  sheet._crProgCloseAt=performance.now();
+  sheet._crProgCloseEventAt=eventAt||0;
   sheet.hidden=true;
   if(entryBtn)entryBtn.setAttribute('aria-expanded','false');
   if(focusEntry&&entryBtn)try{entryBtn.focus({preventScroll:true});}catch(e){}
@@ -33351,7 +33359,7 @@ if(typeof window!=='undefined'&&window.addEventListener){
   head.append(el('span','bookProgTotal',fmt(c.owned)+' / '+fmt(c.total)+'　'+pct+'%'));
   var close=el('button','bookProgClose','×');close.type='button';
   close.setAttribute('aria-label','内訳を閉じる');
-  close.onclick=function(){closeSheet(true);if(typeof playSE==='function')playSE('se-tap');};
+  close.onclick=function(e){closeSheet(true,e&&e.timeStamp);if(typeof playSE==='function')playSE('se-tap');};
   head.append(close);card.append(head);
   card.append(bar(c.owned,c.total,'bookProgBarAll'));
   /* gate80-v498 (2): 「あと少し」は残りが本当に少ない時だけ
@@ -33384,8 +33392,8 @@ if(typeof window!=='undefined'&&window.addEventListener){
     row.append(restEl);
    }else row.append(el('span','bookProgRest',tail));
    if(rest===0){row.classList.add('isComplete');row.append(stamp());} /* catalog-stamp-v501 */
-   row.onclick=function(){
-    closeSheet(false);
+   row.onclick=function(e){
+    closeSheet(false,e&&e.timeStamp);
     bookAxes.slot=String(i);
     paintBookSegs();renderBook(true);
     if(typeof playSE==='function')playSE('se-tap');
@@ -33422,8 +33430,8 @@ if(typeof window!=='undefined'&&window.addEventListener){
    row.append(el('span','bookProgNum',fmt(c.rarO[r])+' / '+fmt(c.rarT[r])));
    row.append(el('span','bookProgRest',rest>0?'あと'+fmt(rest)+'件':'コンプリート'));
    if(rest===0){row.classList.add('isComplete');row.append(stamp());} /* catalog-stamp-v501 */
-   row.onclick=function(){
-    closeSheet(false);
+   row.onclick=function(e){
+    closeSheet(false,e&&e.timeStamp);
     bookAxes.rar=String(r);
     paintBookSegs();renderBook(true);
     if(typeof playSE==='function')playSE('se-tap');
@@ -33442,6 +33450,7 @@ if(typeof window!=='undefined'&&window.addEventListener){
  function openSheet(){
   if(!sheet)return;
   build();
+  sheet._crProgCloseAt=0;sheet._crProgCloseEventAt=0; /* breakdown-guard-v515-addendum */
   sheet.hidden=false;
   if(entryBtn)entryBtn.setAttribute('aria-expanded','true');
   var close=sheet.querySelector('.bookProgClose');
@@ -33464,7 +33473,7 @@ if(typeof window!=='undefined'&&window.addEventListener){
   view.append(sheet);
   band.addEventListener('click',function(){openSheet();});
   sheet.addEventListener('click',function(e){
-   if(e.target===sheet)closeSheet(true);});
+   if(e.target===sheet)closeSheet(true,e.timeStamp);});
   /* sheet-outside-tap-v509: シートは図鑑 view 内の absolute
      (inset:0) のため、view の外側の帯 (390幅で左右18px・上
      14px・下タブ上) では背後の検索ラップ拡張部・条件・札へ
@@ -33482,6 +33491,19 @@ if(typeof window!=='undefined'&&window.addEventListener){
      外タップ素通しが既存仕様のため対象外 (report実測)。 */
   var outsideArm=false,swallowClickUntil=0,swallowTarget=null,swallowX=null,swallowY=null; /* filter-guard-v513-addendum2 */
   var insideStart=false,dragGuardUntil=0; /* small-polish-v513 (2) */
+  var graceArm=false,passedDownAt=0; /* breakdown-guard-v515-addendum */
+  function closeStartAt(){
+   if(!sheet)return 0;
+   var cs=sheet._crProgCloseAt||0,ce=sheet._crProgCloseEventAt||0;
+   return (ce&&cs-ce<1000)?ce:cs;
+  }
+  /* breakdown-guard-v515-addendum: grace で止める相手は背後の
+     通常操作だけ。下タブ (素通し作法)・入口帯 (再オープン)・
+     上に重なった別シート/メニューの操作は奪わない。 */
+  function graceTarget(t){
+   if(!t||typeof t.closest!=='function')return false;
+   return !t.closest('#tabBar,.bookProgress,#bookPageMenu,#detail,#oddsDialog,#ptsDialog,#restoreConfirm,#wipeConfirm,#forfeitDialog,#detailPhotoZoom,#giftOverlay,#peakOverlay,#crSlotPicker,.rcSheetWrap');
+  }
   function isOutsideEl(t){
    if(!sheet||sheet.hidden)return false;
    if(!t||typeof t.closest!=='function')return false;
@@ -33504,6 +33526,22 @@ if(typeof window!=='undefined'&&window.addEventListener){
    }
    return isOutside(e);
   }
+  /* breakdown-guard-v515-addendum (2): カード内→下タブ drag。
+     endOutside は下タブを outside 扱いしないため dragGuard が
+     立たず、後続 click (共通祖先) で内訳だけ閉じていた
+     (他2シートは endOutside がタブも outside 扱いで保持)。
+     離し場所がカード外かどうかだけで判定する形を足す。 */
+  function endOutsideCard(e){
+   var x=e&&e.clientX,y=e&&e.clientY;
+   var t=e&&e.changedTouches&&e.changedTouches[0];
+   if(t){x=t.clientX;y=t.clientY;}
+   if(typeof x==='number'&&typeof y==='number'&&document.elementFromPoint){
+    var el=document.elementFromPoint(x,y);
+    if(el&&typeof el.closest==='function')return !el.closest('.bookProgCard');
+   }
+   var tg=e&&e.target;
+   return !(tg&&typeof tg.closest==='function'&&tg.closest('.bookProgCard'));
+  }
   function swallow(e){e.preventDefault();e.stopPropagation();}
   ['pointerdown','touchstart'].forEach(function(type){
    document.addEventListener(type,function(e){
@@ -33513,7 +33551,17 @@ if(typeof window!=='undefined'&&window.addEventListener){
        露出端で閉じた約240ms後の同座標・同 target の2打目を
        通す (いのりv509受入巡回で確定した欠陥)。 */
     swallowClickUntil=0;swallowTarget=null;swallowX=null;swallowY=null;dragGuardUntil=0;
-    if(!sheet||sheet.hidden){insideStart=false;return;}
+    if(!sheet||sheet.hidden){
+     insideStart=false;
+     /* breakdown-guard-v515-addendum: 閉じ開始80ms以内の独立
+        押下は背後へ渡さない (絞り込み/頁メニューと同境界)。
+        間隔は event 時刻で測る。それ以降の独立押下は通し、
+        その押下由来の click だと分かるよう時刻を残す。 */
+     var cs=closeStartAt();
+     if(cs&&(e.timeStamp||performance.now())-cs<80&&graceTarget(e.target)){graceArm=true;swallow(e);}
+     else passedDownAt=e.timeStamp||performance.now();
+     return;
+    }
     if(!isOutside(e)){
      var t=e&&e.target;
      insideStart=!!(t&&typeof t.closest==='function'&&t.closest('.bookProgCard'));
@@ -33526,6 +33574,13 @@ if(typeof window!=='undefined'&&window.addEventListener){
   ['pointerup','touchend'].forEach(function(type){
    document.addEventListener(type,function(e){
     var wasInside=insideStart;insideStart=false;
+    if(graceArm){
+     graceArm=false;swallow(e);
+     swallowClickUntil=(e.timeStamp||performance.now())+800;swallowTarget=e.target;
+     var gt=e.changedTouches&&e.changedTouches[0];
+     swallowX=gt?gt.clientX:e.clientX;swallowY=gt?gt.clientY:e.clientY;
+     return;
+    }
     if(outsideArm){
      outsideArm=false;
      /* small-polish-v513: 外→内ドラッグは閉じず、行も発火させない */
@@ -33534,17 +33589,17 @@ if(typeof window!=='undefined'&&window.addEventListener){
      swallowClickUntil=(e.timeStamp||performance.now())+800;swallowTarget=e.target;
      var ct=e.changedTouches&&e.changedTouches[0]; /* filter-guard-v513-addendum2 */
      swallowX=ct?ct.clientX:e.clientX;swallowY=ct?ct.clientY:e.clientY;
-     closeSheet(true);return;
+     closeSheet(true,e.timeStamp||performance.now());return;
     }
     /* small-polish-v513: カード内→外ドラッグでは閉じない。
        背後へ漏らさないよう離しと後続 click だけを飲む。 */
-    if(wasInside&&sheet&&!sheet.hidden&&endOutside(e)){
+    if(wasInside&&sheet&&!sheet.hidden&&endOutsideCard(e)){
      dragGuardUntil=(e.timeStamp||performance.now())+800;swallow(e);}
    },{capture:true,passive:false});
   });
   ['pointercancel','touchcancel'].forEach(function(type){
    document.addEventListener(type,function(){
-    outsideArm=false;insideStart=false;},true);
+    outsideArm=false;insideStart=false;graceArm=false;},true);
   });
   document.addEventListener('click',function(e){
    if((e.timeStamp||performance.now())<swallowClickUntil&&((swallowTarget&&e.target===swallowTarget)||
@@ -33552,13 +33607,19 @@ if(typeof window!=='undefined'&&window.addEventListener){
    /* small-polish-v513: 内↔外ドラッグの後続 click (detail>=1 の
       実 gesture 由来だけ。キーボード click は素通し)。 */
    if((e.timeStamp||performance.now())<dragGuardUntil&&e.detail>0){dragGuardUntil=0;swallow(e);return;}
+   /* breakdown-guard-v515-addendum: 閉じ後に始まった独立押下
+      (passedDownAt) 由来でない click は、閉じる操作自身の遅延
+      合成 click として飲む (共通配線と同形)。キーボード click
+      (detail=0) と、閉じから十分経った click は素通し。 */
+   var cs=closeStartAt();
+   if(cs&&passedDownAt<cs&&e.detail>0&&(e.timeStamp||performance.now())-cs<1000&&graceTarget(e.target)){swallow(e);return;}
    if(!isOutside(e))return;
    /* click だけ届く経路 (キーボード/合成click等) も同じ作法 */
-   swallow(e);closeSheet(true);
+   swallow(e);closeSheet(true,e.timeStamp||performance.now());
   },true);
   document.addEventListener('keydown',function(e){
    if(!sheet||sheet.hidden)return;
-   if(e.key==='Escape'){closeSheet(true);return;}
+   if(e.key==='Escape'){closeSheet(true,e.timeStamp);return;}
    if(e.key==='Tab'){
     var f=[].slice.call(sheet.querySelectorAll('button'));
     if(!f.length)return;
@@ -33568,12 +33629,42 @@ if(typeof window!=='undefined'&&window.addEventListener){
    }
   });
   var tab=document.getElementById('tabBar');
-  if(tab)tab.addEventListener('click',function(){closeSheet(false);});
+  if(tab)tab.addEventListener('click',function(e){closeSheet(false,e&&e.timeStamp);});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);
  else wire();
  /* 検証用: 件数計算だけ公開 (表示はDOMが正) */
  if(typeof window!=='undefined')window.__crBookProgCounts=counts;
+})();
+
+/* backface-rect-v515: 札裏面到達直後の濃紺矩形の修正。
+   .cardCover の地は封印用の濃紺 (#17122E) で、裏面絵
+   (CR_CARD_BACK) の img は buildReveal で初めて src が入って
+   いた。そのため初回 (未キャッシュ) は読込・デコードが終わる
+   まで素の濃紺矩形が札の形で見えていた (写真遅延・低速回線
+   ほど長く、2回目以降はキャッシュで消える間欠性)。
+   起動時 (extras 評価時、game.js より前) に同じ定数で先読み
+   ＋decode しておき、裏面到達時には描画可能な状態にする。
+   定数経由なので widget build でも既存の縮小版インラインを
+   再利用し、素材の二重化はない。裏面意匠・めくり尺・溜め・
+   先バレなし (全レア共通の1枚)・総額順序は不変。参照を
+   window に保持し、デコード済みビットマップの破棄を防ぐ。 */
+(function(){
+ try{
+  if(typeof Image==='undefined'||typeof CR_CARD_BACK==='undefined')return;
+  var im=new Image();
+  im.decoding='async';
+  im.alt='';
+  window.__crCardBackPreload=im;
+  window.__crCardBackReady=false;
+  var done=function(){window.__crCardBackReady=!!(im.complete&&im.naturalWidth>0);};
+  im.onload=function(){
+   if(typeof im.decode==='function'){im.decode().then(done,done);}
+   else done();
+  };
+  im.onerror=function(){window.__crCardBackReady=false;};
+  im.src=CR_CARD_BACK;
+ }catch(e){}
 })();
 
 </script><script>
