@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v508"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v509"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -29358,14 +29358,17 @@ function bookItemEl(e,idx){ /* catalog-tap-v437: idx付き=表示中の頁 (eage
   if(!e.n){
    const d=document.createElement('button');d.className='bookItem unknown rk'+rank(e.item)+((typeof isMemorialItem==='function'&&isMemorialItem(e.item))?' memorial':'');d.type='button';
    const slotLabel=['トップス','ボトムス','シューズ','バッグ','小物'][e.slot]||'小物'; /* catalog-unowned-v452: 部位だけは公開情報 (詳細の部位シルエットと同じ扱い) */
-   /* unowned-aria-v508: 未所持も所持と同条件で、購入先がある
-      (提携/直リンク) 時は読み上げに「購入先あり」を含める。
-      一覧の見た目 (金タグのみ・PR文字なし) と詳細PRは不変で、
-      ブランド/商品名は伏せたまま。在庫切れのみの未所持は
-      従来どおり無言 (灰タグは所持品だけの現行形に合わせる)。 */
+   /* unowned-aria-v508/v509: 未所持も所持と同条件で、購入先が
+      ある (提携/直リンク) 時は読み上げに「購入先あり」、在庫
+      切れのみの時は所持と同じ「購入先は在庫切れです」を含める
+      (v509: v508精査残件。在庫切れのみが無言で未登録と区別
+      できなかった)。一覧の見た目 (金タグのみ・PR文字なし・
+      灰タグは所持品だけ) と詳細PRは不変で、ブランド/商品名は
+      伏せたまま。購入先なし (未登録) は従来どおり無言。 */
    {const st=bookShopState(e.item);
     d.setAttribute('aria-label','？？？ '+slotLabel+' '+yen(e.item.price)
-     +((st==='pr'||st==='direct')?' 購入先あり':''));} /* catalog-marks-fix (3): 読み上げでもブランド/商品名を伏せる */
+     +((st==='pr'||st==='direct')?' 購入先あり'
+      :st==='soldout'?' 購入先は在庫切れです':''));} /* catalog-marks-fix (3): 読み上げでもブランド/商品名を伏せる */
    // catalog-marks-fix (3): ？？？ card - photo as silhouette,
    // brand/name masked, price visible, rarity as on the masked
    // detail sheet (tier pill stays).
@@ -33183,6 +33186,53 @@ if(typeof window!=='undefined'&&window.addEventListener){
   band.addEventListener('click',function(){openSheet();});
   sheet.addEventListener('click',function(e){
    if(e.target===sheet)closeSheet(true);});
+  /* sheet-outside-tap-v509: シートは図鑑 view 内の absolute
+     (inset:0) のため、view の外側の帯 (390幅で左右18px・上
+     14px・下タブ上) では背後の検索ラップ拡張部・条件・札へ
+     タップが抜け、閉じずに検索へフォーカスしていた (いのり
+     v507巡回観測、v506でも同挙動)。表示中はカード外の
+     pointer/touch/click を capture で受け止め、背後へ一切
+     渡さずに閉じる。押下時点で preventDefault して検索
+     フォーカス自体を起こさず、離した時点で閉じ、後続 click
+     も飲み込む (閉じた後の通常操作は従来どおり)。カード内
+     (×・部位/レア度行) と、下タブ (既存のタブ切替で畳む
+     作法) は対象外。Esc・実バックドロップ・行タップ絞り
+     込みは不変。幾何・見た目は変えない (style不触)。
+     同型シートのうち詳細・確率/pt・部位指定は全面 fixed の
+     暗幕で抜けがなく、絞り込み (bookSegs) は暗幕なしで
+     外タップ素通しが既存仕様のため対象外 (report実測)。 */
+  var outsideArm=false,swallowClickUntil=0,swallowTarget=null;
+  function isOutside(e){
+   if(!sheet||sheet.hidden)return false;
+   var t=e&&e.target;
+   if(!t||typeof t.closest!=='function')return false;
+   if(t.closest('.bookProgCard'))return false;
+   if(t.closest('#tabBar'))return false;
+   return true;
+  }
+  function swallow(e){e.preventDefault();e.stopPropagation();}
+  ['pointerdown','touchstart'].forEach(function(type){
+   document.addEventListener(type,function(e){
+    if(!isOutside(e))return;
+    outsideArm=true;swallow(e);
+   },{capture:true,passive:false});
+  });
+  ['pointerup','touchend'].forEach(function(type){
+   document.addEventListener(type,function(e){
+    if(!outsideArm)return;
+    /* カード内で押し始めたドラッグの離しは奪わない */
+    if(!isOutside(e)){outsideArm=false;return;}
+    outsideArm=false;swallow(e);
+    swallowClickUntil=Date.now()+800;swallowTarget=e.target;
+    closeSheet(true);
+   },{capture:true,passive:false});
+  });
+  document.addEventListener('click',function(e){
+   if(Date.now()<swallowClickUntil&&swallowTarget&&e.target===swallowTarget){swallow(e);return;}
+   if(!isOutside(e))return;
+   /* click だけ届く経路 (キーボード/合成click等) も同じ作法 */
+   swallow(e);closeSheet(true);
+  },true);
   document.addEventListener('keydown',function(e){
    if(!sheet||sheet.hidden)return;
    if(e.key==='Escape'){closeSheet(true);return;}
