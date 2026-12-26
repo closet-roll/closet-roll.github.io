@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v521"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v522"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -79503,6 +79503,24 @@ if(typeof buildReveal==='function'){
   const origBuildReveal=buildReveal;
   buildReveal=function(){const r=origBuildReveal.apply(this,arguments);document.body.classList.remove('cr-consult-return');rcLiveBegin();return r;}; /* consult-return-cream-v497: 次の着地は通常フェード */
 }
+/* quiet-two-choice-v522: quiet (gentle) 直接着地だけ、2択を
+   finish と同じ同期処理内で出す。従来は rcMaybeShowResult の
+   setTimeout(0) 経由で、着地直後の重い処理 (初回は写真の
+   デコード・レイアウト等) にタイマーが遅れ、札・総額が見えて
+   から2択まで間隔が空いた (土台実測: 初回 390x844/667 とも
+   約185ms・rAF サンプル1件のみ=メインスレッド占有、2回目
+   以降は0ms。実機・実写真では0.8〜1.3秒級の観測)。門そのもの
+   (覆い・総額確定・peak・整列) は rcFinishLiveResult がその
+   まま判定し、門で止まった時だけ従来の再判定へ落ちる。
+   finish(true) の裏面めくり経路 (startUnifiedResultNow、直後に
+   buildReveal が覆いを張る) と quiet OFF 通常着地の入場
+   フェード・spring・余韻・めくり尺は不変。裏面 flip や
+   2,000ms 待ちは quiet へ足さない。 */
+function rcQuietDirectShow(showEffects){
+  if(showEffects===true)return false;
+  if(!(typeof gentle==='function'&&gentle()))return false;
+  return rcFinishLiveResult();
+}
 if(typeof finish==='function'){
   const origFinish=finish;
   finish=function(){
@@ -79510,7 +79528,7 @@ if(typeof finish==='function'){
     if(closet&&!rcLiveFromResult)rcCollectionFillText=''; /* result-collection-fill-v503: クローゼット起点の相談で前回の行を持ち越さない (結果起点の相談往復では同じ結果の行を保つ) */
     else rcCaptureNew();
     const r=origFinish.apply(this,arguments);
-    if(!closet)rcMaybeShowResult();
+    if(!closet&&!rcQuietDirectShow(arguments[0]))rcMaybeShowResult();
     return r;
   };
 }
@@ -79519,7 +79537,7 @@ if(typeof finishSingle==='function'){
   finishSingle=function(){
     rcCaptureNew();
     const r=origFinishSingle.apply(this,arguments);
-    rcMaybeShowResult();
+    if(!rcQuietDirectShow(arguments[0]))rcMaybeShowResult();
     return r;
   };
 }
