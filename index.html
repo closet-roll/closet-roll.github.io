@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v531"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v532"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -26539,11 +26539,17 @@ function openDetail(item,slot,count,srcEl,opts){
   renderDetailProgress();}
  if(owned>0&&(!state.seen[itemKey(item)]||(crCatalogVisitNew&&crCatalogVisitNew.has(itemKey(item))))){
   state.seen[itemKey(item)]=1;
-  if(crCatalogVisitNew)crCatalogVisitNew.delete(itemKey(item)); /* catalog-marks-fix (1): 詳細を開いた品のNEW印はその場で退く (再描画でも戻らない) */
+  /* catalog-detail-return-v532: 専用訪問 (結果1行入室・バッジ入室)
+     中は、詳細を開いた品自身のNEW印も来店中は保つ (着地頁で
+     どれが新規か見失わないため。離室で控えごと破棄され再入室
+     では出ない)。通常入室は従来どおりその場で退く。 */
+  const crDedicated=typeof crBookDedicatedVisit==='function'&&crBookDedicatedVisit();
+  if(crCatalogVisitNew&&crDedicated)crCatalogVisitNew.add(itemKey(item)); /* catalog-detail-return-v532: 控えに無い新規品も来店中だけ印を保つ */
+  if(crCatalogVisitNew&&!crDedicated)crCatalogVisitNew.delete(itemKey(item)); /* catalog-marks-fix (1): 詳細を開いた品のNEW印はその場で退く (再描画でも戻らない) */
   save();
   /* audit-fixes 2026-12-14 (いのり2): 詳細を開いただけで図鑑を再描画
      するとページ・スクロール位置が飛ぶ。NEWバッジだけ消す。 */
-  const nb=srcEl&&srcEl.querySelector?srcEl.querySelector('.newBadge'):null;if(nb)nb.remove();}
+  if(!crDedicated){const nb=srcEl&&srcEl.querySelector?srcEl.querySelector('.newBadge'):null;if(nb)nb.remove();}}
  const attrs=byId('detailAttrs');attrs.replaceChildren();
  if(!masked){ // v146: an unowned piece's attributes would name it - the ？？？ sheet shows none, and no stats either
   if(gtag){const gs=document.createElement('span');gs.className='genderChip '+(gtag==='L'?'gL':'gM');gs.textContent=gender;attrs.append(gs);}
@@ -31547,6 +31553,15 @@ function crBookSetVisitNewKeys(map,ordered){
  if(n){crBookVisitNewKeys=out;crBookVisitNewKeysOrdered=!!ordered;}
 }
 function crBookClearVisitNewKeys(){crBookVisitNewKeys=null;crBookVisitNewKeysOrdered=false;}
+/* catalog-detail-return-v532: 結果1行入室・バッジ入室の専用訪問中か。
+   部位別キー・明示チップ・自動着地のいずれかが残っている間だけ
+   真で、離室 (crCatalogVisitEnd) で全て破棄されるため通常入室へ
+   漏れない。詳細往復の保持 (NEW印・ブラウザ戻り) はこの間だけ。 */
+function crBookDedicatedVisit(){
+ return !!((typeof crBookVisitNewKeys!=='undefined'&&crBookVisitNewKeys)
+  ||(typeof crBookExcludedNew!=='undefined'&&crBookExcludedNew)
+  ||(typeof crBookAutoLanding!=='undefined'&&crBookAutoLanding));
+}
 /* catalog-new-badge-landing-v530: 図鑑タブの「NEW n」バッジは
    入室で消えるため、未確認新着がある入室では既存の並び・条件・
    検索を変えず、見える新着のうち直近のもの (foundAt 降順、
@@ -32220,6 +32235,21 @@ function onPopState(e){
  }
  captureBookScroll(); /* ui-gacha-next (3) */
  lastPopNavAt=Date.now();
+ /* catalog-detail-return-v532: 専用訪問中に詳細シートを開いた
+    状態でのブラウザ戻りは、図鑑そのものを離れず詳細だけを
+    閉じて着地頁の一覧へ戻す (戻る札と同じ着地・NEW印・条件・
+    並び・明示チップを保つ)。消費した履歴は積み直し、次の
+    戻りは従来どおり結果復帰／通常離室へ進む。通常入室の
+    詳細中戻りは従来どおり図鑑を離れる。 */
+ if(typeof navState!=='undefined'&&navState.view==='catalog'
+  &&typeof crBookDedicatedVisit==='function'&&crBookDedicatedVisit()){
+  const crDet=byId('detail');
+  if(crDet&&!crDet.hidden){
+   closeDetail();
+   if(typeof pushNav==='function')pushNav();
+   return;
+  }
+ }
  /* result-catalog-link-v524: 結果1行から開いた図鑑でのブラウザ
     戻りは、ホーム着地ではなく保持中の元の結果へ復帰させる
     (判定と復帰は result-consult.js 側)。 */
