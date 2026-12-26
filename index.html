@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v519"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v520"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -75674,8 +75674,15 @@ let crCardBackWaitToken=null;
 function crCardBackSettled(){
   if(typeof window==='undefined')return true;
   if(window.__crCardBackReady||window.__crCardBackFailed)return true;
-  const im=window.__crCardBackPreload;
-  return !im||!!(im.complete&&im.naturalWidth>0);
+  /* cold-first-frame-v520: complete+naturalWidth は「読込済み」で
+     あって「描画可能」ではない。冷起動で裏面の到着が着地直前に
+     重なると、onload 後の decode() 完了 (__crCardBackReady) 前に
+     ここが true になり、初可視フレームで裏面5枚がまだ立って
+     いない標本が残った (いのり巡回 844通常経路1/8)。先読みが
+     存在する間は decode 完了か失敗だけを settled とし、待ちは
+     既存上限2,000msの内側で吸収する (上限延長なし)。先読み自体が
+     無い環境 (extras 未読込等) は従来どおり待たない。 */
+  return !window.__crCardBackPreload;
 }
 /* backface-load-fail-v519: cap-land 着地 (待ち明け・読込失敗) では
    finish 内 springResult の GSAP (総額プラーク含む opacity0開始) を
@@ -76419,6 +76426,10 @@ function buildReveal(items){
     if(cardEl.querySelector('.cardCover')){crCardFaceLabel(cardEl,true);continue;}
     const cov=document.createElement('div');cov.className='cardCover';cov.setAttribute('aria-hidden','true');
     const img=document.createElement('img');img.className='cardCoverImg';img.alt='';try{img.fetchPriority='high';}catch(e){}
+    /* cold-first-frame-v520: decode 済みの時だけ同期デコードで
+       初描画に裏面を間に合わせる。未完・失敗・上限着地では
+       指定せず、代替意匠地 (.cardCover) を即時に描く。 */
+    try{if(typeof window!=='undefined'&&window.__crCardBackReady)img.decoding='sync';}catch(e){}
     /* backface-load-fail-v519: 読込失敗時は壊れた画像印を出さず、
        .cardCover の代替描画だけを見せる (寸法・封印は不変)。 */
     img.onerror=function(){img.style.visibility='hidden';};
