@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v520"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v521"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -75671,9 +75671,44 @@ function revealCellEl(item,i){
    待ちを破棄する。全レア共通の待ちで先バレなし。 */
 const CR_CARD_BACK_WAIT_MS=2000;
 let crCardBackWaitToken=null;
+/* cover-complete-v521-addendum2: 先読み要素 (extras.js) の decode
+   完了 (__crCardBackReady) は「素材が描画可能」であって、着地時に
+   新規生成する cover img 要素そのものの complete を保証しない。
+   WebKit 冷起動では ready=true で着地しても初可視フレームの
+   cover img が complete=false・natural[0,0] で、代替意匠地が
+   先に立ってから裏面絵へ切り替わる標本が残った (ぽぽ再確認
+   通常・遅延6回中5回)。decoding=sync (v520) でも初フレームに
+   間に合わない。対策は cover に実際に使う img 要素5枚を抽選
+   開始時 (openPack) に用意して decode まで済ませ、buildReveal
+   ではその要素をそのまま再利用すること。着地条件
+   (crCardBackSettled) には cover 側 decode 完了も含め、待ちは
+   既存上限2,000msの内側で吸収する (延長なし)。要素は同一URL
+   (CR_CARD_BACK) のみで素材二重化・先読み増量はなく、抽選を
+   またいで再利用するため2回目以降は即 complete。読込失敗時は
+   待たず代替意匠地を即描画する (従来どおり)。 */
+let crCoverImgPool=null,crCoverImgsReady=false,crCoverImgsFailed=false;
+function crPrepareCoverImgs(){
+  if(crCoverImgPool||typeof document==='undefined'||typeof CR_CARD_BACK==='undefined')return;
+  crCoverImgPool=[];
+  for(let i=0;i<5;i++){
+    const img=document.createElement('img');img.className='cardCoverImg';img.alt='';img.setAttribute('aria-hidden','true');
+    try{img.fetchPriority='high';}catch(e){}
+    try{img.decoding='sync';}catch(e){}
+    img.onerror=function(){crCoverImgsFailed=true;img.style.visibility='hidden';};
+    img.src=CR_CARD_BACK;
+    crCoverImgPool.push(img);
+    if(typeof img.decode==='function')img.decode().then(crCoverImgsCheck,crCoverImgsCheck);
+    else img.onload=crCoverImgsCheck;
+  }
+  crCoverImgsCheck();
+}
+function crCoverImgsCheck(){
+  if(crCoverImgPool&&crCoverImgPool.every(img=>img.complete&&img.naturalWidth>0))crCoverImgsReady=true;
+}
 function crCardBackSettled(){
   if(typeof window==='undefined')return true;
-  if(window.__crCardBackReady||window.__crCardBackFailed)return true;
+  if(window.__crCardBackFailed||crCoverImgsFailed)return true;
+  if(window.__crCardBackReady)return crCoverImgsReady||!crCoverImgPool;
   /* cold-first-frame-v520: complete+naturalWidth は「読込済み」で
      あって「描画可能」ではない。冷起動で裏面の到着が着地直前に
      重なると、onload 後の decode() 完了 (__crCardBackReady) 前に
@@ -75697,6 +75732,7 @@ function crBackCapClearSpring(){
     }
   }catch(e){}
 }
+let crSkipLand=false; /* skip-land-v521-addendum: skip起点の着地だけを即時着地として扱う印。startUnifiedResult が消費する */
 function startUnifiedResult(){
   /* cap-blank-v517-addendum: 通常着地 (待ちなし) は入場フェードを
      現行どおりに戻す。待ち明け着地で付けた印はここで外れる。
@@ -75708,20 +75744,29 @@ function startUnifiedResult(){
      opacity0 から始まり、#result 外の新規獲得帯・トースト・2択が
      先に見えて札・総額が空白になる。直接着地だけ印を付けて
      フェードを止め spring も解除する (裏面待ち・めくりは追加
-     しない)。quiet OFF 通常着地は印が外れて現行フェードのまま。 */
+     しない)。quiet OFF 通常着地は印が外れて現行フェードのまま。
+     skip-land-v521-addendum: 「演出をスキップ」も landFromStage
+     (舞台溶解) を経ずここへ直行するため、ready・quiet OFF・
+     読込失敗なしでは direct=false となり #result フェードだけが
+     opacity0 から始まって、入場アニメのない「全部めくる」が
+     先行し札・総額が空白になっていた (両高4/4実測)。skip起点
+     (crSkipLand) も既存directと同様に印+spring解除で可視開始を
+     揃える。印は消費して次回通常着地で確実に外す。待ち有の
+     skipは下の既存有限待ち・上限2,000ms着地に合流し延長しない。 */
+  crPrepareCoverImgs(); /* cover-complete-v521-addendum2: 経路によらず cover 要素を用意してから判定 (待ちは既存上限内) */
   if(crCardBackSettled()){
-    const failed=(typeof window!=='undefined')&&!!window.__crCardBackFailed;
-    const direct=failed||(typeof gentle==='function'&&gentle());
+    const failed=((typeof window!=='undefined')&&!!window.__crCardBackFailed)||crCoverImgsFailed;
+    const direct=crSkipLand||failed||(typeof gentle==='function'&&gentle());crSkipLand=false;
     if(typeof document!=='undefined'&&document.body)document.body.classList.toggle('cr-back-cap-land',direct);
     startUnifiedResultNow();
     if(direct)crBackCapClearSpring();
     return false;
   }
-  if(crCardBackWaitToken)return true; /* 待ち中の再入は同じ着地に合流 */
+  if(crCardBackWaitToken){crSkipLand=false;return true;} /* 待ち中の再入は同じ着地に合流 (待ち明けは既にcap-land) */
   const token={t0:performance.now(),code:current};crCardBackWaitToken=token;
   const poll=()=>{
     if(crCardBackWaitToken!==token)return;
-    if(current!==token.code){crCardBackWaitToken=null;return;} /* 抽選差替で破棄 */
+    if(current!==token.code){crCardBackWaitToken=null;crSkipLand=false;return;} /* 抽選差替で破棄 */
     const waited=performance.now()-token.t0;
     if(crCardBackSettled()||waited>=CR_CARD_BACK_WAIT_MS){
       crCardBackWaitToken=null;
@@ -75736,6 +75781,7 @@ function startUnifiedResult(){
          (総額プラーク含む opacity0開始) も初描画前に解除して、
          代替札・総額伏字・CTA の可視開始を同じ着地に揃える。
          待ち上限・門・めくり尺は不変で、通常着地は不触。 */
+      crSkipLand=false;
       if(typeof document!=='undefined'&&document.body)document.body.classList.add('cr-back-cap-land');
       startUnifiedResultNow();
       crBackCapClearSpring();
@@ -76422,18 +76468,27 @@ function buildReveal(items){
   // the same reason.
   const fx=byId('revealFx');if(fx)fx.className='on base';
   const rb=byId('revealBg');if(rb)rb.className='early r'+Math.max(...items.map(rank)); // v222 wave1 (P3): the flips run inside a pale wash of the draw's top tier - the backdrop joins the celebration at the first cover, not only at the flourish (revealFx stays 'base', so the swirl layer still leaks nothing; revealFlourish upgrades this to 'on r<top>')
+  crPrepareCoverImgs();
+  let coverIdx=0;
   for(const cardEl of grid.children){
+    const myCoverIdx=coverIdx++;
     if(cardEl.querySelector('.cardCover')){crCardFaceLabel(cardEl,true);continue;}
     const cov=document.createElement('div');cov.className='cardCover';cov.setAttribute('aria-hidden','true');
-    const img=document.createElement('img');img.className='cardCoverImg';img.alt='';try{img.fetchPriority='high';}catch(e){}
-    /* cold-first-frame-v520: decode 済みの時だけ同期デコードで
-       初描画に裏面を間に合わせる。未完・失敗・上限着地では
-       指定せず、代替意匠地 (.cardCover) を即時に描く。 */
-    try{if(typeof window!=='undefined'&&window.__crCardBackReady)img.decoding='sync';}catch(e){}
+    /* cover-complete-v521-addendum2: 事前に decode 済みの cover
+       要素そのものを再利用する (新規要素は ready 済みでも初
+       フレーム complete=false になり得る)。プールが無い環境
+       だけ従来どおり新規生成する。 */
+    let img=(crCoverImgPool&&crCoverImgPool[myCoverIdx])||null;
+    if(!img){
+      img=document.createElement('img');img.className='cardCoverImg';img.alt='';try{img.fetchPriority='high';}catch(e){}
+      try{if(typeof window!=='undefined'&&window.__crCardBackReady)img.decoding='sync';}catch(e){}
+      if(typeof CR_CARD_BACK!=='undefined')img.src=CR_CARD_BACK; // the path literal must not be spelled out here: the widget inliner would base64 a second copy of the art
+    }
     /* backface-load-fail-v519: 読込失敗時は壊れた画像印を出さず、
-       .cardCover の代替描画だけを見せる (寸法・封印は不変)。 */
-    img.onerror=function(){img.style.visibility='hidden';};
-    if(typeof CR_CARD_BACK!=='undefined')img.src=CR_CARD_BACK; /* backface-guarantee-v516-addendum: 裏面札も高優先度で描く */ // the path literal must not be spelled out here: the widget inliner would base64 a second copy of the art
+       .cardCover の代替描画だけを見せる (寸法・封印は不変)。
+       再利用要素は前回の失敗表示を持ち越さない。 */
+    img.style.visibility=(crCoverImgsFailed||((typeof window!=='undefined')&&window.__crCardBackFailed))?'hidden':'';
+    img.onerror=function(){crCoverImgsFailed=true;img.style.visibility='hidden';};
     cov.append(img);
     cardEl.append(cov);if(cardEl.dataset)delete cardEl.dataset.crFlipAt; // sealed-card-guard cycle90: a fresh cover carries no flip stamp
     // v140: while the cover stands, the card wears NO tier
@@ -77291,6 +77346,7 @@ function openPack() {
   if(typeof showView==='function')showView('gacha');
   if(packOpening)return;
   packOpening=true;peakArmed=true;
+  crPrepareCoverImgs(); /* cover-complete-v521-addendum2: 演出中に cover 要素の decode を済ませ、着地待ちを増やさない */
   deferResultFx=false;pendingResultFx=null; // v135: a fresh pull never inherits a stashed celebration
   urTestPull=false; // v196: nor a stale test flag - an aborted test ceremony leaves the next pull's record intact (the live transfer happens below, with the preset)
   urTestSetPull=false; // v197: same for the urtest 5-pull flag (the live set happens below, on the plain draw path)
@@ -77535,10 +77591,12 @@ byId('skip').onclick=()=>{ // audit-fixes 2026-12-14 (ぽめ10): 押下即・作
        裏面へ直行する。なぞり/タップ開封の手触りは不変。 */
     if(!state.hintPeel){state.hintPeel=1;if(typeof save==='function')save();}
     crPeelHintHide(); /* peel-hint-home-v493: スキップでも案内を持ち越さない */
+    crSkipLand=true; /* skip-land-v521-addendum */
     startUnifiedResult();
     return;
   }
   crPeelHintHide();
+  crSkipLand=true; /* skip-land-v521-addendum */
   startUnifiedResult();
 };
 /* no-home-return-v493 (追補1): 開封中・結果ともホームへ戻る札は
