@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v525"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v526"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -31326,6 +31326,18 @@ function outfitHashPresent(){
 // 入れない（フォント待ちがカード表示そのものを遅らせるため）。5秒の
 // 安全網は、万一置き換えが起きなかった時だけ renderBook を再実行する。
 let bookSkeletonTimer=0;
+/* result-catalog-new-landing-v526: 結果1行から初回入室する時だけ
+   result-consult が着地頁を渡し、初回遅延描画 (二重rAF／骨組み
+   安全網) がその頁を描く。通常の初回入室では null のまま従来
+   どおり1頁目。消費したら必ず null に戻す。 */
+let crBookLandingPage=null;
+function crBookSetLandingPage(page){
+ crBookLandingPage=(typeof page==='number'&&page>=0)?Math.floor(page):null;
+}
+function crBookFirstRender(){
+ if(crBookLandingPage!=null){bookPage=crBookLandingPage;crBookLandingPage=null;renderBook(false);}
+ else renderBook(true);
+}
 function showBookSkeleton(){
  const book=byId('book');if(!book)return;
  /* catalog-skeleton-v451: 件数帯は「読み込み中…」へ差し替えない
@@ -31353,7 +31365,7 @@ function showBookSkeleton(){
  clearTimeout(bookSkeletonTimer);
  bookSkeletonTimer=setTimeout(()=>{try{
   const b=byId('book');if(!b)return;
-  if(b.querySelector('.bookSkelCard')){try{renderBook(true);}catch(e){b.querySelectorAll('.bookSkelCard').forEach(n=>n.remove());}}
+  if(b.querySelector('.bookSkelCard')){try{crBookFirstRender();}catch(e){b.querySelectorAll('.bookSkelCard').forEach(n=>n.remove());}} /* result-catalog-new-landing-v526 */
  }catch(e){}},5000);
 }
 // quality-cycle-15 (ISSUE-035, 任意の追加改善): 図鑑で使う Web フォント
@@ -31390,7 +31402,7 @@ function activateBook(){
  // 表示は実カードのペイント完了と同時に入れ替わる。
  requestAnimationFrame(()=>{requestAnimationFrame(()=>{try{
   const bc=byId('bookCounts');if(bc)bc.classList.remove('bookSkelCounts');
-  renderBook(true);
+  crBookFirstRender(); /* result-catalog-new-landing-v526: 結果1行初回入室だけ着地頁、通常は1頁目 */
   /* catalog-tap-v437: 初回詳細の固定費 (統計分布の初回構築・前後札と
      拡大層の生成) を図鑑表示後のidleへ前倒しし、初回カードタップの
      同期処理から外す。どちらも非表示のまま生成するだけで見た目・
@@ -79352,6 +79364,10 @@ let rcCollectionFillText='';
    移る入口にする。新規0・検品引き・クローゼット起点では -1 で
    導線自体が無い。 */
 let rcCollectionFillSlot=-1;
+/* result-catalog-new-landing-v526: 表示部位の今回新規品キー。
+   1行から開いた時だけ、既存の並び・条件のまま最初に来る
+   新規品が初期表示に入る頁へ位置づけるために保持する。 */
+let rcCollectionFillNewKeys=[];
 function rcCaptureNew(){
   try{
     const items=selected()||[];
@@ -79360,17 +79376,18 @@ function rcCaptureNew(){
        取得済み扱いになって行が消えるため、実際の抽選記録
        (draw/single) の時だけ文言を作り直す。 */
     if(typeof pendingRecord!=='undefined'&&pendingRecord!=='draw'&&pendingRecord!=='single')return;
-    rcCollectionFillText='';rcCollectionFillSlot=-1; /* result-catalog-link-v524 */
+    rcCollectionFillText='';rcCollectionFillSlot=-1;rcCollectionFillNewKeys=[]; /* result-catalog-link-v524 / result-catalog-new-landing-v526 */
     const testPull=(typeof urTestPull!=='undefined'&&urTestPull)||(typeof urTestSetPull!=='undefined'&&urTestSetPull);
     if(testPull||!rcNewIds.size||typeof catalog==='undefined')return;
     const sc=(items.length===1&&typeof singleCodeOf==='function')?singleCodeOf(current):null;
-    const freshBySlot={};
+    const freshBySlot={},freshKeysBySlot={}; /* result-catalog-new-landing-v526 */
     items.forEach((it,i)=>{
       if(!rcNewIds.has(it.id||it.source))return;
       let slot=sc?sc.s:i;
       if(!catalog[slot]||catalog[slot].indexOf(it)<0)
         slot=catalog.findIndex(g=>g.indexOf(it)>=0);
-      if(slot>=0)freshBySlot[slot]=(freshBySlot[slot]||0)+1;
+      if(slot>=0){freshBySlot[slot]=(freshBySlot[slot]||0)+1;
+        (freshKeysBySlot[slot]=freshKeysBySlot[slot]||[]).push(it.id||it.source);}
     });
     let best=null;
     Object.keys(freshBySlot).map(Number).sort((a,b)=>a-b).forEach(slot=>{
@@ -79399,7 +79416,8 @@ function rcCaptureNew(){
       :(best.restAll>0?labels[best.slot]+'の抽選候補 コンプリート'
         :labels[best.slot]+' コンプリート'));
     rcCollectionFillSlot=best.slot; /* result-catalog-link-v524 */
-  }catch(e){rcNewIds=new Set();rcCollectionFillText='';rcCollectionFillSlot=-1;}
+    rcCollectionFillNewKeys=freshKeysBySlot[best.slot]||[]; /* result-catalog-new-landing-v526 */
+  }catch(e){rcNewIds=new Set();rcCollectionFillText='';rcCollectionFillSlot=-1;rcCollectionFillNewKeys=[];}
 }
 /* result-catalog-link-v524: 余韻が解けた後の1行タップで、表示中の
    残り最少部位で絞り込んだ図鑑へ移り、図鑑の「← 結果へ」・
@@ -79443,13 +79461,48 @@ function rcOpenCatalogFromResult(){
   /* 部位軸だけを表示中の残り最少部位へ。他の軸・検索は既存の
      交差のまま残し、チップ解除・内訳シートも既存どおり。 */
   bookAxes.slot=String(rcCollectionFillSlot);
+  /* result-catalog-new-landing-v526: 結果1行から開いた時だけ、
+     既存の並び・絞り込み・検索・他軸のまま (bookData の一覧
+     そのまま) 表示部位の今回新規品のうち最初に来る品が初期
+     表示 (1頁分) に入る頁へ位置づける。並び順・条件・件数・
+     頁表示の意味は変えない。新規品が既存条件で一覧から外れて
+     いる時 (未所持のみ・検索不一致等) は寄せる頁が無いため
+     従来どおり1頁目にし、条件は変えない。通常の図鑑タブ
+     入室・内訳・検索・チップ解除後の頁位置はここを通らない
+     ため既存どおり。 */
+  let landingPage=0;
+  try{
+    if(typeof bookData==='function'&&typeof bookPageSize==='function'
+      &&rcCollectionFillNewKeys.length){
+      const list=bookData(),size=Math.max(1,bookPageSize());
+      const keys=new Set(rcCollectionFillNewKeys);
+      const idx=list.findIndex(d=>d.slot===rcCollectionFillSlot
+        &&keys.has(d.item.id||d.item.source));
+      if(idx>=0)landingPage=Math.floor(idx/size);
+    }
+  }catch(e){landingPage=0;}
+  /* 前回の図鑑スクロール位置を持ち込むと該当頁の上段が画面外に
+     なるため、この入室だけ先頭から見せる。 */
+  try{bookScrollTop=0;}catch(e){}
+  if(!wasActivated&&typeof crBookSetLandingPage==='function')
+    crBookSetLandingPage(landingPage); /* 初回入室の遅延描画へ渡す */
   document.body.classList.remove('rc-live','rc-live-done','cr-consult-return');
   showView('catalog'); /* wrap が pending を見て結果を保持する */
+  if(typeof navState!=='undefined'&&navState.view!=='catalog'){
+    if(typeof crBookSetLandingPage==='function')crBookSetLandingPage(null);
+    rcClearCatalogReturn();
+    return false;
+  }
   if(typeof paintBookSegs==='function')paintBookSegs();
-  /* 初回入室は activateBook の骨組み→遅延描画に任せる (部位軸は
-     設定済みのため遅延描画も絞り込み済み)。既に開いたことが
-     ある時だけその場で1頁目から描き直す。 */
-  if(wasActivated&&typeof renderBook==='function')renderBook(true);
+  try{const m=byId('appMain');if(m)m.scrollTop=0;}catch(e){}
+  /* 初回入室は activateBook の骨組み→遅延描画に任せる (部位軸と
+     着地頁は設定済みのため遅延描画もその頁)。既に開いたことが
+     ある時はその場で着地頁を描く (同一同期処理内のため途中頁
+     は描かれない)。 */
+  if(wasActivated&&typeof renderBook==='function'){
+    try{bookPage=landingPage;}catch(e){}
+    renderBook(false);
+  }
   return true;
 }
 function rcReturnToResultFromCatalog(push){
@@ -79787,7 +79840,7 @@ if(typeof finish==='function'){
   const origFinish=finish;
   finish=function(){
     const closet=(typeof reviewSource!=='undefined'&&reviewSource==='closet');
-    if(closet&&!rcLiveFromResult){rcCollectionFillText='';rcCollectionFillSlot=-1;} /* result-collection-fill-v503: クローゼット起点の相談で前回の行を持ち越さない (結果起点の相談往復では同じ結果の行を保つ) */
+    if(closet&&!rcLiveFromResult){rcCollectionFillText='';rcCollectionFillSlot=-1;rcCollectionFillNewKeys=[];} /* result-collection-fill-v503: クローゼット起点の相談で前回の行を持ち越さない (結果起点の相談往復では同じ結果の行を保つ) */
     else rcCaptureNew();
     const r=origFinish.apply(this,arguments);
     if(!closet&&!rcQuietDirectShow(arguments[0]))rcMaybeShowResult();
