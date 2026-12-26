@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v530"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v531"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -31537,15 +31537,16 @@ function crBookClearExcludedNew(){crBookExcludedNew=null;crBookExcludedScrollPen
    明示タップまで外さない)。新規の無い部位・「すべて」への
    切替と通常入室は従来どおり1頁目。新しい帯・文言は足さない。 */
 let crBookVisitNewKeys=null; /* {slot:[key]} 専用入室中だけ */
-function crBookSetVisitNewKeys(map){
- crBookVisitNewKeys=null;
+let crBookVisitNewKeysOrdered=false; /* badge-multi-part-v531: バッジ入室だけキーが直近順 */
+function crBookSetVisitNewKeys(map,ordered){
+ crBookVisitNewKeys=null;crBookVisitNewKeysOrdered=false;
  if(!map)return;
  const out={};let n=0;
  for(const k of Object.keys(map)){const v=map[k];
   if(Array.isArray(v)&&v.length){out[k]=v.slice();n++;}}
- if(n)crBookVisitNewKeys=out;
+ if(n){crBookVisitNewKeys=out;crBookVisitNewKeysOrdered=!!ordered;}
 }
-function crBookClearVisitNewKeys(){crBookVisitNewKeys=null;}
+function crBookClearVisitNewKeys(){crBookVisitNewKeys=null;crBookVisitNewKeysOrdered=false;}
 /* catalog-new-badge-landing-v530: 図鑑タブの「NEW n」バッジは
    入室で消えるため、未確認新着がある入室では既存の並び・条件・
    検索を変えず、見える新着のうち直近のもの (foundAt 降順、
@@ -31567,13 +31568,23 @@ function crBookBadgeLanding(entries){
   if(af!==bf)return bf-af;
   const aj=just.has(a.key)?just.get(a.key):1e9,bj=just.has(b.key)?just.get(b.key):1e9;
   return aj-bj;});
+ /* badge-multi-part-v531: 未確認新着が複数部位に散る場合に備え、
+    専用訪問の間だけ部位別キーを直近順で保持する。部位タブ・
+    内訳部位行の切替は既存の crBookVisitSlotSwitch が受け、その
+    部位の直近の見える新着の頁へ一時着地させる (全て表示外なら
+    その部位分の明示チップ)。離室で crBookClearVisitNewKeys が
+    破棄するため通常入室の切替へ漏れない。新着なし部位・
+    「すべて」は従来どおり1頁目。 */
+ const bySlot={};
+ for(const e of prio)(bySlot[e.slot]=bySlot[e.slot]||[]).push(e.key);
+ crBookSetVisitNewKeys(bySlot,true);
  const list=bookData(),size=Math.max(1,bookPageSize());
  const at=new Map(list.map((d,i)=>[d.item.id||d.item.source,i]));
  let landing=null;
  for(const e of prio){if(at.has(e.key)){landing=Math.floor(at.get(e.key)/size);break;}}
  if(landing==null){
   const slot=prio[0].slot;
-  crBookSetExcludedNew(slot,entries.filter(e=>e.slot===slot).map(e=>e.key));
+  crBookSetExcludedNew(slot,prio.filter(e=>e.slot===slot).map(e=>e.key));
   const pages=Math.max(1,Math.ceil(list.length/size));
   landing=Math.min(Math.max(0,bookPage),pages-1); /* 頁は動かさずチップだけ出す */
  }else crBookClearExcludedNew();
@@ -31581,14 +31592,29 @@ function crBookBadgeLanding(entries){
  crBookBeginAutoLanding(landing);
 }
 function crBookVisitSlotSwitch(slotVal){
- if(!crBookVisitNewKeys||slotVal==='all'||slotVal==null)return false;
+ if(!crBookVisitNewKeys||slotVal==null)return false;
  const slot=Number(slotVal),keys=crBookVisitNewKeys[slot];
- if(!keys||!keys.length)return false;
+ /* stale-excluded-chip-v531-addendum: 専用訪問中に新規対象の
+    ない部位／「すべて」へ通常切替する時は、旧部位分の明示
+    チップ状態だけを破棄してから従来の切替 (1頁目) へ進める。
+    残すと旧チップ押下で旧部位・深い頁へ跳び、条件まで解除
+    されてしまう。条件・並び・手動確定・離室破棄は変えず、
+    切替先に表示外新規がある場合は下でその部位分を出し直す。 */
+ if(slotVal==='all'||!keys||!keys.length){crBookClearExcludedNew();return false;}
  bookAxes.slot=String(slot);
  let landing=0,visible=false;
  try{
-  const list=bookData(),size=Math.max(1,bookPageSize()),set=new Set(keys);
-  const idx=list.findIndex(d=>d.slot===slot&&set.has(d.item.id||d.item.source));
+  const list=bookData(),size=Math.max(1,bookPageSize());
+  let idx=-1;
+  if(crBookVisitNewKeysOrdered){
+   /* badge-multi-part-v531: バッジ入室は直近の見える新着を優先
+      (結果1行入室は従来どおり並び順で最初に来る新規品)。 */
+   const at=new Map(list.map((d,i)=>[d.item.id||d.item.source,i]));
+   for(const k of keys)if(at.has(k)){idx=at.get(k);break;}
+  }else{
+   const set=new Set(keys);
+   idx=list.findIndex(d=>d.slot===slot&&set.has(d.item.id||d.item.source));
+  }
   if(idx>=0){landing=Math.floor(idx/size);visible=true;}
  }catch(e){landing=0;visible=false;}
  if(visible)crBookClearExcludedNew();
@@ -31635,11 +31661,17 @@ function crBookRevealExcludedNew(){
   else if(k==='q'){const input=byId('bookSearch');if(input)input.value='';}
   else bookAxes[k]='all';
  }
+ const orderedKeys=crBookExcludedNew.keys.slice();
  crBookClearExcludedNew();
  let landing=0;
  try{
   const list=bookData(),size=Math.max(1,bookPageSize());
-  const idx=list.findIndex(d=>d.slot===slot&&keys.has(d.item.id||d.item.source));
+  let idx=-1;
+  if(crBookVisitNewKeysOrdered){
+   /* badge-multi-part-v531: 明示解除後も直近の新着の頁へ。 */
+   const at=new Map(list.map((d,i)=>[d.item.id||d.item.source,i]));
+   for(const k of orderedKeys)if(at.has(k)){idx=at.get(k);break;}
+  }else idx=list.findIndex(d=>d.slot===slot&&keys.has(d.item.id||d.item.source));
   if(idx>=0)landing=Math.floor(idx/size);
  }catch(e){landing=0;}
  /* 着地は専用入室の一時状態。離室で入室前の通常頁へ戻る。 */
