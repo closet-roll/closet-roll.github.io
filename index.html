@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v547"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v548"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -76249,6 +76249,7 @@ function startPeelPhaseNow(){
   {const myGate=peel;setTimeout(()=>{if(peel===myGate&&!myGate.done&&!myGate.busy){if(myGate.front>=CR_PEEL_CONFIRM)completePeel();else if(myGate.front>0)applyPeel(myGate.front);}},chargeMs+1);}
   {const myPeel=peel;const tk=crPeelHintToken;setTimeout(()=>{if(crPeelHintToken===tk)crPeelHintShowIfActive(myPeel);},chargeMs+1);} /* peel-hint-home-v493: 門明け表示も現フェーズ確認つき */
   crWarmScore(); /* handover-load-v451: 溜めの間に採点を先行計算し引継ぎを軽くする (尺・表示不変) */
+  try{if(typeof rcConsultWarm==='function')rcConsultWarm(selected());}catch(e){} /* consult-warm-compute-lightness-v548: 相談の顔・ヒント候補も門の間に時間分割で先行し、めくり開始の同期経路に計算を残さない (要求量・尺・表示不変、saveData/2gは暖め側で除外) */
   enterPackFrames(); // v155: the tear's face becomes the frame strip (a no-op on the widget, where the table is stubbed)
   applyPeel(0);
   armPeelAuto(); // v139: a no-op here - the tear waits for the player's hand, however long that takes. The widget build replaces this stub with its auto tear (its ceremony carries no gesture wiring - the v136 split, kept).
@@ -79444,6 +79445,119 @@ const rcConsultWarmed=new Set();
    破損アイコン・alt切れを見せず、控えがあればそれで受け、無ければ
    生成り地 (style.css .rcFaceMissing) で受ける。aria (alt) は保持。 */
 let rcFaceDecoded=null;
+/* consult-face-stale-fallback-v548: 控えは「最後に求めた顔」の順序で
+   更新する。古い顔Aの暖めが保留→新しい顔Bを表示→Aが後着、の順で
+   Aが控えへ戻ると、次の顔C失敗時に直前のBでなく古いAが出ていた
+   (いのりv546巡回で両高再現)。要求・描画の開始時に通し番号を振り、
+   後着した古い要求では控えを上書きしない。 */ 
+let rcFaceSeq=0,rcFaceDecodedSeq=0;
+function rcFaceNote(u,seq){
+  if(seq>=rcFaceDecodedSeq){rcFaceDecoded=u;rcFaceDecodedSeq=seq;}
+}
+/* consult-warm-compute-lightness-v548: ヒント候補 (eqBestExchange) の
+   計算をめくり開始の同期経路から外す。v547 は暖め呼び出しの中で
+   候補を全走査していたため、暖め1回が数百ms級の同期停止になり、
+   めくり・着地のフレームを割っていた。ここでは写真の要求開始だけを
+   同期で行い、顔の得点とヒント候補は1回10ms目安の時間分割で
+   空きに回す。走査順・採点・候補の並び (delta降順・価格昇順・
+   同点はカタログ順) ・ヒント選定は eqCandidates/eqBestExchange と
+   同一で、完了時に同じキャッシュ形で引き継ぐ。相談へ先に入った
+   場合は描画側の従来計算が正となり、この先行計算は打ち切る
+   (待ちは入れない)。新しい5点の暖めが来たら古い先行計算は捨てる。
+   saveData/2g では暖めも先行計算もしない。 */
+let rcWarmJob=null;
+function rcWarmStartImage(u,prio){
+  if(!u||rcConsultWarmed.has(u))return;
+  rcConsultWarmed.add(u);
+  const im=new Image();im.decoding='async';im.alt='';
+  try{im.fetchPriority=prio;}catch(e){}
+  const faceSeq=/mirei-icon-/.test(u)?++rcFaceSeq:0;
+  im.src=u;
+  if(faceSeq)im.onload=()=>rcFaceNote(u,faceSeq); /* consult-image-fallback-v546 */
+  if(typeof im.decode==='function')im.decode().catch(()=>{});
+}
+function rcWarmHintJob(five){
+  let fiveIdx=null;
+  try{fiveIdx=five.map((it,s)=>catalog[s].indexOf(it));}catch(e){}
+  const valid=fiveIdx&&fiveIdx.every(i=>i>=0);
+  const key=valid?fiveIdx.join('.'):null;
+  if(key&&eqBestCache&&eqBestCache.key===key){
+    const best=eqBestCache.best;
+    if(best&&best.item.img)rcWarmStartImage(best.item.img,'high');
+    return; /* 顔・ヒントとも初回暖めで要求済み。再暖めは同期で終える */
+  }
+  if(rcWarmJob&&rcWarmJob.key===key&&key)return; /* 同じ5点は二重に回さない */
+  const job={key,idx:valid?fiveIdx.slice():null,five,slot:0,i:0,out:[],slotBest:null,
+    best:null,base:null,slices:0,maxSliceMs:0,startedAt:performance.now(),
+    doneAt:null,aborted:false,hintUrl:null,cands:[],faceUrl:null};
+  rcWarmJob=job;
+  window.__crConsultWarmJob=job; /* 検証用: 分割回数・最大分割・完了時刻 */
+  const step=()=>{
+    if(rcWarmJob!==job){job.aborted=true;return;}
+    if(key&&eqBestCache&&eqBestCache.key===key){job.aborted=true;job.doneAt=performance.now();return;}
+    const t0=performance.now();job.slices++;
+    try{
+      if(job.base==null){
+        job.base=rcScoreOf(five).overall;
+        job.faceUrl=eqFaceFor(job.base);
+        rcWarmStartImage(job.faceUrl,'high');
+      }
+      if(job.idx&&performance.now()-t0<10){
+        let n=0;
+        while(job.slot<5){
+          const slot=job.slot,cat=catalog[slot];
+          while(job.i<cat.length){
+            const i=job.i++,item=cat[i];
+            if(i!==job.idx[slot]&&state.found[itemKey(item)]>0){
+              const idx=job.idx.slice();idx[slot]=i;
+              const sc=eqScoreOf(idx).overall;
+              const cand={i,item,score:sc,delta:sc-job.base};
+              job.out.push(cand);
+              const sb=job.slotBest;
+              if(!sb||cand.delta>sb.delta||(cand.delta===sb.delta&&cand.item.price<sb.item.price))
+                job.slotBest=cand;
+            }
+            if((++n&1)===0&&performance.now()-t0>=10)break;
+          }
+          if(job.i<cat.length)break;
+          job.out.sort((a,b)=>b.delta-a.delta||a.item.price-b.item.price);
+          job.cands[slot]=job.out;job.out=[];
+          const c=job.slotBest;
+          if(c&&c.delta>0&&(!job.best||c.delta>job.best.delta))job.best={slot,...c};
+          job.slotBest=null;job.slot++;job.i=0;
+          if(performance.now()-t0>=10)break;
+        }
+      }
+    }catch(e){job.aborted=true;}
+    job.maxSliceMs=Math.max(job.maxSliceMs,+(performance.now()-t0).toFixed(1));
+    if(job.aborted){job.doneAt=performance.now();return;}
+    if(job.idx&&job.slot<5){rcWarmYield(step);return;}
+    /* 完了: 描画側キャッシュへ同じ形で引き継ぐ (既にある分は上書き
+       しない。試着中の別組み合わせのキャッシュを潰さないため)。 */
+    if(key){
+      for(let s=0;s<5;s++){
+        const ck=key+'|'+s;
+        if(!eqCandCache[ck]&&job.cands[s])eqCandCache[ck]=job.cands[s];
+      }
+      if(!eqBestCache||eqBestCache.key===key)eqBestCache={key,best:job.best};
+    }
+    if(job.best&&job.best.item.img){
+      job.hintUrl=job.best.item.img;
+      rcWarmStartImage(job.hintUrl,'high');
+    }
+    job.doneAt=performance.now();
+  };
+  rcWarmYield(step);
+}
+/* 分割の合間の譲り: setTimeout(0) は環境により数十ms遅れて完了が
+   遅れるため MessageChannel で次のタスクへ譲る (描画機会は残る)。 */
+const rcWarmChannel=(typeof MessageChannel==='function')?new MessageChannel():null;
+let rcWarmPending=null;
+if(rcWarmChannel)rcWarmChannel.port1.onmessage=()=>{const f=rcWarmPending;rcWarmPending=null;if(f)f();};
+function rcWarmYield(fn){
+  if(rcWarmChannel){rcWarmPending=fn;rcWarmChannel.port2.postMessage(0);}
+  else setTimeout(fn,0);
+}
 function rcConsultWarm(items){
   try{
     const c=(typeof navigator!=='undefined')?navigator.connection:null;
@@ -79457,7 +79571,9 @@ function rcConsultWarm(items){
        顔・ヒント・単発の他4部位だけ高優先度で同一URLを要求する。
        追加取得はヒント1点 (単発時は他4部位+顔も。いずれも相談
        初期表示物そのもの) のみで、待ちは入れない。saveData/2g
-       では従来どおり一切暖めない。 */
+       では従来どおり一切暖めない。
+       v548: 写真の要求開始は同期のまま、顔の得点とヒント候補の
+       計算だけを時間分割の先行計算 (rcWarmHintJob) へ移した。 */
     let five=(items&&items.length===5)?items:null;
     if(!five&&items&&items.length===1&&typeof singleCodeOf==='function'
       &&typeof closetSel!=='undefined'&&typeof catalog!=='undefined'){
@@ -79468,34 +79584,11 @@ function rcConsultWarm(items){
           five=idx.map((i,s)=>catalog[s][i]);
       }
     }
-    const urls=[]; /* [url, priority] */
-    if(items&&items.length)for(const it of items)if(it&&it.img)urls.push([it.img,'low']);
+    if(items&&items.length)for(const it of items)if(it&&it.img)rcWarmStartImage(it.img,'low');
     if(five){
       const shown=new Set((items||[]).map(it=>it&&it.img));
-      for(const it of five)if(it&&it.img&&!shown.has(it.img))urls.push([it.img,'high']);
-      urls.push([eqFaceFor(rcScoreOf(five).overall),'high']);
-      /* ヒント1点: eqBestExchange そのもので求め、候補キャッシュを
-         描画 (eqInit) へ引き継ぐ。同じ5点の再暖めでは再計算しない。
-         採点・候補・表示条件は不変で、ここは要求開始だけ。 */
-      try{
-        const fiveIdx=five.map((it,s)=>catalog[s].indexOf(it));
-        if(fiveIdx.every(i=>i>=0)){
-          if(!(eqBestCache&&eqBestCache.key===fiveIdx.join('.'))){
-            eqTryIdx=fiveIdx.slice();eqCandCache={};eqBestCache=null;
-          }
-          const best=eqBestExchange();
-          if(best&&best.item.img)urls.push([best.item.img,'high']);
-        }
-      }catch(e){}
-    }
-    for(const [u,prio] of urls){
-      if(!u||rcConsultWarmed.has(u))continue;
-      rcConsultWarmed.add(u);
-      const im=new Image();im.decoding='async';im.alt='';
-      try{im.fetchPriority=prio;}catch(e){}
-      im.src=u;
-      if(/mirei-icon-/.test(u))im.onload=()=>{rcFaceDecoded=u;}; /* consult-image-fallback-v546 */
-      if(typeof im.decode==='function')im.decode().catch(()=>{});
+      for(const it of five)if(it&&it.img&&!shown.has(it.img))rcWarmStartImage(it.img,'high');
+      rcWarmHintJob(five);
     }
   }catch(e){}
 }
@@ -79584,8 +79677,9 @@ function eqRender(animateFrom){
      表情の失敗に対してだけ行い、古い描画の遅い失敗で現行の顔を
      差し替えない。 */
   const faceWant=eqFaceFor(score.overall);let faceStage=0;
+  const faceSeq=++rcFaceSeq; /* consult-face-stale-fallback-v548 */
   face.onload=()=>{face.classList.add('rcFaceReady');
-    if(faceStage===0)rcFaceDecoded=faceWant;};
+    if(faceStage===0)rcFaceNote(faceWant,faceSeq);};
   face.onerror=()=>{
     if(faceStage===0&&rcFaceDecoded&&rcFaceDecoded!==faceWant){
       faceStage=1;face.src=rcFaceDecoded;
@@ -79597,7 +79691,7 @@ function eqRender(animateFrom){
     face.classList.add('rcFaceMissing');
   };
   face.src=faceWant;
-  if(face.complete&&face.naturalWidth>0){face.classList.add('rcFaceReady');rcFaceDecoded=faceWant;}
+  if(face.complete&&face.naturalWidth>0){face.classList.add('rcFaceReady');rcFaceNote(faceWant,faceSeq);}
   else if(face.complete)face.onerror();
   const words=eqEl('div','rcWords');
   words.append(eqEl('p','rcLine',rev.line),eqEl('p','rcReason',rev.reason));
