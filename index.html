@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v549"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v550"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -79336,6 +79336,29 @@ function eqSlotSlidePlace(instant){
   if(still){void eqSlotSlideEl.offsetWidth;eqSlotSlideEl.style.transition='';}
 }
 let eqCandCache={},eqBestCache=null;
+/* consult-cache-ownership-v550: 候補は計算時点の所持 (state.found) で
+   絞るため、5点が同じでも所持が増えれば候補・ヒントは変わる。
+   キャッシュキーに「この5点を除く所持の種類数」を所有revisionとして
+   含め、5点の外で新しく所持した品があれば古いキャッシュを使わない
+   (組み立て再判定・履歴復元・単発の再相談で古いヒントが出ていた)。
+   5点自身を除くのは、めくり開始の暖めが記録前・相談が記録後でも
+   同じキーで引き継ぐため (引いた5点は各部位で現行品として候補から
+   外れるので、記録前後の候補は同一)。重複入手では種類数が変わらず
+   キャッシュはそのまま使える。所持はセッション中に減らない
+   (削除は読込時の整理のみで、その時点でキャッシュは空) ため、
+   種類数の一致は所持集合の一致と同値。採点・ヒント選定・文言・
+   幾何・待ちは不変で、追随が要る回だけ暖めの時間分割か描画側の
+   従来計算で求め直す。 */
+function eqOwnedRev(idx){
+  const f=(typeof state!=='undefined'&&state.found)||{};
+  let n=0;for(const k in f)if(f[k]>0)n++;
+  if(idx)for(let s=0;s<5;s++){
+    const it=catalog[s]&&catalog[s][idx[s]];
+    if(it&&f[itemKey(it)]>0)n--;
+  }
+  return n;
+}
+function eqCacheKey(idx){return idx.join('.')+'@'+eqOwnedRev(idx);}
 function eqItemsOf(idx){return idx.map((i,s)=>catalog[s][i]);}
 function eqScoreOf(idx){return scoreLook(eqItemsOf(idx));}
 /* consult-split-chunk-v549: 候補採点は overall だけ要る。講評文・主因の
@@ -79350,11 +79373,11 @@ function eqInit(){
   eqTryIdx=eqBaseIdx.slice();eqPickerSlot=-1;eqChangedSlot=-1;eqDrawnStash=null;
   /* consult-initial-readiness-v547: 暖め時に求めたヒント候補
      キャッシュがこの5点のものなら描画で再利用し、二重計算しない。 */
-  if(!(eqBestCache&&eqBestCache.key===eqBaseIdx.join('.'))){eqCandCache={};eqBestCache=null;}
+  if(!(eqBestCache&&eqBestCache.key===eqCacheKey(eqBaseIdx))){eqCandCache={};eqBestCache=null;} /* consult-cache-ownership-v550 */
   rcPending=null;
 }
 function eqCandidates(slot){
-  const key=eqTryIdx.join('.')+'|'+slot;
+  const key=eqCacheKey(eqTryIdx)+'|'+slot; /* consult-cache-ownership-v550 */
   if(eqCandCache[key])return eqCandCache[key];
   const base=eqOverallOf(eqTryIdx),out=[];
   catalog[slot].forEach((item,i)=>{
@@ -79372,7 +79395,7 @@ function eqHasCandidates(slot){
   return catalog[slot].some((item,i)=>i!==eqTryIdx[slot]&&state.found[itemKey(item)]>0);
 }
 function eqBestExchange(){
-  const key=eqTryIdx.join('.');
+  const key=eqCacheKey(eqTryIdx); /* consult-cache-ownership-v550 */
   if(eqBestCache&&eqBestCache.key===key)return eqBestCache.best;
   let best=null;
   for(let s=0;s<5;s++){
@@ -79528,7 +79551,7 @@ function rcWarmHintJob(five){
   let fiveIdx=null;
   try{fiveIdx=five.map((it,s)=>catalog[s].indexOf(it));}catch(e){}
   const valid=fiveIdx&&fiveIdx.every(i=>i>=0);
-  const key=valid?fiveIdx.join('.'):null;
+  const key=valid?eqCacheKey(fiveIdx):null; /* consult-cache-ownership-v550 */
   if(key&&eqBestCache&&eqBestCache.key===key){
     const best=eqBestCache.best;
     if(best&&best.item.img)rcWarmStartImage(best.item.img,'high');
