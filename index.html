@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v550"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v551"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -73883,6 +73883,39 @@ function gsapFxOn(){
     return true;
   }catch(e){return false;}
 }
+/* price-addition-delay-v551: めくり・式典の間だけ GSAP の時計を
+   実時間に合わせる。溜め・着地・価格加算・連鎖・式典終了は全て
+   壁時計タイマーで決まるのに、GSAP 既定 lagSmoothing(500,33) は
+   フレーム停滞のたびに tween の時計を遅らせるため、札の表面が
+   読める時刻だけが壁時計から数秒遅れ、価格加算の顔可読待ち
+   (addOnce) がその分だけ延びていた (土台実測: SR で add-wait-face
+   →覆いwatchdog着地+2.5秒→加算、式典skipでも同様)。式典は
+   従来から lagSmoothing(0) だったが、めくり本体と skip 後の
+   戻りは既定のままだった。参照カウントで重なり (全部めくりの
+   戻りと次札・式典) を数え、最後の解放で既定へ戻す。尺・格・
+   音・幾何は不変で、停滞が無ければ見た目は変わらない。 */
+let crGsapRealTimeRefs=0;
+function crGsapRealTimeAcquire(){
+  try{crGsapRealTimeRefs++;
+    if(typeof window!=='undefined'&&window.gsap)window.gsap.ticker.lagSmoothing(0);}catch(e){}
+}
+function crGsapRealTimeRelease(){
+  try{crGsapRealTimeRefs=Math.max(0,crGsapRealTimeRefs-1);
+    if(!crGsapRealTimeRefs&&typeof window!=='undefined'&&window.gsap)
+      window.gsap.ticker.lagSmoothing(500,33);}catch(e){}
+}
+if(typeof window!=='undefined'){
+  window.crGsapRealTimeAcquire=crGsapRealTimeAcquire;
+  window.crGsapRealTimeRelease=crGsapRealTimeRelease;
+}
+function crFlipLagAcquire(cardEl){
+  if(!cardEl||cardEl.dataset.crLagHeld)return;
+  cardEl.dataset.crLagHeld='1';crGsapRealTimeAcquire();
+}
+function crFlipLagRelease(cardEl){
+  if(!cardEl||!cardEl.dataset.crLagHeld)return;
+  delete cardEl.dataset.crLagHeld;crGsapRealTimeRelease();
+}
 // pack-tap-remove-v490: ホームのパック押下沈み込み (springPouchPress) は
 // 表示物に押せる見た目を残すため撤去。パックは表示のみ。
 // --- 2. phase-1 flip: GSAP-driven rotation with a spring settle ---
@@ -74085,6 +74118,7 @@ function springCardFlip(cardEl, tier) {
   const bS = idx >= 2 ? 0.432 : 0.32 * S;
   const retAt = aS + bS + FLIP_HOLD_S[idx]; /* timing-v457 */
   const retDur = S - retAt;
+  crFlipLagAcquire(cardEl); /* price-addition-delay-v551 */
   const saved = { position: cardEl.style.position, zIndex: cardEl.style.zIndex, transition: cardEl.style.transition };
   cardEl.style.transition = 'none'; cardEl.classList.add('crFlipping'); /* cleanup-v466: crFlippingはCTA整列門 (result-consult rcCtaMisaligned) の拡大中マーカーとして現役。逆数細化 --crFlipInv は参照0件のため除去 */ // the .card CSS transition lags GSAP's per-tick writes and smears the shape
   g.set(cardEl, {
@@ -74108,6 +74142,7 @@ function springCardFlip(cardEl, tier) {
   }
   const tl = g.timeline({
     onComplete() {
+      crFlipLagRelease(cardEl); /* price-addition-delay-v551 */
       g.set(cardEl, { clearProps: 'transform' });
       cardEl.style.position = saved.position; cardEl.style.zIndex = saved.zIndex; cardEl.style.transition = saved.transition; cardEl.classList.remove('crFlipping');
       if (glow) glow.remove();
@@ -74375,6 +74410,7 @@ if (typeof document !== 'undefined' && document.body) initFoilTilt();
 // zoom set, and take the cover off.
 function springSettleCard(cardEl) {
   if (!cardEl) return;
+  crFlipLagRelease(cardEl); /* price-addition-delay-v551: killTweensOf では onComplete が来ない */
   // v199: strip every ceremony class, even with no GSAP - the
   // spotlight adds them without GSAP too, so the settle must
   // not depend on the tween guard below to clean them.
@@ -77074,7 +77110,10 @@ function crTop3Ceremony(cell,tier,idx,isLast,bumpOnce,price){
  /* 重い描画でフレームが落ちても式典の実時間 (2.5/3.2秒) を
     伸ばさない。GSAPのlagSmoothingは既定で時計を遅らせるため、
     式典の間だけ切り、終了時に既定へ戻す。 */
- try{g.ticker.lagSmoothing(0);}catch(e){}
+ /* price-addition-delay-v551: めくり本体と参照カウントを共有し、
+    skip終了で戻り中の札の時計を既定へ戻さない */
+ if(typeof crGsapRealTimeAcquire==='function')crGsapRealTimeAcquire();
+ else try{g.ticker.lagSmoothing(0);}catch(e){}
  crTop3Active=act;
  if(typeof crGateLog==='function')crGateLog('gate-ceremony-start',{idx,tier,overlayMs,span}); /* cta-gate-log-v465 */
  const boomMs=tier>=4?380:300; /* ceremony-tame-v477 (2): boomまでSSR150→300ms/UR150→380ms (着地後の差は可)。総尺totalMs不変、延ばす分は保持側から振替 */
@@ -77095,7 +77134,8 @@ function crTop3Ceremony(cell,tier,idx,isLast,bumpOnce,price){
   if(act.stampTimer)clearTimeout(act.stampTimer); /* ur-stamp-v447 */
   if(act.retireTimers)act.retireTimers.forEach(clearTimeout); /* ceremony-photo-v463 (2) */
   if(act.watch)clearInterval(act.watch);
-  try{g.ticker.lagSmoothing(500,33);}catch(e){}
+  if(typeof crGsapRealTimeRelease==='function')crGsapRealTimeRelease(); /* price-addition-delay-v551 */
+  else try{g.ticker.lagSmoothing(500,33);}catch(e){}
   if(act.raf)cancelAnimationFrame(act.raf);
   document.removeEventListener('keydown',act.onKey,true);
   document.removeEventListener('visibilitychange',act.onVis);
@@ -77143,6 +77183,11 @@ function crTop3Ceremony(cell,tier,idx,isLast,bumpOnce,price){
     setTimeout(()=>{if(revealState===st&&!st.crTop3Flourished){st.crTop3Flourished=true;revealFlourish();}},span+60);
    }
    if(typeof scheduleDeferredFlipPump==='function')scheduleDeferredFlipPump(st);
+   /* price-addition-delay-v551: 全部めくり連鎖は式典の全尺で
+      次札を予約しているため、skipしても次札のめくり・価格加算が
+      式典残り時間だけ遅れていた。門が短くなった時点で連鎖へ
+      再判定を促す (自然終了では門が元の期限のままで前倒しなし) */
+   if(st.crChainWake)st.crChainWake();
   }
  };
  act.end=end;
@@ -77672,9 +77717,27 @@ function flipRevealCell(i){
   {const st=revealState,price=selected()[i].price||0;
    const readableAt=(typeof gentle==='function'&&gentle())?0:(sprung?landMs:390);
    let _crAddWaitLogged=false; /* inori-v484 (2): 表面が読めるまで加算を待つ (上記 crCardFaceReadable) */
+   let _crFaceWaitAt=0; /* price-addition-delay-v551: 顔可読待ちの開始 (加算期限) */
    let _crPhotoWaitAt=0,_crPhotoWaitLogged=false; /* photo-delay-v486: 写真可視までの有限待ち (上記 crCardPhotoState) */
    const addOnce=()=>{if(revealState!==st||!st||st.totalSettled)return;if(st.totalAdded&&st.totalAdded[i])return;
-     if(!crCardFaceReadable(cell)){if(!_crAddWaitLogged){_crAddWaitLogged=true;if(typeof crRevealLog==='function')crRevealLog('add-wait-face',{idx:i});}setTimeout(addOnce,40);return;}
+     if(!crCardFaceReadable(cell)){
+       const _nowF=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
+       if(!_crFaceWaitAt)_crFaceWaitAt=_nowF;
+       if(!_crAddWaitLogged){_crAddWaitLogged=true;if(typeof crRevealLog==='function')crRevealLog('add-wait-face',{idx:i});}
+       /* price-addition-delay-v551: 顔可読待ちにも上限を置く。
+          加算期限から900ms (写真上限と同値) を過ぎても表面が
+          読めない札は、覆いwatchdog (着地+2.5秒) を待たずその札
+          だけ表へ確定してから加算する。顔が読める前に加算する
+          ことはなく、通常進行 (期限時点で可読) では発火しない。
+          写真待ちはこの後段で従来どおり900ms上限のまま。 */
+       if(_nowF-_crFaceWaitAt>=CR_PHOTO_ADD_CAP_MS){
+         if(typeof crRevealLog==='function')crRevealLog('add-face-rescue',{idx:i,faceWaitMs:Math.round(_nowF-_crFaceWaitAt)});
+         try{cancelFlipTame(cell);}catch(e){}
+         try{if(typeof springSettleCard==='function')springSettleCard(cell);}catch(e){}
+         const _cov=cell.querySelector('.cardCover');if(_cov)_cov.remove();
+         cell.classList.remove('cardSealed','flipHalf');cell.style.transform='';crCardFaceLabel(cell,false);
+       }else{setTimeout(addOnce,40);return;}
+     }
      const _ps=crCardPhotoState(cell);
      if(_ps==='wait'){
        const _now=(typeof performance!=='undefined'&&performance.now)?performance.now():Date.now();
@@ -77684,11 +77747,11 @@ function flipRevealCell(i){
          setTimeout(addOnce,40);return;
        }
        if(st.totalAdded)st.totalAdded[i]=1;
-       if(typeof crRevealLog==='function')crRevealLog('add',{idx:i,photo:'cap',photoWaitMs:Math.round(_now-_crPhotoWaitAt)});
+       if(typeof crRevealLog==='function')crRevealLog('add',{idx:i,photo:'cap',photoWaitMs:Math.round(_now-_crPhotoWaitAt),faceWaitMs:_crFaceWaitAt?Math.round(_now-_crFaceWaitAt):0}); /* price-addition-delay-v551 */
        bumpResultTotal(price);return;
      }
      if(st.totalAdded)st.totalAdded[i]=1;
-     if(typeof crRevealLog==='function')crRevealLog('add',{idx:i,photo:_ps,photoWaitMs:_crPhotoWaitAt?Math.round(((typeof performance!=='undefined'&&performance.now)?performance.now():Date.now())-_crPhotoWaitAt):0});
+     if(typeof crRevealLog==='function')crRevealLog('add',{idx:i,photo:_ps,photoWaitMs:_crPhotoWaitAt?Math.round(((typeof performance!=='undefined'&&performance.now)?performance.now():Date.now())-_crPhotoWaitAt):0,faceWaitMs:_crFaceWaitAt?Math.round(((typeof performance!=='undefined'&&performance.now)?performance.now():Date.now())-_crFaceWaitAt):0}); /* price-addition-delay-v551 */
      bumpResultTotal(price);};
    if(crTop3Fx){_crTop3Bump=addOnce;setTimeout(addOnce,readableAt+CR_TOP3[tier].totalMs+2500);} /* top3: 金額は式典が解けてから (万一の保険タイマー付き、1札1加算) */
    else if(readableAt>0)setTimeout(addOnce,readableAt);else addOnce(); /* schedule() の cancel で金額が欠けないよう素のタイマー */}
@@ -78224,7 +78287,24 @@ function revealAllNow(waitedFor){
     const slotTier=rank(selected()[slot]);
     const stepWait=cycle; /* gacha-tame-next G1-2: 一括の開始間隔にも溜め分を含め、溜め途中に次を重ねない (cycle=溜め+着地間隔) */
     // v199 (item 1): the v145 SSR / v192 UR stop is retired - the chain runs every card through the common path below. The next step waits out this flip's whole cycle, so the ceremonies never overlap.
-    if(batch.queue.length)schedule(step,Math.max(400,stepWait));
+    if(batch.queue.length){
+      /* price-addition-delay-v551: 次札の予約は従来の全尺タイマーの
+         まま、式典skipで門 (flipBusy/flipLock) が短くなった時だけ
+         crChainWake で前倒し再判定する。二重stepは旗で防ぐ。
+         skipが無ければ予約時刻どおりで間隔は変わらない。 */
+      const waitMs=Math.max(400,stepWait);
+      const deadline=performance.now()+waitMs;
+      let stepped=false;
+      const runStep=()=>{if(stepped)return;stepped=true;batch.crChainWake=null;step();};
+      batch.crChainWake=()=>{
+        if(stepped||revealState!==batch)return;
+        const gate=Math.min(deadline,Math.max(flipBusyUntil,flipLockUntil));
+        const remain=gate-performance.now();
+        if(remain<=40){runStep();return;}
+        schedule(()=>{if(batch.crChainWake)batch.crChainWake();},remain);
+      };
+      schedule(runStep,waitMs);
+    }else batch.crChainWake=null;
   };
   step();
 }
