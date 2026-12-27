@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v555"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v556"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -76214,6 +76214,18 @@ function crDecidePackOmen(topIdx,rand){
   return rate>0&&(typeof rand==='number'?rand:Math.random())<rate;
 }
 let chargeFillToken=null;
+/* pack-omen-feel-v556: 集まりアニメーションの後始末。snap=true は
+   CSS値と同値 (満ちた後・開始前) のため即外し、false は現在値を
+   inlineへ移してから外し、従来のCSS遷移で戻す (跳ねなし)。 */
+function crChargeFillCancel(motes,pillar,snap){
+  for(const el of [motes,pillar]){
+    if(!el)continue;
+    if(!snap){el.style.transition='none';el.style.opacity=getComputedStyle(el).opacity;}
+    if(el.getAnimations)el.getAnimations().forEach(a=>{if(a.id==='crChargeFill')a.cancel();});
+    if(snap){el.style.opacity='';el.style.transition='';}
+    else requestAnimationFrame(()=>{el.style.transition='';el.style.opacity='';});
+  }
+}
 function startChargeFill(stage,omen){
   const gentleNow=(typeof gentle==='function'&&gentle());
   const dur=gentleNow?0:(omen?CR_PACK_OMEN_GATE_MS:CR_PACK_GATE_MS);
@@ -76231,17 +76243,39 @@ function startChargeFill(stage,omen){
       if(typeof state!=='undefined'&&state.vibrate&&navigator.vibrate)navigator.vibrate([28,46,64]);
     },520);
   }
-  const t0=performance.now();
-  const tick=()=>{
-    if(chargeFillToken!==token)return;
-    const v=dur?Math.min(1,(performance.now()-t0)/dur):1;
-    const g=.15+.85*v; /* 静かに集まる */
-    if(motes)motes.style.opacity=(MO*g).toFixed(3);
-    if(pillar)pillar.style.opacity=(PI*g).toFixed(3);
-    if(v<1)requestAnimationFrame(tick);
-    else{if(motes)motes.style.opacity='';if(pillar)pillar.style.opacity='';if(chargeFillToken===token)chargeFillToken=null;}
-  };
-  requestAnimationFrame(tick);
+  /* pack-omen-feel-v556: 粒子・光柱の集まりは門の長さで満ちる形
+     (g=.15→1) のはずが、要素のCSS遷移 (opacity .45s) が毎フレーム
+     のinline更新に追随し切れず、実不透明度は門明け時点で意図値の
+     約半分 (通常780ms門: 光柱.21-.23/意図.45・粒子.26-.28/.55、
+     予告1450ms門: .64/.95・.67/1、土台実測390x844) しかなく、
+     剥き始めてから満ちていた。集まりを輪と同じWAAPIへ移し、
+     開始時点の実不透明度から意図値へ門の長さで集める (跳ね・
+     沈みなし、門明けにちょうど満ちる。rAFが間引かれても進む)。
+     量は予告の有無だけ (SSR/UR同一・通常は全レア同一) で、
+     門・確率・音・振動は不変。満ちた後はCSS値と同値のため
+     そのまま外し、途中停止は現在値をinlineへ移してから外して
+     従来の遷移でCSS値へ戻す。 */
+  const startOp=el=>{if(!el)return 0;const o=parseFloat(getComputedStyle(el).opacity);return isNaN(o)?0:o;};
+  const mo0=startOp(motes),pi0=startOp(pillar);
+  crChargeFillCancel(motes,pillar,true);
+  if(dur>0&&motes&&pillar&&typeof motes.animate==='function'){
+    const a1=motes.animate([{opacity:mo0},{opacity:MO}],{duration:dur,easing:'linear',fill:'forwards'});
+    const a2=pillar.animate([{opacity:pi0},{opacity:PI}],{duration:dur,easing:'linear',fill:'forwards'});
+    a1.id='crChargeFill';a2.id='crChargeFill';
+    a1.onfinish=()=>{if(chargeFillToken!==token)return;chargeFillToken=null;crChargeFillCancel(motes,pillar,true);};
+  }else{
+    const t0=performance.now();
+    const tick=()=>{
+      if(chargeFillToken!==token)return;
+      const v=dur?Math.min(1,(performance.now()-t0)/dur):1;
+      const g=.15+.85*v; /* 静かに集まる (WAAPI不可時の従来形) */
+      if(motes)motes.style.opacity=(MO*g).toFixed(3);
+      if(pillar)pillar.style.opacity=(PI*g).toFixed(3);
+      if(v<1)requestAnimationFrame(tick);
+      else{if(motes)motes.style.opacity='';if(pillar)pillar.style.opacity='';if(chargeFillToken===token)chargeFillToken=null;}
+    };
+    requestAnimationFrame(tick);
+  }
   return dur; /* 門の長さ (剥け開始の門)。予告の有無だけで決まる */
 }
 function stopChargeFill(stage){
@@ -76249,8 +76283,7 @@ function stopChargeFill(stage){
      予告あり/なしのまま裏面へ渡し、差は着地後だけに出る。 */
   chargeFillToken=null;
   const motes=stage?stage.querySelector('.chargeMotes'):null,pillar=stage?stage.querySelector('.chargePillar'):null;
-  if(motes)motes.style.opacity='';
-  if(pillar)pillar.style.opacity='';
+  crChargeFillCancel(motes,pillar,false); /* pack-omen-feel-v556 */
 }
 // v221 (load-weight-fix, 2026-12-07): the peel must not start
 // while the pack is still invisible - v182's gate keeps both pack
