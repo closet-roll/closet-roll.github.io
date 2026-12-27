@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v548"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v549"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -23254,15 +23254,34 @@ const S2_STAT_KEYS = ['class', 'quality', 'design', 'versatility', 'indiv'];
 const S2_NORM_KEYS = ['class', 'quality', 'design', 'versatility', 'indiv', 'trend'];
 const S2_NORM_ANCHORS = [[0, 3], [5, 17], [25, 41], [50, 58], [75, 80], [90, 95], [95, 98], [100, 100]];
 let S2_NORM = null;
-function s2normInit(){
-  if(S2_NORM) return;
-  S2_NORM = {};
-  if(typeof catalog === 'undefined') return;
-  const all = [];
-  catalog.forEach(g => g.forEach(it => { if(!isMemorialItem(it)) all.push(it); }));
-  const raws = all.map(s2rawStats);
-  for(const k of S2_NORM_KEYS) S2_NORM[k] = raws.map(r => r[k]).sort((x, y) => x - y);
+/* consult-split-chunk-v549: 初回採点の表構築 (正規化表=全品rawStats、
+   基礎表=4,000抽選) は各々数十ms級で、相談先行計算の最大分割塊
+   だった。途中再開可能な step 形にし、暖め側が8ms目安で刻める
+   ようにする。走査順・乱数列・並びは従来と同一で、同期入口
+   (s2normInit/s2baseTable) は残りをその場で完走するだけ。 */
+let S2_NORM_BUILD = null;
+function s2normStep(budgetMs){
+  if(S2_NORM) return true;
+  if(typeof catalog === 'undefined'){ S2_NORM = {}; return true; }
+  if(!S2_NORM_BUILD){
+    const all = [];
+    catalog.forEach(g => g.forEach(it => { if(!isMemorialItem(it)) all.push(it); }));
+    S2_NORM_BUILD = { all, raws: [], i: 0, ki: 0, norm: {} };
+  }
+  const b = S2_NORM_BUILD, t0 = performance.now();
+  while(b.i < b.all.length){
+    b.raws.push(s2rawStats(b.all[b.i++]));
+    if((b.i & 15) === 0 && performance.now() - t0 >= budgetMs) return false;
+  }
+  while(b.ki < S2_NORM_KEYS.length){
+    const k = S2_NORM_KEYS[b.ki++];
+    b.norm[k] = b.raws.map(r => r[k]).sort((x, y) => x - y);
+    if(performance.now() - t0 >= budgetMs && b.ki < S2_NORM_KEYS.length) return false;
+  }
+  S2_NORM = b.norm; S2_NORM_BUILD = null;
+  return true;
 }
+function s2normInit(){ while(!s2normStep(Infinity)); }
 function s2normVal(key, v){
   const arr = S2_NORM && S2_NORM[key];
   if(!arr || !arr.length) return v;
@@ -23691,12 +23710,11 @@ const S2_BASE_W = { class: 0.20, quality: 0.10, design: 0.45, versatility: 0.25,
 const S2_BASE_WS = 0.30;
 const S2_BASE_ANCHORS = [[0,6],[10,22],[30,42],[50,60],[70,75],[85,86],[95,94],[100,99]];
 function s2baseA(items){
-  const st = items.map(it => {
-    const s = { ...s2stats(it) };
-    if(it.price <= 4000 && !S2_BASE_DOWN_BRANDS.has(it.brand)) s.class = Math.max(s.class, 40);
-    return s;
-  });
-  const avg = k => st.reduce((n, s) => n + s[k], 0) / 5;
+  /* consult-split-chunk-v549: 基礎表4,000抽選で品ごとの複製を作らない
+     (classの下限だけ局所で読み替える。値は従来と同一)。 */
+  const st = items.map(it => s2stats(it));
+  const avg = k => st.reduce((n, s, i) => n + (k === 'class' && items[i].price <= 4000
+    && !S2_BASE_DOWN_BRANDS.has(items[i].brand) ? Math.max(s.class, 40) : s[k]), 0) / 5;
   const Q = S2_BASE_W.class*avg('class') + S2_BASE_W.quality*avg('quality') + S2_BASE_W.design*avg('design')
           + S2_BASE_W.versatility*avg('versatility') + S2_BASE_W.indiv*avg('indiv');
   const famCount = {};
@@ -23705,25 +23723,37 @@ function s2baseA(items){
   return (1 - S2_BASE_WS) * Q + S2_BASE_WS * 100 * S;
 }
 let S2_BASE_TABLE = null;
-function s2baseTable(){
-  if(S2_BASE_TABLE) return S2_BASE_TABLE;
-  const rng = s2mulberry32(20261129);
-  const vals = [];
-  for(let t = 0; t < 4000; t++){
+let S2_BASE_BUILD = null;
+function s2baseStep(budgetMs){
+  if(S2_BASE_TABLE) return true;
+  const t0 = performance.now();
+  /* s2baseA は s2stats 経由で正規化表を要る。先に刻んでおかないと
+     初回抽選の中で正規化表を同期完走してしまう。 */
+  if(!s2normStep(budgetMs)) return false;
+  if(!S2_BASE_BUILD) S2_BASE_BUILD = { rng: s2mulberry32(20261129), vals: [], t: 0 };
+  const b = S2_BASE_BUILD;
+  while(b.t < 4000){
     const items = [0,1,2,3,4].map(slot => {
-      let it; do { it = catalog[slot][Math.floor(rng() * catalog[slot].length)]; } while(isMemorialItem(it));
+      let it; do { it = catalog[slot][Math.floor(b.rng() * catalog[slot].length)]; } while(isMemorialItem(it));
       return it;
     });
-    vals.push(s2baseA(items));
+    b.vals.push(s2baseA(items));
+    if((++b.t & 7) === 0 && performance.now() - t0 >= budgetMs) return false;
   }
-  S2_BASE_TABLE = vals.sort((a,b) => a - b);
-  return S2_BASE_TABLE;
+  S2_BASE_TABLE = b.vals.sort((a,b) => a - b);
+  S2_BASE_BUILD = null;
+  return true;
 }
+function s2baseTable(){ while(!s2baseStep(Infinity)); return S2_BASE_TABLE; }
 function s2basePct(A){
   const TABLE = s2baseTable();
-  let lo = 0, hi = 0;
-  for(const v of TABLE){ if(v < A) lo++; if(v <= A) hi++; }
-  return ((lo + hi) / 2) / TABLE.length * 100;
+  /* consult-split-chunk-v549: 整列済み表の二分探索。lo=未満の数、
+     hi=以下の数で従来の全走査と同値 (候補採点ごとの4,000走査を外す)。 */
+  let lo = 0, hi = TABLE.length;
+  while(lo < hi){ const m = (lo + hi) >> 1; if(TABLE[m] < A) lo = m + 1; else hi = m; }
+  const first = lo; hi = TABLE.length;
+  while(lo < hi){ const m = (lo + hi) >> 1; if(TABLE[m] <= A) lo = m + 1; else hi = m; }
+  return ((first + lo) / 2) / TABLE.length * 100;
 }
 function s2baseAnchor(p){
   if(p <= S2_BASE_ANCHORS[0][0]) return S2_BASE_ANCHORS[0][1];
@@ -23741,7 +23771,9 @@ function s2baseV2(items){ return s2baseAnchor(s2basePct(s2baseA(items))); }
 function s2rarityBonus(items){ return items.reduce((n, it) => n + s2priceBand(it.price) / 3, 0) / items.length; }
 
 // ---------- main ----------
-function scoreV2(items){
+function scoreV2(items, overallOnly){
+  /* consult-split-chunk-v549: overallOnly は候補採点用。overall は
+     主因・講評文より前に確定するので、そこまでで返す (値は同一)。 */
   const A=items.map(s2attr);
   const total=items.reduce((n,x)=>n+x.price,0);
   const brandCounts={}; for(const it of items) brandCounts[it.brand]=(brandCounts[it.brand]||0)+1;
@@ -23944,6 +23976,7 @@ function scoreV2(items){
   const statDelta={}, statFinal={};
   for(const k of S2_STAT_KEYS){ statDelta[k]=0; statFinal[k]=statSums[k]; }
   let overall=s2clamp(Math.round(Math.min(basePts*bal.factor, ...bal.caps, 100)));
+  if(overallOnly) return {overall};
   /* consult-yardstick 2026-12-22: 主因の受け渡し (採点式は不変・内部用)。
      100点からの損失を 基礎(100-base) / 噛み合い(base*(1-factor)) /
      上限(base*factor-上限、該当時のみ) に分解し、最大を主因、3点以内に
@@ -74974,7 +75007,16 @@ function scoreLook(items) {
 function crWarmScore(){
   try{
     const items=selected();if(!items||items.length!==5)return;
-    const run=()=>{try{scoreLook(items);}catch(e){}};
+    /* consult-split-chunk-v549: idle の一括 scoreLook は初回だけ
+       表構築込みの大きな塊になる。相談先行計算が走っていれば
+       そちらが表と得点を刻んで済ませるので譲り、単独の時は
+       表構築を8ms目安で刻んでから採点する (値・尺・表示不変)。 */
+    const run=()=>{try{
+      const job=(typeof window!=='undefined')?window.__crConsultWarmJob:null;
+      if(job&&!job.doneAt&&!job.aborted){setTimeout(run,120);return;}
+      if(typeof s2baseStep==='function'&&!s2baseStep(8)){setTimeout(run,0);return;}
+      scoreLook(items);
+    }catch(e){}};
     if(typeof requestIdleCallback==='function')requestIdleCallback(run,{timeout:900});
     else setTimeout(run,120);
   }catch(e){}
@@ -79296,6 +79338,12 @@ function eqSlotSlidePlace(instant){
 let eqCandCache={},eqBestCache=null;
 function eqItemsOf(idx){return idx.map((i,s)=>catalog[s][i]);}
 function eqScoreOf(idx){return scoreLook(eqItemsOf(idx));}
+/* consult-split-chunk-v549: 候補採点は overall だけ要る。講評文・主因の
+   生成を省く overallOnly 経路で刻み中の割当と塊を減らす (値は同一)。 */
+function eqOverallOf(idx){
+  const items=eqItemsOf(idx);
+  return (typeof scoreV2==='function'?scoreV2(items,true):scoreLook(items)).overall;
+}
 function eqIsTrying(){return !!(eqBaseIdx&&eqTryIdx&&eqBaseIdx.some((v,i)=>v!==eqTryIdx[i]));}
 function eqInit(){
   eqBaseIdx=rcItems.map((it,s)=>catalog[s].indexOf(it));
@@ -79308,12 +79356,12 @@ function eqInit(){
 function eqCandidates(slot){
   const key=eqTryIdx.join('.')+'|'+slot;
   if(eqCandCache[key])return eqCandCache[key];
-  const base=eqScoreOf(eqTryIdx).overall,out=[];
+  const base=eqOverallOf(eqTryIdx),out=[];
   catalog[slot].forEach((item,i)=>{
     if(i===eqTryIdx[slot])return;
     if(!(state.found[itemKey(item)]>0))return;
     const idx=eqTryIdx.slice();idx[slot]=i;
-    const sc=eqScoreOf(idx).overall;
+    const sc=eqOverallOf(idx);
     out.push({i,item,score:sc,delta:sc-base});
   });
   out.sort((a,b)=>b.delta-a.delta||a.item.price-b.item.price);
@@ -79488,7 +79536,8 @@ function rcWarmHintJob(five){
   }
   if(rcWarmJob&&rcWarmJob.key===key&&key)return; /* 同じ5点は二重に回さない */
   const job={key,idx:valid?fiveIdx.slice():null,five,slot:0,i:0,out:[],slotBest:null,
-    best:null,base:null,slices:0,maxSliceMs:0,startedAt:performance.now(),
+    best:null,base:null,slices:0,maxSliceMs:0,sliceList:[],tablesDone:false,
+    startedAt:performance.now(),
     doneAt:null,aborted:false,hintUrl:null,cands:[],faceUrl:null};
   rcWarmJob=job;
   window.__crConsultWarmJob=job; /* 検証用: 分割回数・最大分割・完了時刻 */
@@ -79496,28 +79545,41 @@ function rcWarmHintJob(five){
     if(rcWarmJob!==job){job.aborted=true;return;}
     if(key&&eqBestCache&&eqBestCache.key===key){job.aborted=true;job.doneAt=performance.now();return;}
     const t0=performance.now();job.slices++;
+    const recordSlice=()=>{
+      const ms=+(performance.now()-t0).toFixed(1);
+      job.sliceList.push(ms);job.maxSliceMs=Math.max(job.maxSliceMs,ms);};
     try{
+      /* consult-split-chunk-v549: 初回採点の表構築 (正規化表+基礎表)
+         を最初の分割で同期完走せず、8ms目安で刻んでから顔の得点・
+         候補採点へ進む。表が既にあれば即通過。待ちは入れない:
+         相談へ先に入れば描画側の同期計算が正でこの job は捨てる。 */
+      if(!job.tablesDone){
+        job.tablesDone=(typeof s2baseStep!=='function')||s2baseStep(8);
+        if(!job.tablesDone){recordSlice();rcWarmYield(step);return;}
+      }
       if(job.base==null){
         job.base=rcScoreOf(five).overall;
         job.faceUrl=eqFaceFor(job.base);
         rcWarmStartImage(job.faceUrl,'high');
       }
-      if(job.idx&&performance.now()-t0<10){
+      if(job.idx&&performance.now()-t0<8){
         let n=0;
         while(job.slot<5){
           const slot=job.slot,cat=catalog[slot];
           while(job.i<cat.length){
             const i=job.i++,item=cat[i];
+            let scored=false;
             if(i!==job.idx[slot]&&state.found[itemKey(item)]>0){
               const idx=job.idx.slice();idx[slot]=i;
-              const sc=eqScoreOf(idx).overall;
+              const sc=eqOverallOf(idx);scored=true;
               const cand={i,item,score:sc,delta:sc-job.base};
               job.out.push(cand);
               const sb=job.slotBest;
               if(!sb||cand.delta>sb.delta||(cand.delta===sb.delta&&cand.item.price<sb.item.price))
                 job.slotBest=cand;
             }
-            if((++n&1)===0&&performance.now()-t0>=10)break;
+            /* 採点した品の直後は毎回、素通り走査は16品ごとに時刻を見る */
+            if((scored||(++n&15)===0)&&performance.now()-t0>=8)break;
           }
           if(job.i<cat.length)break;
           job.out.sort((a,b)=>b.delta-a.delta||a.item.price-b.item.price);
@@ -79525,11 +79587,11 @@ function rcWarmHintJob(five){
           const c=job.slotBest;
           if(c&&c.delta>0&&(!job.best||c.delta>job.best.delta))job.best={slot,...c};
           job.slotBest=null;job.slot++;job.i=0;
-          if(performance.now()-t0>=10)break;
+          if(performance.now()-t0>=8)break;
         }
       }
     }catch(e){job.aborted=true;}
-    job.maxSliceMs=Math.max(job.maxSliceMs,+(performance.now()-t0).toFixed(1));
+    recordSlice();
     if(job.aborted){job.doneAt=performance.now();return;}
     if(job.idx&&job.slot<5){rcWarmYield(step);return;}
     /* 完了: 描画側キャッシュへ同じ形で引き継ぐ (既にある分は上書き
