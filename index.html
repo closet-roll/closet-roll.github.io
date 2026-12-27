@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v538"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v539"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -75656,6 +75656,7 @@ function movePackScrap(df,fx){
   if(typeof gentle==='function'&&gentle()){hidePackScrap();return;}
   const now=(typeof performance!=='undefined'&&performance.now)?performance.now():0;
   let speed=0;
+  const scrapDtMs=scrapPrev&&now>scrapPrev.t?Math.min(100,now-scrapPrev.t):16.7; /* peel-feel-v539 */
   if(scrapPrev&&now>scrapPrev.t)speed=Math.min(2.5,Math.abs(df-scrapPrev.f)/((now-scrapPrev.t)/1000));
   scrapPrev={f:df,t:now};
   const dir=peel.dir>0?1:-1;
@@ -75671,7 +75672,9 @@ function movePackScrap(df,fx){
   // the harder the hand pulls. A uniform float would read as a
   // scrap in the air; the hinge reads as the band coming off.
   const targetTilt=5+df*12+speed*2.5;
-  scrapLift+=(targetTilt-scrapLift)*0.35; // scrapLift carries the smoothed tilt (degrees)
+  /* peel-feel-v539: 帯の傾き平滑も時間依存へ (0.35@16.7ms→tau38.8ms等価)。
+     movePackScrapはgentleで早期returnするためquiet全停止は維持。 */
+  scrapLift+=(targetTilt-scrapLift)*(1-Math.exp(-scrapDtMs/38.8)); // scrapLift carries the smoothed tilt (degrees)
   const list=packFrameList();
   const img=byId('packScrapImg');
   if(img&&list&&img.getAttribute('src')!==list[0])img.src=list[0]; // frame 00: the sealed band is the piece texture
@@ -75776,7 +75779,7 @@ function crPeelSeam(vf){
     seam.style.width=(Math.max(0,Math.min(1,vf))*100)+'%';
     if(dir>0){seam.style.left='0';seam.style.right='auto';seam.classList.remove('crPeelSeamRev');}
     else{seam.style.right='0';seam.style.left='auto';seam.classList.add('crPeelSeamRev');}
-    seam.style.opacity=seamOn?'0.9':'0';
+    seam.style.opacity=seamOn?String(peel.crSeamOp==null?0.9:peel.crSeamOp):'0'; /* peel-feel-v539: 速度反応 (applyPeelが設定、gentleは未設定で0.9固定) */
   }catch(e){}
 }
 
@@ -75794,22 +75797,41 @@ function applyPeel(f){
   // drawing lags). Completion snaps: completePeel's run-off is
   // already eased, a lag there would smear the landing.
   let df=f,vf=f;
-  if(peel.done||peel.busy){peel.shown=f;peel.shownFast=f;}
+  if(peel.done||peel.busy){peel.shown=f;peel.shownFast=f;peel.shownAt=performance.now();}
   else{
     const prev=(peel.shown==null?f:peel.shown);
-    /* pack-peel-feel 2026-12-21: 音・繊維の df は38%→60%へ。
-       絵72%との乖離が「剥いてる感」を薄めていたため寄せる。
-       gentle は現行38%のまま。わずかな遅れ (抵抗感) は残す。 */
-    const slowK=(typeof gentle==='function'&&gentle())?0.38:0.54; /* peel-resistance-v476: 抵抗少し増 0.60→0.54 (gentle 0.38不変) */
+    const gentleNow=(typeof gentle==='function'&&gentle());
+    /* peel-feel-v539: 追従を呼び出し回数依存から時間依存へ。
+       従来は1回のapplyPeelで残距離の54%(df)/76%(vf)を詰めるため、
+       同じ移動量・同じ時間でもpointermoveの回数 (端末の
+       リフレッシュレート・coalesced有無) で描画frontの遅れが
+       8〜10倍変わった (土台実測: 0.5front/480msで4回=遅れ0.032〜
+       0.039、40回=0.0039)。時定数は60fps時の従来係数と等価
+       (df: k0.54@16.7ms→tau21.5ms、vf: k0.76@16.7ms→tau11.7ms)
+       なので抵抗感・約7割係数・閾値は不変で、指先への追従だけが
+       端末によらず一定になる。gentle (quiet/reduced-motion) は
+       強化分を全停止し従来係数0.38のまま。 */
+    const nowMs=performance.now();
+    const dtMs=peel.shownAt==null?16.7:Math.max(0,Math.min(100,nowMs-peel.shownAt));
+    peel.shownAt=nowMs;
+    const slowK=gentleNow?0.38:1-Math.exp(-dtMs/21.5);
     peel.shown=prev+(f-prev)*slowK;df=peel.shown;
-    /* presentation-peel: 絵・光・影・帯だけ1描画で残距離の72% (vf)。
-       pack-peel-feel: vf は72%→82%へ (指への追従を前版並み以上に)。
-       gentle では38%に戻す (開始時からなら vf=df、途中切替でも巻き戻らない)。
-       vf は peel 内だけに持ち破棄で消える。追いつきは既存 lagging rAF 共用。 */
     const tf=Math.max(0,Math.min(1,f));
     const prevFast=(peel.shownFast==null?prev:peel.shownFast);
-    const fastK=(typeof gentle==='function'&&gentle())?0.38:0.76; /* peel-resistance-v476: 抵抗少し増 0.82→0.76 (gentle 0.38不変) */
+    const fastK=gentleNow?0.38:1-Math.exp(-dtMs/11.7);
     peel.shownFast=Math.max(0,Math.min(1,prevFast+(tf-prevFast)*fastK));vf=peel.shownFast;
+    /* peel-feel-v539: 触った所の薄い反応を指の速度で読める形へ。
+       描画frontの速度 (front/秒) で刃光0.85→1.0・継ぎ目光
+       0.9→1.0まで濃くし、止まれば従来の濃さへ戻る (薄めない)。
+       既存要素のopacityのみ・新規レイヤーなし。gentleは未設定の
+       まま従来固定値。 */
+    if(!gentleNow){
+      const instVel=dtMs>0?Math.abs(vf-prevFast)/(dtMs/1000):0;
+      peel.vfVel=(peel.vfVel||0)+(instVel-(peel.vfVel||0))*(1-Math.exp(-dtMs/60));
+      const boost=Math.min(1,peel.vfVel/1.2);
+      peel.crBladeOp=0.85+0.15*boost;
+      peel.crSeamOp=0.9+0.1*boost;
+    }
     if(Math.abs(f-df)>0.004&&!peel.lagging){const my=peel;my.lagging=true;requestAnimationFrame(()=>{my.lagging=false;if(peel===my&&!my.done&&!my.busy)applyPeel(my.front);});}
   }
   const fx=peel.dir>0?-3+df*106:103-df*106; // 音・繊維の位置 (pack-peel-feel: 60%追従、gentleは38%) - overshoots both edges so f=0 / f=1 are fully sealed / fully open
@@ -75834,7 +75856,7 @@ function applyPeel(f){
   if(els.blade){
     els.blade.style.left=vfx+'%'; // presentation-peel: 光は82%追従 (pack-peel-feel)
     els.blade.style.transform='translateX(-50%)'; // v143: the rebuilt blade is a soft knot of light (style.css) - it no longer tilts like a sliver
-    els.blade.style.opacity=String(vf>0.015&&vf<0.985?.85:0);
+    els.blade.style.opacity=String(vf>0.015&&vf<0.985?((typeof gentle==='function'&&gentle())||peel.crBladeOp==null?.85:peel.crBladeOp):0); /* peel-feel-v539: 速度反応 (gentleは途中切替でも0.85固定) */
   }
   crPeelSeam(vf); /* peel-seam-v457 */
   const sh=byId('packFrontShade');
@@ -75850,7 +75872,7 @@ function applyPeel(f){
   if(typeof peelCreakSet==='function')peelCreakSet(df); // presentation-peel: 音は df (60%、gentleは38%)。v165: the tear's texture loop follows the front (sound.js owns the voice and its watchdog)
   if(df>0.04&&df<0.95&&typeof performance!=='undefined'&&performance.now()-(peel.fiberAt||0)>((typeof gentle==='function'&&gentle())?120:70)){ /* pack-peel-feel: 繊維間隔120→70ms (gentleは120維持) */
     peel.fiberAt=performance.now();
-    spawnPeelFiber(fx);
+    spawnPeelFiber((typeof gentle==='function'&&gentle())?fx:vfx); /* peel-feel-v539: 繊維は見えている切れ目 (vf) から。音はdfのまま不変 */
   }
   peel.front=f;
   if(f>=0.06&&!peel.caught){
@@ -78546,6 +78568,12 @@ function initPeelGesture(){
          十分ななぞりでもなく、剥けずに離れた時だけ光を一度。
          pointercancel (システム都合) では出さない */
       if(e.type==='pointerup'&&tr.moved>=12&&peel.front<CR_PEEL_WEAK)crWeakTraceLight(tr); /* peel-resistance-v476: 同上 */
+      /* peel-feel-v539: 時間依存追従では離した時点で描画frontが
+         収束済みのことがあり、lagging rAFが回らず継ぎ目光・刃光が
+         なぞり中の濃さで残る。離し後に一度だけ描画を確定させ、
+         継ぎ目は従来どおり引き、刃光は静止の濃さへ戻す
+         (再び掴んでいれば何もしない)。 */
+      {const myEnd=peel;setTimeout(()=>{if(peel===myEnd&&!myEnd.done&&!myEnd.busy&&!myEnd.track)applyPeel(myEnd.front);},60);}
       peelGuideTouched(); // v289: 離した後も触らなければ案内が戻る
     }
   };
