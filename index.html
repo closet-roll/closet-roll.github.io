@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v544"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v545"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -79251,6 +79251,11 @@ function rcRenderSpread(){
    SSR v153 は不触。共有は既存 rcShare（X intent）の範囲に留める。 */
 const EQ_PICK_LIMIT=30;
 let eqBaseIdx=null,eqTryIdx=null,eqPickerSlot=-1,eqChangedSlot=-1;
+/* consult-cancel-tag-restore-v545: 試着で引いた部位を替えた時、外した
+   「引いた1点」札の控え。取消 (元に戻す/戻る) で元の服へ戻れば札も
+   復元し、確定したら控えは捨てる (引いた品でない服に札を付けない)。
+   選び直し中は現行どおり札なし・総額札も現行どおり。 */
+let eqDrawnStash=null;
 /* touch-motion 2026-12-20 (1): 相談スロットの選択枠スライド。
    枠要素は使い回し (再描画で作り直さない) ので、部位を高速に
    切り替えても CSS transition が見えている位置から最新部位へ
@@ -79281,7 +79286,7 @@ function eqScoreOf(idx){return scoreLook(eqItemsOf(idx));}
 function eqIsTrying(){return !!(eqBaseIdx&&eqTryIdx&&eqBaseIdx.some((v,i)=>v!==eqTryIdx[i]));}
 function eqInit(){
   eqBaseIdx=rcItems.map((it,s)=>catalog[s].indexOf(it));
-  eqTryIdx=eqBaseIdx.slice();eqPickerSlot=-1;eqChangedSlot=-1;
+  eqTryIdx=eqBaseIdx.slice();eqPickerSlot=-1;eqChangedSlot=-1;eqDrawnStash=null;
   eqCandCache={};eqBestCache=null;rcPending=null;
 }
 function eqCandidates(slot){
@@ -79618,13 +79623,15 @@ function eqClosePicker(){
   rcBeatResumeFromPicker(); /* consult-result (1): 止めた拍の続きから */
 }
 function eqPick(slot,idx){
-  if(typeof closetDrawnSlot!=='undefined'&&slot===closetDrawnSlot&&idx!==closetDrawnIdx){closetDrawnSlot=-1;closetDrawnIdx=null;} /* gacha-probability-single-show: 替えたら引いた1点の札は外す */
+  if(typeof closetDrawnSlot!=='undefined'&&slot===closetDrawnSlot&&idx!==closetDrawnIdx){eqDrawnStash={slot:closetDrawnSlot,idx:closetDrawnIdx};closetDrawnSlot=-1;closetDrawnIdx=null;} /* gacha-probability-single-show: 替えたら引いた1点の札は外す (v545: 取消で戻せるよう控える) */
+  else if(eqDrawnStash&&slot===eqDrawnStash.slot&&idx===eqDrawnStash.idx&&typeof closetDrawnSlot!=='undefined'){closetDrawnSlot=eqDrawnStash.slot;closetDrawnIdx=eqDrawnStash.idx;eqDrawnStash=null;} /* v545: 引いた品へ選び直したら札も戻す */
   const before=eqScoreOf(eqTryIdx).overall;
   eqTryIdx[slot]=idx;eqChangedSlot=slot;eqPickerSlot=-1;
   eqCandCache={};eqBestCache=null;eqSyncFromTry();
   eqRender(before);
 }
 function eqConfirm(){
+  eqDrawnStash=null; /* v545: 確定したら札の控えは捨てる */
   if(typeof closetSel!=='undefined')closetSel.splice(0,5,...eqTryIdx);
   eqBaseIdx=eqTryIdx.slice();eqChangedSlot=-1;
   eqCandCache={};eqBestCache=null;
@@ -79633,6 +79640,8 @@ function eqConfirm(){
 }
 function eqCancelTry(){
   eqTryIdx=eqBaseIdx.slice();eqChangedSlot=-1;eqPickerSlot=-1;
+  if(eqDrawnStash&&typeof closetDrawnSlot!=='undefined'&&eqBaseIdx[eqDrawnStash.slot]===eqDrawnStash.idx){closetDrawnSlot=eqDrawnStash.slot;closetDrawnIdx=eqDrawnStash.idx;} /* v545: 元の服へ戻ったら札も元の状態へ */
+  eqDrawnStash=null;
   eqCandCache={};eqBestCache=null;eqSyncFromTry();
   eqRender();
 }
