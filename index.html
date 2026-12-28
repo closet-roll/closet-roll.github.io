@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v560"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v561"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -79857,6 +79857,26 @@ function eqInit(){
   /* consult-initial-readiness-v547: 暖め時に求めたヒント候補
      キャッシュがこの5点のものなら描画で再利用し、二重計算しない。 */
   if(!(eqBestCache&&eqBestCache.key===eqCacheKey(eqBaseIdx))){eqCandCache={};eqBestCache=null;} /* consult-cache-ownership-v550 */
+  /* consult-initial-ready-cold-v561: 相談入口 (eqInit) で、1拍目に
+     出る7画像 (顔+5部位+ヒント) の要求開始を同一タスクの先頭へ
+     寄せる。土台実測 (WebKit, lat400) では quiet cold dwell0・
+     即タップ入口で先行計算jobが着地/描画の同期処理に割って
+     入れず未完のまま相談へ入り、ヒント写真の初要求が eqRender
+     後半 (deltaBox構築時) まで遅れて1拍目6/7・ヒント遅着が
+     残った。ここで eqBestExchange を先に求めてキャッシュへ入れ
+     (eqRender側は従来どおりキャッシュ再利用で二重計算なし)、
+     ヒント・顔・5部位を高優先度で要求開始してから描画へ進む。
+     計算総量・ヒント選定・採点・文言・3拍尺・タップ即次・
+     quiet一括は不変で、待ちは足さない。要求するのは相談初期
+     表示物そのものだけなので追加取得はなく、saveData/2gでも
+     先読みではなく描画内要求の前倒しとして同じに扱う (暖め・
+     先行計算をしない現行仕様は維持)。 */
+  try{
+    const best=eqBestExchange();
+    if(best&&best.item.img)rcWarmStartImage(best.item.img,'high');
+    if(typeof rcScore!=='undefined'&&rcScore)rcWarmStartImage(eqFaceFor(rcScore.overall),'high');
+    for(const it of rcItems)if(it&&it.img)rcWarmStartImage(it.img,'high');
+  }catch(e){}
   rcPending=null;
 }
 function eqCandidates(slot){
@@ -81523,6 +81543,26 @@ if(typeof revealFlourish==='function'){
 if(typeof runClosetJudge==='function'){
   const origJudge=runClosetJudge;
   runClosetJudge=function(judged){
+    /* consult-initial-ready-cold-v561: eqInit の前倒しだけでは
+       origJudge (finish/採点/講評生成) の同期処理の後になり、
+       ヒント要求開始がなお遅れた (土台実測 lat400: quiet cold
+       dwell0 ヒント要求開始 CTA+1.3〜1.8秒)。判定入口の冒頭で
+       eqInit と同じ初期化+ヒント計算+7画像要求開始を先に行う。
+       eqInit 側はキャッシュ命中で再計算せず、表示・採点・
+       ヒント選定・待ちは不変。追加取得なし (初期表示物のみ)。 */
+    try{
+      if(judged&&judged.length===5){
+        eqBaseIdx=judged.map((it,i)=>catalog[i].indexOf(it));
+        eqTryIdx=eqBaseIdx.slice();
+        if(eqBaseIdx.every(i=>i>=0)){
+          if(!(eqBestCache&&eqBestCache.key===eqCacheKey(eqBaseIdx))){eqCandCache={};eqBestCache=null;}
+          const best=eqBestExchange();
+          if(best&&best.item.img)rcWarmStartImage(best.item.img,'high');
+          rcWarmStartImage(eqFaceFor(rcScoreOf(judged).overall),'high');
+          for(const it of judged)if(it&&it.img)rcWarmStartImage(it.img,'high');
+        }
+      }
+    }catch(e){}
     const r=origJudge.apply(this,arguments);
     rcShowConsult(judged,true); /* scoring-three-beat: 新しい相談 */
     return r;
