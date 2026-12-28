@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v568"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v569"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -80004,8 +80004,24 @@ function rcOldResultSeal(on){
    終わったら現在の値へ戻す。告知・感情FX (ハート/揺れ) の発火は
    残りと一緒に最大で idle 上限分だけ遅れる。 */
 let rcJudgeRestPending=null;
-function rcJudgeRestFlush(){
+/* consult-deferred-back-history-v569: 離脱が確定したflush
+   (popstate/pagehide) では判定・保存だけを完了させ、履歴を
+   作らない。旧判定 (runClosetJudge) は末尾で navState を
+   closet/result にして pushNav() し、finish() が現在エントリを
+   replaceState するため、ブラウザ戻りのcaptureでそのまま
+   flushすると戻り先エントリが相談へ上書きされ、forwardも
+   切れる (保持競合で再現)。離脱flush中だけ pushNav を止め、
+   終わったら現在エントリ (state/URL) を戻り先のままへ戻し、
+   popstateでは navState もflush前へ戻して onPopState の
+   戻り先判定に委ねる。通常flush (自然idle・画面内遷移・確定・
+   共有等) は従来どおり履歴を1件作る。保存・相談回数は
+   旧判定を1回だけ実行する現行どおりで二重にならない。 */
+function rcJudgeRestFlush(leaving){
   const p=rcJudgeRestPending;if(!p)return;rcJudgeRestPending=null;
+  const leaveHist=leaving?(()=>{try{return{state:history.state,href:location.href,
+    nav:(typeof navState!=='undefined'&&navState)?{view:navState.view,sub:navState.sub}:null,
+    push:(typeof window!=='undefined')?window.pushNav:null};}catch(e){return null;}})():null;
+  if(leaveHist&&typeof leaveHist.push==='function'){try{window.pushNav=function(){};}catch(e){}}
   const live={
     closetSel:(typeof closetSel!=='undefined'&&closetSel)?closetSel.slice():null,
     current:(typeof current!=='undefined')?current:null,
@@ -80026,6 +80042,12 @@ function rcJudgeRestFlush(){
     if(live.resultMode!==p.resultMode){try{resultMode=live.resultMode;}catch(e){}}
     if(live.pendingRecord!==p.pendingRecord){try{pendingRecord=live.pendingRecord;}catch(e){}}
     if(live.consultFromGacha!==p.consultFromGacha){try{consultFromGacha=live.consultFromGacha;}catch(e){}}
+    if(leaveHist){
+      if(typeof leaveHist.push==='function'){try{window.pushNav=leaveHist.push;}catch(e){}}
+      try{if(JSON.stringify(history.state)!==JSON.stringify(leaveHist.state)||location.href!==leaveHist.href)
+        history.replaceState(leaveHist.state,'',leaveHist.href);}catch(e){}
+      if(leaving==='pop'&&leaveHist.nav){try{navState={view:leaveHist.nav.view,sub:leaveHist.nav.sub};}catch(e){}}
+    }
   }
   if(rcVisible()&&rcView==='consult'){
     for(const id of ['moreResult','gachaControls']){const el=byId(id);if(el)el.hidden=true;}
@@ -80034,8 +80056,21 @@ function rcJudgeRestFlush(){
   }
 }
 window.__rcJudgeRestPending=()=>!!rcJudgeRestPending; /* consult-dom-insertion-v566 検証用 */
-try{window.addEventListener('popstate',()=>rcJudgeRestFlush(),true);}catch(e){}
-try{window.addEventListener('pagehide',()=>rcJudgeRestFlush(),true);}catch(e){}
+try{window.addEventListener('popstate',e=>{
+  /* consult-deferred-back-history-v569: 封印中は戻り自体が
+     ガードで吸収され画面に留まるため通常flush。封印外では
+     離脱flushで履歴を作らず、戻り先が相談結果でなければ
+     相談オーバーレイも閉じて履歴・内部・表示を一致させる
+     (自然終了対照でも残っていた既存のオーバーレイ残留も
+     ここで閉じる。相談結果へのforwardでは閉じず、
+     onPopState の closetEnter が再表示する)。 */
+  if(typeof crPresentationSealedNow==='function'&&crPresentationSealedNow()){rcJudgeRestFlush();return;}
+  const st=e&&e.state;
+  const dest=(st&&st.cr)?{view:st.view,sub:st.sub||null}:{view:'gacha',sub:null};
+  rcJudgeRestFlush('pop');
+  if(rcVisible()&&!(dest.view==='closet'&&dest.sub==='result'))rcHide();
+},true);}catch(e){}
+try{window.addEventListener('pagehide',()=>rcJudgeRestFlush('pagehide'),true);}catch(e){}
 function rcHide(){rcJudgeRestFlush(); /* consult-dom-insertion-v566: 離脱前に残りを揃える */ rcTotalRollSettle();rcBeatCancel();rcShowToken++;if(rcRoot)rcRoot.hidden=true;document.body.classList.remove('rc-open','rcEquipOn');eqPickerSlot=-1;rcOldResultSeal(false);}
 function rcVisible(){return !!(rcRoot&&!rcRoot.hidden);}
 function rcShare(){
