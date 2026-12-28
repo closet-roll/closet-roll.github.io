@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v563"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v564"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -29410,7 +29410,23 @@ function resultExtras(items,s){
  // v58: the link-duel (対決) readout is gone with the feature - the
  // record line keeps only the personal-best / personal-lowest notes.
  byId('challengeStatus').textContent=record;pendingRecord='';if(typeof urTestSetPull!=='undefined')urTestSetPull=false; // v197: the urtest 5-pull flag is spent with the settle, recorded or not
- refreshRecords();
+ /* consult-entrance-lightness-v564: 相談入口 (isCloset) では記録・
+    ホーム・マイページのDOMは相談画面の下で見えない。refreshRecords
+    の同期構築 (実測80-340ms級、後続のlayout読みでstyle再計算も
+    払う) を初回描画後の次タスクへ送る。相談表示・採点・記録内容は
+    不変で、ホーム/マイページへ先に移れば各入室側が描き直す。
+    ガチャ結果 (isCloset=false) は従来どおり同期。 */
+ if(isCloset){if(!crRefreshRecordsPending){crRefreshRecordsPending=true;
+   crDeferEntranceWork(()=>{crRefreshRecordsPending=false;try{refreshRecords();}catch(e){}});}}
+ else refreshRecords();
+}
+let crRefreshRecordsPending=false;
+/* consult-entrance-lightness-v564: 入口で見えないDOMの後始末は
+   1拍目のタップ反応も邪魔しないよう idle へ送る (上限1.2秒。
+   idleが無い環境は350ms後。待ちを相談表示へ足すものではない)。 */
+function crDeferEntranceWork(fn){
+ if(typeof requestIdleCallback==='function')requestIdleCallback(()=>fn(),{timeout:1200});
+ else setTimeout(fn,350);
 }
 // Fire the emotion FX planned by resultExtras (see fxNow). Hearts reuse
 // game.js's existing particle field via celebrate(); the shake / red
@@ -32527,11 +32543,13 @@ let fitSettled=false;
 let fitFrozen=false;
 let fitResizePending=false;
 let fitLastOut=null;
+let crFitConsultDeferred=false; /* consult-entrance-lightness-v564 */
 // flip-shrink: a new result starts a new fit session - the settled
 // values of the previous result must never carry over to the next pull.
 function resetResultFitSession(){
  try{
   if(fitWaitTimer){clearTimeout(fitWaitTimer);fitWaitTimer=null;}
+  crFitConsultDeferred=false; /* consult-entrance-lightness-v564: 延期fitは新セッションへ持ち越さない */
   fitSettled=false;fitFrozen=false;fitResizePending=false;fitLastOut=null;
  }catch(e){}
 }
@@ -32614,7 +32632,23 @@ function fitResultToPage(refit){
   if(fitWaitTimer)return fitLastOut;
   // flip-shrink: quiet and reduced motion have no handover fade
   // to hide behind, so the fit lands at once and stays stable.
-  if(typeof gentle==='function'&&gentle())return fitApplySettled();
+  if(typeof gentle==='function'&&gentle()){
+   /* consult-entrance-lightness-v564: 相談入口の旧結果fitは相談
+      オーバーレイの下で見えず、実測で入口同期の最大級の塊
+      (quiet 548-590ms、rect読みの強制layout) だった。判定経路
+      (reviewSource='closet' のfinish内と、その直後のrunClosetJudge
+      末尾) だけ次タスクへ送り、相談の初回描画を先に通す。fitの
+      値・レベル・適用先は同じで、戻り/復帰経路は
+      resetResultFitSession で延期を破棄して従来どおり同期fitする。 */
+   const inCloset=r.parentElement&&r.parentElement.id==='closetResultSlot';
+   if(inCloset&&(crFitConsultDeferred||(typeof reviewSource!=='undefined'&&reviewSource==='closet'))){
+    if(!crFitConsultDeferred){crFitConsultDeferred=true;
+     crDeferEntranceWork(()=>{if(!crFitConsultDeferred)return;crFitConsultDeferred=false;
+       try{fitApplySettled();}catch(e){}});}
+    return fitLastOut||{context:'consult',overflowBefore:0,overflowAfter:0,rowH:null,level:0};
+   }
+   return fitApplySettled();
+  }
   // flip-shrink: wait for the fonts and the result images, then
   // fit once. The 300ms cap fires the fit anyway, so the wait
   // can never strand the result unfitted; until then the grid
@@ -79872,7 +79906,14 @@ function eqSlotSlidePlace(instant){
   }else{
     eqSlotSlideEl.style.opacity='0';
   }
-  if(still){void eqSlotSlideEl.offsetWidth;eqSlotSlideEl.style.transition='';}
+  if(still&&slotEl){void eqSlotSlideEl.offsetWidth;eqSlotSlideEl.style.transition='';}
+  else if(still){
+    /* consult-entrance-lightness-v564: 選択枠が隠れている入口では
+       transition確定のための強制layout読みをしない (実測で入口の
+       layout読みが蓄積したstyle再計算を一括で払っていた)。復帰は
+       次タスクへ送り、候補一覧を開く頃には従来どおり遷移する。 */
+    const el=eqSlotSlideEl;setTimeout(()=>{try{el.style.transition='';}catch(e){}},0);
+  }
 }
 let eqCandCache={},eqBestCache=null;
 /* consult-cache-ownership-v550: 候補は計算時点の所持 (state.found) で
@@ -80610,10 +80651,14 @@ function rcPaintSecondary(btn){
   }
 }
 function rcRenderAll(){
+  /* consult-entrance-lightness-v564: 相談表示中は結果spread・総額・
+     2択札は隠れた結果ビューのDOMで見えない。入口同期で作らず、
+     結果ビューを表示する rcShow('result') の rcRenderAll で作る
+     (表示内容・文言・札は不変)。相談側 eqRender は従来どおり。 */
+  if(rcView==='consult'){eqRender();return;}
   rcRenderSpread();rcRenderTotal();
   rcPaintPrimary(byId('rcPrimary')); /* gacha-tame-next A */
   rcPaintSecondary(byId('rcSecondary')); /* gacha-probability-single-show */
-  if(rcView==='consult')eqRender();
 }
 
 function rcShow(view,freshBeat){
