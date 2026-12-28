@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v571"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v572"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -34405,6 +34405,9 @@ function crOwnedInSlot(slot){
   state.found[itemKey(it)]>0).length;}catch(e){return 0;}
 }
 function crOpenSlotPicker(){
+ /* legacy-single-share-v572: 部位指定1回の入口は退役。旧単発共有等から
+    シート経由で新規単発へ入る経路も閉じる (シート本体は整理候補) */
+ return false;
  if(typeof document==='undefined')return false;
  if(!crSlotSingleOn())return false;
  let root=byId('crSlotPicker');
@@ -34732,6 +34735,7 @@ if(typeof document!=='undefined'&&document.addEventListener){
   const t=e&&e.target;
   if(!t||typeof t.closest!=='function')return;
   if(!t.closest('#pull'))return;
+  return; /* legacy-single-share-v572: repick比較モードでも#pullを部位選択へ寄せない。再抽選は通常5連 (game.js #pull) */
   if(!crSlotRepickOn()||!crSlotSingleOn())return;
   if(typeof singleCodeOf!=='function'||!singleCodeOf(current))return;
   e.preventDefault();e.stopPropagation();
@@ -79373,7 +79377,7 @@ function restore(viaHash) {
 }
 initExtras();
 if(typeof initStorageNotice==='function')initStorageNotice();
-byId('pull').onclick=()=>{if(singleCodeOf(current)){const keep=(lastSlotSingle>=0&&(typeof crSlotSingleOn!=='function'||crSlotSingleOn()))?lastSlotSingle:undefined;if(keep!==undefined&&openSinglePack(keep)===false)openSinglePack();else if(keep===undefined)openSinglePack();}else openPack();}; // v191: もう一度引く repeats the shape on screen - entrance-final: 部位指定の単発は同部位を狙い直す (候補が消えたら通常単発へ逃げる)
+byId('pull').onclick=()=>{openPack();}; /* legacy-single-share-v572: 旧単発共有の閲覧互換は残すが再抽選は通常5連へ。単発結果からの「もう一回引く」(結果2択/相談/めくり完了札は全て#pull経由) で新規単発を完走させない。openSinglePack自体はurtest検品口として残置 */
 // v133 (user, real device 2026-12-01): the mode switch gets
 // hands. The pouch tap NO LONGER draws (the v85 wiring is
 // retired): a tap aimed at a swipe, or a stray touch on the
@@ -81003,10 +81007,9 @@ function rcPaintSecondary(btn){
   const items=(typeof selected==='function')?selected():null;
   const single=!!((items&&items.length===1&&typeof singleCodeOf==='function'&&singleCodeOf(current))||(rcSingleResultSlot>=0&&document.querySelectorAll('#grid .card').length===1));
   if(single){
-    let sub;
-    if(typeof crSlotRepickOn==='function'&&crSlotRepickOn()&&(typeof crSlotSingleOn!=='function'||crSlotSingleOn()))sub='部位を選んで1回';
-    else if(typeof lastSlotSingle!=='undefined'&&lastSlotSingle>=0&&(typeof crSlotSingleOn!=='function'||crSlotSingleOn()))sub=labels[lastSlotSingle]+'をもう1回';
-    else sub='おまかせで1回';
+    /* legacy-single-share-v572: 旧単発結果の再抽選は通常5連へ送るため
+       副行も5連に合わせる (単発の文言は出さない) */
+    const sub='全身コーデ・5点';
     btn.innerHTML='<span class="crPrimaryMain">もう一回引く</span><span class="crPrimarySub">'+sub+'</span>';
     btn.setAttribute('aria-label','もう一回引く '+sub);
     btn.classList.add('crPrimaryTwoLine');
