@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v583"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v584"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -31116,7 +31116,12 @@ function bookCompletionLabel(){
    v583: 既読 (state.bookStampSeen) は押印開始前には立てない。
    animationstart の実イベントを受け、判子が画面内で opacity
    0.5 以上へ上がった拍を rAF で確認してから既読を立てて保存
-   する。開始前・不可視のままのタップでは飛ばしも消費もせず、
+   する。v584: その可視確認は判子自身だけでなく祖先を含む実効
+   opacity・判子画像の読込完了 (naturalWidth>0)・画面内と
+   クリッピング・中心の被覆まで見る (crBookStampVisible)。
+   確証がなければ既読を立てず、不可視の間に描き直し回数も
+   消費しない。見えるようになってから拍を描き直して確定する。
+   開始前・不可視のままのタップでは飛ばしも消費もせず、
    離室・再読込・pagehide では既読未確定のまま持ち越し、次回
    入室で改めて押す。開始は二重rAFで棚描画後まで待たず、帯が
    描かれる骨組み段階の paintBookCounts で即始める (常設判子は
@@ -31128,6 +31133,10 @@ function bookCompletionLabel(){
    同じ拍の続きから描く。 */
 let crBookStampPress=null; /* {start,until,grade,doneSlots,allDone,
    animStarted,committed,skip} 押印の開始〜終了まで */
+let crBookStampImgRetry=0; /* v584: 判子画像が一度読めなかったら
+   次の描画からキャッシュ回避付きURLで読み直す (失敗の負キャッシュ
+   で再入室しても naturalWidth 0 のままになる形を避ける)。
+   読めた後はそのURLを使い続ける。 */
 function crBookStampPressCleanup(press){
  if(crBookStampPress!==press)return;
  crBookStampPress=null;
@@ -31163,29 +31172,86 @@ function crBookStampPressCommit(press){
   }
  },Math.max(0,press.until+100-performance.now()));
 }
+function crBookStampVisible(img){
+ /* v584 可視ゲート: 「見えた」確証がある時だけ true。
+    判子画像が描けること、判子自身と祖先の実効 opacity が
+    0.5 以上あること、画面内へ十分な面積で出ていること
+    (overflow クリッピングで欠けた分を差し引く)、中心が
+    他要素に覆われていないことを全部満たす場合に限る。
+    clip-path 等で実質の見え方が確かめられない形も false。 */
+ try{
+  if(!img||!img.complete||!(img.naturalWidth>0)||!(img.naturalHeight>0))
+   return false;
+  const r=img.getBoundingClientRect();
+  if(!(r.width>=10)||!(r.height>=10))return false;
+  try{if(typeof img.checkVisibility==='function'
+   &&!img.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))
+   return false;}catch(e){/* 未対応環境では下の実測で判定する */}
+  let eff=1,clipL=Math.max(r.left,0),clipT=Math.max(r.top,0),
+   clipR=Math.min(r.right,innerWidth),clipB=Math.min(r.bottom,innerHeight);
+  for(let n=img;n;n=n.parentElement){
+   const cs=getComputedStyle(n);
+   if(cs.display==='none'||cs.contentVisibility==='hidden')return false;
+   if(n===img&&(cs.visibility==='hidden'||cs.visibility==='collapse'))
+    return false;
+   if(cs.clipPath&&cs.clipPath!=='none')return false;
+   const op=Number(cs.opacity);if(!(op>=0))return false;eff*=op;
+   const fm=/opacity\(([\d.]+)(%)?\)/.exec(cs.filter||'');
+   if(fm)eff*=Number(fm[1])/(fm[2]?100:1);
+   if(eff<0.5)return false;
+   if(n!==img){
+    const ar=n.getBoundingClientRect();
+    if(/hidden|clip|scroll|auto/.test(cs.overflowX)){
+     clipL=Math.max(clipL,ar.left);clipR=Math.min(clipR,ar.right);}
+    if(/hidden|clip|scroll|auto/.test(cs.overflowY)){
+     clipT=Math.max(clipT,ar.top);clipB=Math.min(clipB,ar.bottom);}
+   }
+   if(n===document.documentElement)break;
+  }
+  const cx=r.left+r.width/2,cy=r.top+r.height/2;
+  if(cx<clipL||cx>clipR||cy<clipT||cy>clipB)return false;
+  const visArea=Math.max(0,clipR-clipL)*Math.max(0,clipB-clipT);
+  if(visArea<r.width*r.height*0.5)return false;
+  /* 中心の被覆: 判子は pointer-events:none が常態なので、
+     同期処理の中で一瞬だけ当たり判定へ戻して最前面か確かめ、
+     すぐ戻す (この間にタップは処理されない)。シート等に
+     覆われている間は見えたことにしない。 */
+  const prevPE=img.style.pointerEvents;
+  img.style.pointerEvents='auto';
+  const hit=document.elementFromPoint(cx,cy);
+  img.style.pointerEvents=prevPE;
+  return hit===img;
+ }catch(e){return false;}
+}
 function crBookStampPressWatch(press){
  const tick=()=>{
   if(crBookStampPress!==press||press.committed)return;
   const inCatalog=typeof navState!=='undefined'&&navState.view==='catalog';
   if(!inCatalog){crBookStampPressCleanup(press);return;}
-  const img=document.querySelector('#bookCounts .bookProgDoneBand.isPressing');
+  /* 押印が終わった後の常設判子も見る: 不可視のまま拍が過ぎ、
+     後から見えるようになった場合はここで拾って描き直す。 */
+  const img=document.querySelector('#bookCounts .bookProgDoneBand');
   const now=performance.now();
+  /* 不可視が長引く間は確認間隔を落とす (解除の検出は最大
+     約200ms遅れるだけで、解除後は拍を描き直して確定する)。 */
+  if(now-press.start>2000&&now-(press.lastGate||0)<200){
+   requestAnimationFrame(tick);return;}
+  press.lastGate=now;
   if(img&&press.animStarted
-   &&(typeof document==='undefined'||document.visibilityState!=='hidden')){
-   const r=img.getBoundingClientRect();
-   const onScreen=r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
-   const op=Number(getComputedStyle(img).opacity);
+   &&(typeof document==='undefined'||document.visibilityState!=='hidden')
+   &&crBookStampVisible(img)){
    const elapsed=now-press.start;
-   if(onScreen&&op>=0.5&&(elapsed<=700||press.restarts>=2)){
-    crBookStampPressCommit(press);return;}
-   /* 負荷でフレームが止まり、降下の拍を一度も描けずに着地後
-      へ飛んだ分は、見える状態で着地前の拍から描き直す
-      (既読はまだ立てていない。描き直しは2回まで)。 */
-   if(onScreen&&press.restarts<2
-    &&((op>=0.5&&elapsed>700)||elapsed>1400)){
+   const pressing=img.classList.contains('isPressing');
+   if(pressing&&elapsed<=700){crBookStampPressCommit(press);return;}
+   /* 負荷でフレームが止まり降下の拍を描けずに着地後へ飛んだ
+      分と、不可視のまま拍が過ぎて後から見えるようになった分は、
+      見える状態で着地前の拍から描き直す (既読はまだ立てて
+      いない。描き直しは2回までで、不可視の間は消費しない)。
+      描き直しを使い切った後は、見えている常設判子で確定する。 */
+   if(press.restarts<2){
     press.restarts++;press.start=now;press.until=now+950;
     press.animStarted=false;paintBookCounts();
-   }
+   }else{crBookStampPressCommit(press);return;}
   }
   requestAnimationFrame(tick);
  };
@@ -31272,7 +31338,9 @@ function paintBookCounts(){
    wrap.setAttribute('aria-hidden','true');
    const img=document.createElement('img');
    img.className='bookProgDoneBand'+(allDone?' isAll':'');
-   img.src='assets/catalog-completion-stamp.png';
+   img.addEventListener('error',()=>{crBookStampImgRetry=Date.now();});
+   img.src='assets/catalog-completion-stamp.png'
+    +(crBookStampImgRetry?'?crStampRetry='+crBookStampImgRetry:'');
    img.alt='';img.setAttribute('aria-hidden','true');img.draggable=false;
    const seen=state.bookStampSeen||{};
    const pending=allDone?!seen.all:doneSlots.some(si=>!seen[si]);
