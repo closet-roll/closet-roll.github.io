@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CLOSET ROLL 演出比較試作（PixiJS / 現行Canvas）</title>
+<style>
+ html,body{margin:0;height:100%;background:#241a12;font-family:"Hiragino Mincho ProN",serif;color:#3a2a18;overflow:hidden}
+ #stage{position:fixed;inset:0}
+ #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+ .bar{position:fixed;left:0;right:0;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;z-index:5}
+ #top{top:env(safe-area-inset-top)}
+ #bottom{bottom:calc(6px + env(safe-area-inset-bottom));flex-direction:column;align-items:center}
+ button,a.buy{font:inherit;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #a8842c;background:#f7ecd2;color:#5b1f1f;text-decoration:none;cursor:pointer}
+ button[aria-pressed="true"]{background:#7a1f24;color:#f7ecd2}
+ #status{background:rgba(247,236,210,.92);border:1px solid #a8842c;border-radius:10px;padding:6px 14px;font-size:15px}
+ #fallback{position:fixed;inset:0;display:none;place-items:center;background:#f4ead2;z-index:4;text-align:center}
+ #fallback img{width:min(62vw,260px);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+</style></head><body>
+<div id="stage" aria-label="ガチャ開封演出試作"></div>
+<div id="fallback"><div><img src="assets/card-back.webp" alt="カード裏面（静的表示）">
+<p id="fallbackText">演出を表示できないため、静的表示に切り替えました。</p></div></div>
+<div class="bar" id="top" role="group" aria-label="試作切替">
+ <button data-r="N">N</button><button data-r="SR">SR</button><button data-r="SSR">SSR</button><button data-r="UR">UR</button>
+ <button id="modeBtn"></button><button id="quietBtn" aria-pressed="false">quiet</button><button id="replay">もう一度</button>
+</div>
+<div class="bar" id="bottom">
+ <div id="status" aria-live="polite">パックを横になぞって開けてください</div>
+ <a class="buy" href="https://example.com/item" target="_blank" rel="noopener sponsored">購入先を見る（ダミーリンク・DOM）</a>
+</div>
+<script type="module">
+const Q=new URLSearchParams(location.search);
+const RAR={N:{n:40,col:0xc9c2b4,glow:.15,shake:0,stop:0,bg:'assets/bg_reveal_n.webp',label:'N ― 静かに着地'},
+ SR:{n:260,col:0x9fc7e8,glow:.55,shake:1.5,stop:40,bg:'assets/bg_reveal_sr.webp',label:'SR ― 光が集まる'},
+ SSR:{n:600,col:0xffd977,glow:1,shake:3,stop:70,bg:'assets/bg_reveal_ssr.webp',label:'SSR ― 画面を占有する山場'},
+ UR:{n:700,col:0xffb3d9,glow:1.15,shake:3.5,stop:80,bg:'assets/bg_reveal_ssr.webp',label:'UR ― 最上格'}};
+let rarity=(Q.get('rarity')||'SSR').toUpperCase(); if(!RAR[rarity])rarity='SSR';
+let mode=Q.get('mode')==='canvas'?'canvas':'pixi';
+let quiet=Q.get('quiet')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DPR=Math.min(+(Q.get('dpr')||2),3);
+const statusEl=document.getElementById('status');
+const stats={mode,rarity,frames:[],initMs:0,renderer:'',particles:0,phase:'idle',errors:[]};
+window.__proto=stats;
+document.querySelectorAll('[data-r]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.r===rarity);
+ b.onclick=()=>{const u=new URL(location);u.searchParams.set('rarity',b.dataset.r);u.searchParams.set('auto','1');location=u;};});
+const modeBtn=document.getElementById('modeBtn');modeBtn.textContent=mode==='pixi'?'現行Canvasで見る':'PixiJSで見る';
+modeBtn.onclick=()=>{const u=new URL(location);u.searchParams.set('mode',mode==='pixi'?'canvas':'pixi');u.searchParams.set('auto','1');location=u;};
+const qBtn=document.getElementById('quietBtn');qBtn.setAttribute('aria-pressed',quiet);
+qBtn.onclick=()=>{const u=new URL(location);u.searchParams.set('quiet',quiet?'0':'1');u.searchParams.set('auto','1');location=u;};
+document.getElementById('replay').onclick=()=>start();
+function fallback(msg){stats.phase='fallback';document.getElementById('fallback').style.display='grid';
+ document.getElementById('fallbackText').textContent=msg+' 結果: '+RAR[rarity].label;statusEl.textContent=RAR[rarity].label;}
+// ---- shared timeline state ----
+const S={t0:0,peel:0,phase:'idle',landAt:0};
+let lastT=performance.now();
+function tickFrames(now){const d=now-lastT;lastT=now;if(d<=0)return;if(S.phase!=='idle'&&d<250)stats.frames.push(+d.toFixed(2));}
+// 1€ filter (A4: 指追従のブレ除去)
+function OneEuro(minCut=1.2,beta=.02){let x=null,dx=0,t=null;return(v,now)=>{if(x===null){x=v;t=now;return v;}
+ const dt=Math.max(1,now-t)/1000;t=now;const a=1/(1+1/(2*Math.PI*minCut*dt));const dv=(v-x)/dt;
+ dx=dx+a*(dv-dx);const cut=minCut+beta*Math.abs(dx);const a2=1/(1+1/(2*Math.PI*cut*dt));x=x+a2*(v-x);return x;};}
+const peelFilter=OneEuro();
+function setPeel(v,now){S.peel=v>=.99?1:Math.max(0,Math.min(1,peelFilter(v,now)));
+ if(S.phase==='idle'&&S.peel>.02){S.phase='peel';stats.phase='peel';statusEl.textContent='剥いています…';}
+ if(S.phase==='peel'&&S.peel>=.98)beginAnticipation();}
+function beginAnticipation(){if(S.phase==='anticipate'||S.phase==='land')return;
+ S.phase='anticipate';stats.phase='anticipate';S.t0=performance.now();
+ statusEl.textContent=quiet?RAR[rarity].label:'…';}
+function phaseAt(now){ // returns {glow,cardK,peel,shake,landed}
+ const R=RAR[rarity];if(quiet)return{glow:0,cardK:S.phase==='idle'||S.phase==='peel'?0:1,peel:S.peel,shake:0,landed:S.phase==='anticipate'||S.phase==='land'};
+ if(S.phase==='idle'||S.phase==='peel')return{glow:R.glow*S.peel*.35,cardK:0,peel:S.peel,shake:0,landed:false};
+ const t=now-S.t0; // 溜め560ms → hit-stop → 着地
+ if(t<560)return{glow:R.glow*(.35+.65*t/560),cardK:0,peel:1,shake:0,landed:false,dark:t/560};
+ const t2=t-560;if(t2<R.stop)return{glow:R.glow,cardK:0,peel:1,shake:0,landed:false,flash:1};
+ const k=Math.min(1,(t2-R.stop)/420),e=1-Math.pow(1-k,3);
+ if(S.phase!=='land'){S.phase='land';stats.phase='land';S.landAt=now;statusEl.textContent=R.label;spawnParticles();}
+ return{glow:R.glow*(1-.45*k),cardK:e,peel:1,shake:R.shake*Math.max(0,1-k*2.2),landed:true,flash:Math.max(0,1-k*3)};
+}
+let spawnParticles=()=>{};
+function start(){S.phase='idle';S.peel=0;stats.phase='idle';stats.frames.length=0;resetScene();
+ statusEl.textContent='パックを横になぞって開けてください';
+ if(Q.get('auto')!=='0'||window.__auto)autoPeel();}
+let resetScene=()=>{};
+function autoPeel(){const t0=performance.now();(function step(now){tickFrames(now);
+ const k=Math.min(1,(now-t0)/900);setPeel(k*k*(3-2*k),now);
+ if(S.phase!=='anticipate'&&S.phase!=='land'&&now-t0<4000)requestAnimationFrame(step);})(t0);}
+// pointer: なぞり (DOM側で受け、描画層へ進捗だけ渡す=本番導入形)
+let dragX=null;const stage=document.getElementById('stage');
+stage.addEventListener('pointerdown',e=>{dragX=e.clientX;});
+stage.addEventListener('pointermove',e=>{if(dragX===null)return;
+ setPeel(Math.abs(e.clientX-dragX)/(innerWidth*.55),performance.now());});
+addEventListener('pointerup',()=>{dragX=null;});
+// ---- pack / card textures (既存素材＋生成りの紙。カード内は作り直さない) ----
+let packImg=null;function packCanvas(){const c=document.createElement('canvas');c.width=520;c.height=728;const x=c.getContext('2d');if(packImg){const sc=Math.max(520/packImg.width,728/packImg.height);x.drawImage(packImg,(520-packImg.width*sc)/2,(728-packImg.height*sc)/2,packImg.width*sc,packImg.height*sc);return c;}
+ x.fillStyle='#f4ead2';x.fillRect(0,0,520,728);
+ for(let i=0;i<2600;i++){x.fillStyle=`rgba(160,130,80,${Math.random()*.08})`;
+  x.fillRect(Math.random()*520,Math.random()*728,2,2);}
+ x.strokeStyle='#a8842c';x.lineWidth=3;x.setLineDash([10,7]);x.strokeRect(22,22,476,684);x.setLineDash([]);
+ x.fillStyle='#7a1f24';x.fillRect(0,300,520,128);
+ x.fillStyle='#f7ecd2';x.textAlign='center';x.font='700 44px serif';x.fillText('CLOSET ROLL',260,362);
+ x.font='24px serif';x.fillText('封 蝋 パ ッ ク',260,404);
+ x.beginPath();x.arc(260,205,64,0,7);x.fillStyle='#8e232a';x.fill();
+ x.beginPath();x.arc(260,205,50,0,7);x.strokeStyle='#d9b45b';x.lineWidth=3;x.stroke();
+ x.fillStyle='#f7ecd2';x.font='700 40px serif';x.fillText('封',260,220);
+ x.fillStyle='#5b4632';x.font='22px serif';x.fillText('横になぞって剥く',260,640);return c;}
+function dotCanvas(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
+ const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');
+ g.addColorStop(.4,'rgba(255,240,200,.75)');g.addColorStop(1,'rgba(255,240,200,0)');
+ x.fillStyle=g;x.fillRect(0,0,64,64);return c;}
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});
+// ================= PixiJS mode =================
+async function runPixi(){
+ const t0=performance.now();
+ const PIXI=await import('./pixi.min.mjs');
+ if(Q.get('fail')==='1')throw new Error('forced webgl failure');
+ const app=new PIXI.Application();
+ await app.init({resizeTo:window,preference:'webgl',antialias:true,resolution:DPR,autoDensity:true,background:0x241a12});
+ stats.renderer='webgl';stats.initMs=Math.round(performance.now()-t0);
+ stage.appendChild(app.canvas);
+ app.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback('描画コンテキストを失いました。');});
+ const W=()=>app.screen.width,H=()=>app.screen.height;
+ const bgTex=await PIXI.Assets.load(RAR[rarity].bg);
+ const cardTex=await PIXI.Assets.load('assets/card-back.webp');
+ const bg=new PIXI.Sprite(bgTex);app.stage.addChild(bg);
+ // A1: 自前シェーダー（金/虹の流れる光＋光柱）。Shadertoy等のコード流用なし
+ const glowFilter=new PIXI.Filter({glProgram:new PIXI.GlProgram({
+   vertex:`in vec2 aPosition;out vec2 vTextureCoord;uniform vec4 uInputSize;uniform vec4 uOutputFrame;uniform vec4 uOutputTexture;
+    vec4 filterVertexPosition(void){vec2 p=aPosition*uOutputFrame.zw+uOutputFrame.xy;
+     p.x=p.x*(2.0/uOutputTexture.x)-1.0;p.y=p.y*(2.0*uOutputTexture.z/uOutputTexture.y)-uOutputTexture.z;return vec4(p,0.0,1.0);}
+    vec2 filterTextureCoord(void){return aPosition*(uOutputFrame.zw*uInputSize.zw);}
+    void main(void){gl_Position=filterVertexPosition();vTextureCoord=filterTextureCoord();}`,
+   fragment:`in vec2 vTextureCoord;out vec4 finalColor;uniform sampler2D uTexture;
+    uniform float uGlow;uniform float uTime;uniform float uFlash;
+    void main(void){vec4 c=texture(uTexture,vTextureCoord);vec2 p=vTextureCoord-vec2(0.5,0.46);
+     float pillar=exp(-abs(p.x)*9.0)*smoothstep(0.62,-0.1,p.y);
+     float halo=exp(-dot(p,p)*5.5);
+     float flow=0.5+0.5*sin((vTextureCoord.y*14.0-uTime*2.2)+sin(vTextureCoord.x*9.0)*1.4);
+     vec3 gold=vec3(1.0,0.82,0.42);vec3 rose=vec3(1.0,0.62,0.72);
+     vec3 add=(gold*pillar*0.85+mix(gold,rose,flow)*halo*0.55)*uGlow;
+     add+=vec3(1.0,0.96,0.86)*uFlash*0.55;
+     finalColor=vec4(c.rgb+add,c.a);}`}),
+  resources:{glowUniforms:{uGlow:{value:0,type:'f32'},uTime:{value:0,type:'f32'},uFlash:{value:0,type:'f32'}}}});
+ bg.filters=[glowFilter];
+ const root=new PIXI.Container();app.stage.addChild(root);
+ const pack=new PIXI.Sprite(PIXI.Texture.from(packCanvas()));pack.anchor.set(.5);root.addChild(pack);
+ const flap=new PIXI.Graphics();root.addChild(flap); // 剥きの折れ目（垂直二等分線近似の三角フラップ）
+ const card=new PIXI.Sprite(cardTex);card.anchor.set(.5);card.visible=false;root.addChild(card);
+ const pc=new PIXI.ParticleContainer({dynamicProperties:{position:true,scale:true,color:true}});
+ root.addChild(pc);const dotTex=PIXI.Texture.from(dotCanvas());let parts=[];
+ spawnParticles=()=>{if(quiet)return;const R=RAR[rarity];stats.particles=R.n;
+  for(let i=0;i<R.n;i++){const a0=Math.random()*6.283,r0=Math.random()*90;const p=new PIXI.Particle({texture:dotTex,x:W()/2+Math.cos(a0)*r0,y:H()*.46+Math.sin(a0)*r0*1.3,
+    scaleX:.07+Math.random()*.22,scaleY:.07+Math.random()*.22,tint:R.col,alpha:1});
+   const a=Math.random()*6.283,r=1+Math.random()*4.6;p.vx=Math.cos(a)*r;p.vy=Math.sin(a)*r-1.2;p.life=0;p.max=70+Math.random()*80;
+   pc.addParticle(p);parts.push(p);}};
+ resetScene=()=>{parts=[];pc.removeParticles();card.visible=false;pack.visible=true;};
+ function layout(){const s=Math.max(W()/800,H()/1200);bg.scale.set(s);bg.position.set((W()-800*s)/2,(H()-1200*s)/2);
+  const pw=Math.min(W()*.66,300),ph=pw*728/520;pack.width=pw;pack.height=ph;pack.position.set(W()/2,H()*.48);
+  card.width=pw*.92;card.height=card.width*1.5;card.position.set(W()/2,H()*.46);}
+ layout();app.renderer.on('resize',layout);
+ app.ticker.add(()=>{const now=performance.now();tickFrames(now);const ph=phaseAt(now);
+  const u=glowFilter.resources.glowUniforms.uniforms;u.uGlow=quiet?0:ph.glow;u.uTime=now/1000;u.uFlash=ph.flash||0;
+  root.position.set((Math.random()-.5)*2*ph.shake,(Math.random()-.5)*2*ph.shake);
+  pack.visible=!ph.landed;pack.alpha=1-ph.peel*.25;
+  pack.rotation=Math.sin(now/900)*.006*(quiet?0:1);
+  flap.clear();if(ph.peel>0&&!ph.landed){const pw=pack.width,phh=pack.height,x0=W()/2-pw/2,y0=H()*.48-phh/2;
+   const fx=x0+pw*ph.peel;flap.poly([x0,y0,fx,y0,fx-pw*.16,y0+phh*.30]).fill({color:0xe8d9b8,alpha:.95});
+   flap.moveTo(fx,y0).lineTo(fx-pw*.16,y0+phh*.30).stroke({color:0xa8842c,width:2});}
+  card.visible=ph.landed||ph.cardK>0;
+  if(card.visible){const k=ph.cardK;card.scale.set((card.width/cardTex.width)*(0.72+0.28*k)*(1+Math.sin(k*Math.PI)*.06),
+    (card.height/cardTex.height)*(0.72+0.28*k)*(1-Math.sin(k*Math.PI)*.045)); // squash&stretch
+   card.alpha=Math.min(1,k*2);}
+  for(const p of parts){p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=.055;p.vx*=.985;
+   p.alpha=Math.max(0,1-p.life/p.max);}
+  parts=parts.filter(p=>p.life<p.max);});
+ stats.ready=true;start();
+}
+// ================= 現行方式 (Canvas2D) mode =================
+async function runCanvas(){
+ const t0=performance.now();stats.renderer='canvas2d';
+ const cv=document.createElement('canvas');stage.appendChild(cv);const x=cv.getContext('2d');
+ const bg=await loadImg(RAR[rarity].bg),cardImg=await loadImg('assets/card-back.webp');
+ const packC=packCanvas(),dotC=dotCanvas();let parts=[];
+ stats.initMs=Math.round(performance.now()-t0);
+ spawnParticles=()=>{if(quiet)return;const R=RAR[rarity];stats.particles=R.n;
+  for(let i=0;i<R.n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*180,y:innerHeight*.46+(Math.random()-.5)*240,vx:(Math.random()-.5)*7,
+   vy:0,life:0,max:70+Math.random()*80,s:4+Math.random()*10,a:Math.random()*6.283,r:1+Math.random()*4.6});};
+ resetScene=()=>{parts=[];};
+ function frame(now){tickFrames(now);const W=innerWidth,H=innerHeight;
+  if(cv.width!==W*DPR){cv.width=W*DPR;cv.height=H*DPR;}
+  x.setTransform(DPR,0,0,DPR,0,0);const ph=phaseAt(now);
+  x.save();x.translate((Math.random()-.5)*2*ph.shake,(Math.random()-.5)*2*ph.shake);
+  const s=Math.max(W/800,H/1200);x.drawImage(bg,(W-800*s)/2,(H-1200*s)/2,800*s,1200*s);
+  if(!quiet&&ph.glow>0){const g=x.createRadialGradient(W/2,H*.46,0,W/2,H*.46,H*.55);
+   g.addColorStop(0,`rgba(255,214,120,${.55*ph.glow})`);g.addColorStop(1,'rgba(255,214,120,0)');
+   x.fillStyle=g;x.fillRect(0,0,W,H);}
+  const pw=Math.min(W*.66,300),phh=pw*728/520;
+  if(!ph.landed){x.globalAlpha=1-ph.peel*.25;x.drawImage(packC,W/2-pw/2,H*.48-phh/2,pw,phh);x.globalAlpha=1;
+   if(ph.peel>0){const fx=W/2-pw/2+pw*ph.peel;x.fillStyle='rgba(232,217,184,.95)';x.beginPath();
+    x.moveTo(W/2-pw/2,H*.48-phh/2);x.lineTo(fx,H*.48-phh/2);x.lineTo(fx-pw*.16,H*.48-phh/2+phh*.30);x.fill();}}
+  else{const k=ph.cardK,cw=pw*.92*(0.72+0.28*k),ch=cw*1.5;
+   x.globalAlpha=Math.min(1,k*2);x.drawImage(cardImg,W/2-cw/2,H*.46-ch/2,cw,ch);x.globalAlpha=1;}
+  if(ph.flash){x.fillStyle=`rgba(255,246,220,${.5*ph.flash})`;x.fillRect(0,0,W,H);}
+  for(const p of parts){if(p.vx===0&&p.a!==undefined){p.vx=Math.cos(p.a)*p.r;p.vy=Math.sin(p.a)*p.r-1.2;}p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=.055;p.vx*=.985;
+   x.globalAlpha=Math.max(0,1-p.life/p.max);x.drawImage(dotC,p.x-p.s/2,p.y-p.s/2,p.s,p.s);}
+  x.globalAlpha=1;parts=parts.filter(p=>p.life<p.max);x.restore();
+  requestAnimationFrame(frame);}
+ stats.ready=true;start();requestAnimationFrame(frame);
+}
+try{packImg=await loadImg('assets/pack.webp').catch(()=>null);await(mode==='pixi'?runPixi():runCanvas());}
+catch(e){stats.errors.push(String(e));fallback('演出の初期化に失敗しました。');}
+</script></body></html>
