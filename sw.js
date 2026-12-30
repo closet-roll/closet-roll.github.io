@@ -23,7 +23,7 @@
 // こと（CHANGES-v83.md 参照）。更新し忘れると写真キャッシュが
 // 前版のまま残る。
 // ============================================================
-const SW_VERSION = 'v592';
+const SW_VERSION = 'v593';
 const HTML_CACHE = 'cr-html-' + SW_VERSION;
 const PHOTO_CACHE = 'cr-photos-' + SW_VERSION;
 // v249: 素材キャッシュは版ごとに消さない。従来は SW_VERSION を上げる
@@ -45,10 +45,13 @@ self.addEventListener('activate', (event) => {
 event.waitUntil(
 caches.keys()
 .then((keys) => {
+// v593: 旧SWが試作ページ等の別パス遷移にも本番HTMLを返し、
+// さらにその本文を '/' へ上書き保存していたため、汚染の可能性がある
+// 旧HTMLキャッシュはこの版では引き継がず破棄する（初回だけ通信）。
 // v107: 旧 HTML キャッシュの本文を新キャッシュへ引き継ぐ
 // （SWR の即時表示を版更新またぎで維持するため）。
 const oldHtml = keys.filter((k) => k.indexOf('cr-html-') === 0 && k !== HTML_CACHE);
-const migrate = oldHtml.length ? caches.open(oldHtml[0])
+const migrate = (SW_VERSION !== 'v593' && oldHtml.length) ? caches.open(oldHtml[0])
 .then((old) => old.match('/'))
 .then((res) => {
 if (!res) return;
@@ -70,7 +73,7 @@ if (req.method!== 'GET') return;
 const url = new URL(req.url);
 if (url.origin!== self.location.origin) return; // 外部には干渉しない
 
-if (req.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
+if (url.pathname === '/' || url.pathname === '/index.html') { // v593: 別パス（試作ページ等）の遷移には干渉しない
 // HTML: stale-while-revalidate（v107）。キャッシュがあれば
 // 即返し、裏で最新を取得してキャッシュを更新する（更新は
 // 次の起動で効く）。キャッシュが無い初回だけ通信を待つ。
