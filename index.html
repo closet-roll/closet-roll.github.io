@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v602"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>CLOSET ROLL｜コーデガチャ</title><meta name="description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta name="theme-color" content="#F6F2FF"><meta name="cr-version" content="v603"><link rel="manifest" href="manifest.json"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="CLOSET ROLL"><meta property="og:type" content="website"><meta property="og:site_name" content="CLOSET ROLL"><meta property="og:title" content="CLOSET ROLL｜コーデガチャ"><meta property="og:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。全1,318アイテム収録。"><meta property="og:url" content="https://closet-roll.github.io/"><meta property="og:image" content="https://closet-roll.github.io/ogp.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="CLOSET ROLL｜コーデガチャ"><meta name="twitter:description" content="全身コーデガチャ。5つのアイテムを引いて、着こなしと豪華さで勝負する無料のファッションガチャゲーム。"><meta name="twitter:image" content="https://closet-roll.github.io/ogp.png"><link rel="icon" type="image/png" href="assets/game_icon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Shippori+Mincho+B1:wght@700;800&family=Kaisei+Decol:wght@500;700&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/btn-catalog-buy.png"><link rel="preload" as="image" href="assets/btn-catalog-buy-pressed.png"><link rel="preload" as="image" href="assets/pack_boutique_women.webp"><link rel="preload" as="image" href="assets/packfr_w_r_00.webp"><link rel="preload" as="image" href="assets/packfr_w_l_00.webp"><style>/* ===== CLOSET ROLL v19: reskin foundation (pastel holo game UI) =====
    ChatGPT design spec (adopted 2026-11-24): Pokepoke-like friendly
    game UI x fashion luxury - pale pastel + holo gradient, white
    rounded cards, pink primary / violet sub accent, rarity as a
@@ -33558,6 +33558,22 @@ const ACH_SESSION_EXISTING=(()=>{try{
   ||(state.high||0)>0||(typeof state.max==='number'&&state.max>0)||(state.ssr||0)>0||(state.ur||0)>0
   ||(state.points||0)>0||Object.keys(state.found||{}).length>0;
 }catch{return false;}})();
+/* v603: 相談で確定した総合点の証拠。closetLast は初期相談
+   (runClosetJudge) と部位替え確定 (eqConfirm) でだけ書かれる
+   「確定したコーデの総合点」で、試着中の点は入らない。旧版では
+   state.high へ反映されず採点実績が達成しなかったため、起動時点の
+   値を控えて初回評価で救済する (相談開始で上書きされても消えない)。 */
+const CR_BOOT_CLOSET_LAST=(typeof state.closetLast==='number'&&isFinite(state.closetLast))?state.closetLast:null;
+/* v603: 確定した相談コーデの総合点を closetLast と最高得点
+   (state.high、最大値保持) の両方へ記録する。初期相談と部位替え
+   確定の共通入口。試着・取消では呼ばない。総額系 (state.max) には
+   触らない。保存と実績評価は呼び手の save() が同じ局面で行う。 */
+function crRecordConfirmedConsultScore(score){
+ if(typeof score!=='number'||!isFinite(score))return false;
+ state.closetLast=score;
+ if(score>(state.high||0))state.high=score;
+ return true;
+}
 /* 初回表示・検品表示専用のバー待ち行列。通常解除 (achToastQueue)
    とは分け、初回表示は安全な局面でのみ1件ずつ出す。 */
 const crAchBarQueue=[];let crAchBarTimer=0;
@@ -33602,6 +33618,14 @@ function achEvaluate(opts){
  if(achBusy)return false;achBusy=true;
  try{
   const silent=!!(opts&&opts.silent);let changed=false;
+  /* v603 救済: closetLast (確定相談の総合点) が最高得点より高ければ
+     証拠値そのまままで state.high を引き上げる。捏造はしない。
+     新規達成した採点系は下で救済バー別枠1件 (最高到達段) として
+     見せ、最大3件の初回表示選定や無音確定に埋もれさせない。 */
+  const crPrevHigh=state.high||0;
+  const crEvidence=Math.max(CR_BOOT_CLOSET_LAST||0,(typeof state.closetLast==='number'&&isFinite(state.closetLast))?state.closetLast:0);
+  let crRescued=false;
+  if(crEvidence>crPrevHigh){state.high=crEvidence;changed=true;crRescued=true;}
   // Play points: credit the delta between the lifetime counters
   // and the credited snapshot, per source. The snapshot only ever
   // moves forward, so a re-run can never pay twice.
@@ -33646,9 +33670,11 @@ function achEvaluate(opts){
      (crAchBarDrain が saveRaw してから出す)。残りは無音確定。
      選定は級の高い順、同級では系列の最終段への到達割合が高い順。
      新規セーブでは起きず、通常解除でバーが出る。 */
+  const crRescueFresh=crRescued?fresh.filter(d=>d.series==='score'&&(()=>{try{const p=d.prog(m);return p[1]>crPrevHigh&&p[1]<=crEvidence;}catch{return false;}})()):[];
+  const crRescueDef=crRescueFresh.length?crRescueFresh[crRescueFresh.length-1]:null;
   let introDefs=[];let introTriggered=false;
   if(ACH_SESSION_EXISTING&&!state.achMidIntro){
-   const freshMid=fresh.filter(d=>d.mid);
+   const freshMid=fresh.filter(d=>d.mid&&crRescueFresh.indexOf(d)<0); /* v603: 救済分は別枠1件に集約 */
    if(silent||freshMid.length){
     state.achMidIntro=Date.now();changed=true;introTriggered=true;
     const rank={bronze:1,silver:2,gold:3,platinum:4};
@@ -33659,8 +33685,11 @@ function achEvaluate(opts){
    }
   }
   /* 初回表示の回は、選ばれなかった中間分も無音確定 (バーは最大3件) */
-  if(fresh.length&&!silent)for(const def of fresh)if(introDefs.indexOf(def)<0&&!(introTriggered&&def.mid))achToastQueue.push(def);
+  if(fresh.length&&!silent)for(const def of fresh)if(introDefs.indexOf(def)<0&&crRescueFresh.indexOf(def)<0&&!(introTriggered&&def.mid))achToastQueue.push(def);
   for(const def of introDefs)crAchBarQueuePush(def,{intro:true});
+  /* v603: 救済分は安全な局面で1回だけバー表示 (表示前に saveRaw)。
+     silentな起動評価でもここを通るため無音確定にならない。 */
+  if(crRescueDef)crAchBarQueuePush(crRescueDef,{intro:true});
   if(fresh.length&&typeof renderAchievements==='function')renderAchievements();
   if(changed&&typeof renderPlayerBtn==='function')renderPlayerBtn(); // v337: XP bar follows every credit
   if(changed&&typeof renderPtsUi==='function')renderPtsUi(); // v188: the home points pill follows every credit, the boot pass included
@@ -35651,7 +35680,7 @@ function runClosetJudge(judged){
  state.closetCount=(state.closetCount||0)+1;
  if(typeof roomConsultDone==='function')roomConsultDone();
  if(typeof roomConsultShown==='function')roomConsultShown(judged);
- try{state.closetLast=scoreV2(judged).overall;}catch{}
+ try{crRecordConfirmedConsultScore(scoreV2(judged).overall);}catch{} /* v603: 初期相談の確定点も最高得点実績へ */
  /* catalog-sort-detail (5): 採点3拍は仕様「音なし」。従来ここで鳴らしていた判定SE (fanfare/settle) は、未読込だと pending-play で2拍目開始付近やスキップ後に遅れて鳴っていたため、この相談経路では鳴らさない (gentle ONでも同じ)。開封・めくり等の他SEは不触。 */
  save();updateClosetDiff(judged);
  const rh=byId('roomHome');if(rh)rh.hidden=true;
@@ -83118,6 +83147,17 @@ function eqConfirm(){
   eqBaseIdx=eqTryIdx.slice();eqChangedSlot=-1;
   eqCandCache={};eqBestCache=null;
   rcCommitted={items:rcItems.slice(),score:rcScore};rcPending=null;
+  /* v603: 部位替え確定の総合点を closetLast と最高得点 (state.high)
+     へ記録し、同じ保存・同じ局面で実績評価を走らせる。試着中・取消
+     では記録しない。相談回数 (closetCount) は初期相談の数え方のまま
+     増やさない。次回相談の差分基準も確定コーデへ揃える。 */
+  try{
+    const crConfirmedScore=eqScoreOf(eqTryIdx).overall;
+    if(typeof crRecordConfirmedConsultScore==='function')crRecordConfirmedConsultScore(crConfirmedScore);
+    else if(typeof state!=='undefined'&&state){state.closetLast=crConfirmedScore;if(crConfirmedScore>(state.high||0))state.high=crConfirmedScore;}
+    if(typeof updateClosetDiff==='function')updateClosetDiff(rcItems);
+    if(typeof save==='function')save();
+  }catch(e){}
   eqRender();rcToast('この組み合わせで確定しました');
 }
 function eqCancelTry(){
