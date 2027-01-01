@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>CLOSET ROLL 核1画面試作 選別入口</title>
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:#f4eee1;color:#2b2118;
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));}
+  main{max-width:560px;margin:0 auto}
+  h1{font-size:21px;line-height:1.35;margin:4px 0 6px;letter-spacing:.02em}
+  h1 .sub{display:block;font-size:13px;font-weight:600;color:#8a6d3b;letter-spacing:.14em;margin-bottom:4px}
+  .lead{font-size:14px;line-height:1.65;margin:0 0 14px}
+  .note{background:#fffaf0;border:1px solid #d9c69a;border-left:5px solid #b03a2e;
+    border-radius:10px;padding:11px 13px;font-size:13.5px;line-height:1.65;margin:0 0 12px}
+  .note b{color:#8e2f25}
+  h2{font-size:16px;margin:22px 0 4px;padding-bottom:6px;border-bottom:2px solid #b03a2e}
+  .sec-note{font-size:13px;line-height:1.6;color:#5c4c38;margin:6px 0 10px}
+  .card{background:#fffdf7;border:1px solid #ddd0b4;border-radius:12px;padding:12px;margin:0 0 10px}
+  .card .name{font-size:16px;font-weight:700;margin:0 0 3px}
+  .card .name .code{display:inline-block;background:#2b2118;color:#f4eee1;border-radius:6px;
+    padding:2px 8px;margin-right:8px;font-size:14px;letter-spacing:.05em}
+  .card .desc{font-size:13.5px;line-height:1.6;color:#5c4c38;margin:0 0 10px}
+  a.open{display:flex;align-items:center;justify-content:center;min-height:52px;
+    background:#b03a2e;color:#fff;font-size:16px;font-weight:700;text-decoration:none;
+    border-radius:10px;padding:10px 12px;text-align:center}
+  a.open:active{background:#8e2f25}
+  .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .cases a{display:flex;align-items:center;justify-content:center;min-height:46px;
+    background:#efe5cf;color:#2b2118;font-size:13.5px;font-weight:700;text-decoration:none;
+    border:1px solid #cdbb8d;border-radius:8px;padding:6px 2px;text-align:center}
+  .cases a:active{background:#e2d3ae}
+  .cases-label{font-size:12px;color:#8a6d3b;font-weight:700;margin:10px 0 0}
+  a.current{display:flex;align-items:center;justify-content:center;min-height:56px;
+    background:#2b2118;color:#f7e8c3;font-size:16px;font-weight:700;text-decoration:none;
+    border:2px solid #c9a227;border-radius:12px;padding:10px 12px;text-align:center;margin:0 0 4px}
+  .pending{opacity:.55}
+  .pending .open{background:#8d7f6a;pointer-events:none}
+  footer{font-size:12.5px;line-height:1.7;color:#7a6a52;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="sub">CLOSET ROLL ・ 試作選別用</span>核1画面試作 10案 選別入口</h1>
+  <p class="lead">「引く → 剥く → めくる → 総額 → 2択」だけの試作です。本番とは別ページで、本番のセーブには触れません。各案から戻る時はブラウザの「戻る」でこの入口へ戻ってください。</p>
+
+  <a class="current" href="https://closet-roll.github.io/">現行本番 v653 を開く（比較用）</a>
+
+  <p class="note"><b>比べ方：</b>A群とB群では固定した服と総額が違います（A低レア ¥49,922／B低レア ¥48,976 など）。総額の大小ではなく、開封から結果までの流れ・画・手触りで比べてください。同じ群の中では固定構成が揃っています。</p>
+  <p class="note"><b>A群の既知欠陥（精査済み・未修正のまま）：</b>裏面に表面が鏡像で透けて先バレします。入口が空洞で主ボタンが「5連を引く」表記、開封ガイドが札入りです。4案とも現行v653を超えていない判定ですが、選別対象としてそのまま並べています。</p>
+
+  <h2>A群（せつな）</h2>
+  <p class="sec-note">構成の切替は各案の中のボタン（低レア5連／SR入り／SSR入り／UR入り）で押してください。</p>
+
+  <div class="card">
+    <p class="name"><span class="code">A1</span>現行文法の極限磨き</p>
+    <p class="desc">対照群。現行の流れのまま磨いた案。</p>
+    <a class="open" href="a1.html">A1 を開く</a>
+  </div>
+  <div class="card">
+    <p class="name"><span class="code">A2</span>剥き＝指追従物理</p>
+    <p class="desc">引っぱり量に封の開きが吸着し、途中ではね戻る。</p>
+    <a class="open" href="a2.html">A2 を開く</a>
+  </div>
+  <div class="card">
+    <p class="name"><span class="code">A3</span>掴んで裏返す</p>
+    <p class="desc">タップ・全部めくるを廃止し、札を掴んで裏返す。</p>
+    <a class="open" href="a3.html">A3 を開く</a>
+  </div>
+  <div class="card">
+    <p class="name"><span class="code">A4</span>5枚が1枚の画</p>
+    <p class="desc">散らばった5枚が構図に組み上がり、金の額縁で締まる。</p>
+    <a class="open" href="a4.html">A4 を開く</a>
+  </div>
+
+  <h2>B群（いのり／ChatGPT）</h2>
+  <p class="sec-note">大きいボタンは低レア構成で開きます。下の4つで構成を指定して直接開けます（案の中でも切替可）。</p>
+
+  <div class="card">
+    <p class="name"><span class="code">B1</span>シーン文法</p>
+    <p class="desc">剥きの舞台 → 1枚の主役札 → 5枚展開。めくる順は固定。</p>
+    <a class="open" href="b/b1.html?case=low">B1 を開く（低レア）</a>
+    <p class="cases-label">構成を指定して開く</p>
+    <div class="cases">
+      <a href="b/b1.html?case=low">低レア</a>
+      <a href="b/b1.html?case=sr">SR入り</a>
+      <a href="b/b1.html?case=ssr">SSR入り</a>
+      <a href="b/b1.html?case=ur">UR入り</a>
+    </div>
+  </div>
+  <div class="card">
+    <p class="name"><span class="code">B2</span>予告主導</p>
+    <p class="desc">封が切れるまでは予告だけで舞台が変化。手元は5枚好きな順。</p>
+    <a class="open" href="b/b2.html?case=low">B2 を開く（低レア）</a>
+    <p class="cases-label">構成を指定して開く</p>
+    <div class="cases">
+      <a href="b/b2.html?case=low">低レア</a>
+      <a href="b/b2.html?case=sr">SR入り</a>
+      <a href="b/b2.html?case=ssr">SSR入り</a>
+      <a href="b/b2.html?case=ur">UR入り</a>
+    </div>
+  </div>
+  <div class="card">
+    <p class="name"><span class="code">B3</span>総額主導</p>
+    <p class="desc">1枚めくるごとに伝票と小計へ計上し、最後は5行明細と金額。</p>
+    <a class="open" href="b/b3.html?case=low">B3 を開く（低レア）</a>
+    <p class="cases-label">構成を指定して開く</p>
+    <div class="cases">
+      <a href="b/b3.html?case=low">低レア</a>
+      <a href="b/b3.html?case=sr">SR入り</a>
+      <a href="b/b3.html?case=ssr">SSR入り</a>
+      <a href="b/b3.html?case=ur">UR入り</a>
+    </div>
+  </div>
+  <div class="card">
+    <p class="name"><span class="code">B4</span>ミレイ主導</p>
+    <p class="desc">ミレイの部屋の机で5枚を任意順に手渡す。反応台詞は比較用仮文。</p>
+    <a class="open" href="b/b4.html?case=low">B4 を開く（低レア）</a>
+    <p class="cases-label">構成を指定して開く</p>
+    <div class="cases">
+      <a href="b/b4.html?case=low">低レア</a>
+      <a href="b/b4.html?case=sr">SR入り</a>
+      <a href="b/b4.html?case=ssr">SSR入り</a>
+      <a href="b/b4.html?case=ur">UR入り</a>
+    </div>
+  </div>
+
+  <h2>C群（Claude）</h2>
+  <p class="sec-note">未回収のため準備中です。回収できたらここに並びます。</p>
+
+  <!-- C受け入れ枠: 回収後、単体HTMLなら c1.html / c2.html として同階層に置き、
+       下の pending カードを通常カードへ差し替えて href を付ける。
+       素材付き構成なら c/ 配下に相対構成のまま置き href="c/c1.html" 等にする。 -->
+  <div class="card pending">
+    <p class="name"><span class="code">C1</span>準備中（未回収）</p>
+    <p class="desc">Claudeチャット内のみ。回収後に追加します。</p>
+    <a class="open" aria-disabled="true">C1 はまだ開けません</a>
+  </div>
+  <div class="card pending">
+    <p class="name"><span class="code">C2</span>準備中（未回収）</p>
+    <p class="desc">Claudeチャット内のみ。回収後に追加します。</p>
+    <a class="open" aria-disabled="true">C2 はまだ開けません</a>
+  </div>
+
+  <footer>
+    選別用の一時ページです。判定が終わったらこの試作一式（proto-af/）は削除します。<br>
+    A群精査：design/review-setsuna-fundamental-af-a1a4-2027-01-01.md（4案とも現行超えず）<br>
+    B群の固定総額：低レア ¥48,976／SR ¥131,902／SSR ¥485,002／UR ¥912,902<br>
+    A群の固定総額：低レア ¥49,922／SR ¥159,652／SSR ¥250,952／UR ¥588,652
+  </footer>
+</main>
+</body>
+</html>
